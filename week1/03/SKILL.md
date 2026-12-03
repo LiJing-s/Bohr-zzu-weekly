@@ -1,0 +1,172 @@
+---
+name: literature-translator
+description: >-
+  科研文献双语翻译（默认英译中，可中英互译）。当任务要求把一篇或一个明确段落区间的真实科研论文
+  （PDF/Office/纯文本）翻译成可核验的双语对照译文并交付术语表与自检报告时触发。执行术语表驱动翻译、
+  语义边界切分、跨页跨栏段落接续、段落级双语对齐，以及数字/单位/公式/文献编号/图表指代/否定/限定强度的
+  守恒校验，并把结果写入 /app/output/result.json（含 case_id 与 output_contract 全部字段）。附带纯标准库
+  脚本：输入检查、PDF 抽取、术语候选、核验装配。触发词：翻译、文献翻译、英译中、中译英、双语对照、
+  translate、translation、bilingual。注意：纯内容问答、仅润色、仅写摘要时不触发全文翻译；材料缺失或无法
+  判读时如实标注，不补造数据、不编造运行日志与成绩。
+---
+
+# literature-translator — 科研文献双语翻译
+
+把真实科研文献翻译成**可核验的双语对照译文**，而不是一段"大意"或一次改写。四条底线：译得全（不漏段/不重段/不错位）、
+译得准（术语/指代/否定/限定/数字单位/公式/引用一致）、可核验（每段回指原文定位并写清依据）、译不准处显式标注不含混。
+
+## 0. 运行契约（先读）
+
+1. 读 `/input/case.json`、`/input/task.md` 与实际附件（论文 PDF 等）。取 `case_id`、`output_contract`（result.json 必须回填的字段）、
+   语言方向（`source`→`target`，默认英译中）、翻译范围（`scope`：全文/摘要/指定段落/图表题注等）。
+2. 原输入只读；中间文件写 `/app/work`；最终结果与可编辑产物写 `/app/output`。
+3. `/app/output/result.json` 必须含：`case_id`、`output_contract` 全部字段（同时作为顶层字段与嵌套 `output_contract` 镜像）、
+   `status`、`sources`、`evidence`、`uncertainty`、`change_records`、`artifacts`，以及本技能规范的双语结构 `translation`。
+4. 证据用 PDF 1 基物理页码；`loc` 补段落/章节/图表/公式/文献编号。关键译法附原文引文。未报告、无法判断、OCR 不确定、材料冲突分别记录。
+5. 不提交预制答案，不编造 OCR、软件状态、运行日志、对照实验或成绩。预算内先保存诚实的部分结果。
+
+## 1. 快速流程（按顺序；预算紧张先做 1、2、7、8，保证有可提交结果）
+
+1. **落盘骨架**：读 `case.json` 取 `case_id` 与 `output_contract`，立即在 `/app/output/result.json` 写骨架
+   `{"case_id": "...", "status": "partial", "output_contract": {...}, "translation": {"segments": []}}`；之后每完成一批就更新。
+2. **取源文**：PDF 优先 `pdftotext -layout paper.pdf`（可加 `-f/-l` 限定页）；无文字层则 OCR；Office/纯文本按原样读。不凭文件名臆测内容。
+3. **重建段落并编号**：按栏/页/章节边界拼回被截断句子，得 P1、P2…；记录每段页码/栏/章节，核对总段数。
+4. **建术语表**：抽取领域术语→锁定唯一译名（口径见 `resources/style-guide.md` 与 `resources/qualifier-ladder.md`）。先定术语再翻。
+5. **逐段翻译**：携带术语表与相邻段上下文翻译；图注/表头/公式行/参考文献条目各作独立单元；每段写译法依据。
+6. **机器自检**：运行
+   `python3 /skills/weekly-skill/scripts/verify_and_assemble.py --work /app/work --output /app/output`
+   得到数字/引用/图表/术语/否定的逐段核验清单，`needs_human_review` 逐条人工确认并修正。
+7. **人工守恒回扫**：数字/单位/公式/引用/图表指代/否定/限定强度/因果-相关-让步/指代逐段复查（见第 5 节）。
+8. **装配最终结果**：同上脚本确定性写出 `result.json`（含 `case_id` 与 `output_contract` 回填）、`bilingual_alignment.md`、
+   `verification_report.md`、`evidence_map.json`。**若脚本因任何原因不可用，Agent 必须手工写出结构等价的 result.json，不得为空。**
+
+## 2. 输入检查
+
+```bash
+python3 /skills/weekly-skill/scripts/inspect_input.py --input /input --work /app/work
+```
+
+读生成的 `/app/work/case_manifest.json`（`case_id`、`output_contract` 字段、文件列表），逐字读 `/input/task.md`。没有 PDF 而任务要求 PDF 时报告材料缺失。
+
+## 3. PDF 抽取与核查
+
+```bash
+python3 /skills/weekly-skill/scripts/extract_pdf.py /input/实际论文.pdf --work /app/work --render-pages first
+```
+
+生成 `/app/work/text/<pdf>.txt`（`\f` 分页）与 `/app/work/segments.json`（`seg_id` 形如 `p3-s2`）。核查：多栏阅读顺序、跨栏跨页接续、
+公式是否乱码/成图、表格表头与合并单元格、图注/表题/脚注/参考文献不混入正文。疑似扫描页先查 OCR 工具，不可用则列页码并保留"部分完成"。
+
+## 4. 术语表
+
+```bash
+python3 /skills/weekly-skill/scripts/build_glossary.py /app/work/segments.json --work /app/work
+```
+
+生成 `/app/work/glossary_draft.json`（缩略词/词组/高频词候选）。Agent 审阅后写 `/app/work/glossary.json`，每项含
+`src/tgt/abbrev/first_use/note/status`。规则：同一概念全篇唯一译名；标题→摘要→正文→图注→结论首次出现处定译名并沿用；
+缩写首次给全称；语义确有差异的同义词不合并；冲突不自行裁决，记 `uncertainty` 并写倾向与依据。
+
+## 5. 关系守恒清单（每段翻译后立即自查）
+
+| 守恒项 | 要求 | 不可做 |
+|---|---|---|
+| 数字与单位 | 数字、单位、有效位数、±、≥、%、数量级、科学计数法逐字保留 | 四舍五入、换算单位（除非任务要求）、改数量级 |
+| 公式与编号 | 数学式/化学式/LaTeX 原样保留或忠实转写，式号不改 | 重排、替换符号、改编号 |
+| 文献引用 | `[1]`、`(Author, 2020)`、`\cite{}` 位置与编号不改 | 合并、拆分、重编号 |
+| 图表指代 | `Fig. 3`→`图 3` 编号与指向不改（译名可本地化） | 改指向、改编号 |
+| 否定范围 | `not all / cannot / does not necessarily` 否定范围不变 | 语序重排扩大/缩小否定范围 |
+| 限定强度 | 见下方阶梯，不跨级 | 把"提示"改"证实"、删"可能" |
+| 因果/相关/让步 | `causes`（因果）≠`associated with`（相关）；`although/however`（让步）不变 | 相关改因果、让步改顺承 |
+| 条件与量词 | `if/unless/only when/至少/不超过/all/some/most` 保持 | 删条件、改量词范围 |
+| 指代对象 | `this/it/such` 不清时用原文已有信息显式还原 | 张冠李戴、凭空补对象 |
+
+**限定强度阶梯（不得跨级）**：`uncertain/unclear` < `may/might/could/possibly` < `suggest/imply/indicate` < `show/demonstrate` <
+`confirm/prove/establish`。弱化词（`preliminary`、`in vitro`、`under these conditions`）是结果的一部分，不得为"更顺"而删。
+完整口径见 `resources/qualifier-ladder.md` 与 `resources/style-guide.md`。
+
+## 6. 翻译工作文件格式（Agent 写 `/app/work/translations.json`）
+
+```json
+{
+  "segments": [
+    {"seg_id": "p3-s2", "page": 3, "kind": "body", "source": "原文", "target": "译文",
+     "locator": "第 3 页第 2 段，§Methods", "rationale": "conformer→构象；cannot 保留为“不能”",
+     "sentences": [{"si": "句1", "src": "…", "tgt": "…"}], "flags": []}
+  ]
+}
+```
+
+跨页/跨栏接续段合并为一段，`seg_id` 保留起止页（如 `p3-s4..p4-s1`）。译不准处写 `flags`（如 `[待确认]`）。
+
+## 7. 输出契约（result.json）
+
+```bash
+python3 /skills/weekly-skill/scripts/verify_and_assemble.py --work /app/work --output /app/output
+```
+
+结构（脚本生成，字段以 `/input/case.json` 的 `output_contract` 为准并镜像）：
+
+```json
+{
+  "case_id": "<来自 case.json>",
+  "status": "success | partial | failed",
+  "language_direction": "en2zh",
+  "scope": "full | abstract | section | captions | ...",
+  "translation": {
+    "title": {"src": "…", "tgt": "…", "loc": "…"},
+    "segments": [
+      {"seg_id": "P3", "page": 7, "loc": "page 7 §Discussion", "kind": "body",
+       "src": "…", "tgt": "…", "rationale": "…", "flags": [],
+       "verification": {"numbers": "ok", "citations": "ok", "figrefs": "ok", "negation": "ok", "qualifiers": "ok", "referents": "ok"}}
+    ],
+    "figures_tables": [{"kind": "figure_caption|table_header|formula", "ref": "Fig. 3", "loc": "…", "src": "…", "tgt": "…"}],
+    "references": [{"id": "[1]", "src": "…", "tgt": "…", "parsed": true, "note": ""}]
+  },
+  "terminology_table": [{"src": "…", "tgt": "…", "abbrev": "…", "first_use": "…", "note": "…"}],
+  "verification_report": {"summary": {"segments_total": 0, "segments_translated": 0, "terms_locked": 0},
+    "needs_human_review": [{"item": "…", "loc": "…", "reason": "…", "suggestion": "…"}]},
+  "sources": [], "evidence": [], "uncertainty": [], "change_records": [], "artifacts": [],
+  "output_contract": {"<镜像 case.json 的 output_contract 全部字段>"}
+}
+```
+
+`status` 据实：全区间翻完且校验通过才 `success`；有缺口 `partial`；失败 `failed` 并写 `status_reason`。
+产物同时写 `bilingual_alignment.md`（可编辑双语对照）、`verification_report.md`、`evidence_map.json`。
+
+## 8. 异常与失败处理
+
+| 情形 | 处置 |
+|---|---|
+| PDF 无文字层/扫描件 | OCR；置信度低片段标 `[可读性存疑]` 并给位置，不猜译 |
+| 公式/表格为图片 | 保留图片定位（页码+图/表号），标注 `[图片公式/表格，待人工核对]` |
+| 参考文献无法解析 | 引用标记原位保留；条目按原文抄录并标注 |
+| 原文残缺/语言混杂 | 残缺处原样保留并记 `uncertainty`；不补造 |
+| 超长输入 | 按章节/段落分批，术语表跨批共享，每批后回扫总段数 |
+| 术语表冲突 | 不自行裁决，记 `uncertainty` + 倾向与依据 |
+| 脚本不可用/失败 | 阅读错误并非零退出；Agent 手工写结构等价的 result.json，`status` 据实，不声称完成 |
+| 预算不足 | 保存已完成部分，`status=partial`，写清已完成范围与缺口 |
+
+## 9. 最小调用示例（示意，非正式案例）
+
+```bash
+python3 /skills/weekly-skill/scripts/inspect_input.py --input /input --work /app/work
+python3 /skills/weekly-skill/scripts/extract_pdf.py /input/paper.pdf --work /app/work
+python3 /skills/weekly-skill/scripts/build_glossary.py /app/work/segments.json --work /app/work
+# Agent 补全并锁定 /app/work/glossary.json，逐段翻译写 /app/work/translations.json
+python3 /skills/weekly-skill/scripts/verify_and_assemble.py --work /app/work --output /app/output
+```
+
+示意 `translations.json` 片段（已标明为示例）：
+
+```json
+{"segments": [{"seg_id": "p1-s1", "page": 1, "kind": "title",
+  "source": "Conformer selection of a flexible ligand",
+  "target": "柔性配体的构象选择",
+  "locator": "第 1 页标题", "rationale": "conformer→构象；flexible ligand→柔性配体", "flags": []}]}
+```
+
+## 10. 依赖
+
+Python 3.10+；Poppler（`pdftotext`/`pdftoppm`/`pdfinfo`）；可选 `pypdf`（回退）、OCR 工具（扫描页）、LibreOffice（Office 渲染预览）。
+脚本纯标准库、无第三方依赖；依赖缺失时如实记录并降级，不假装已渲染/已识别。
