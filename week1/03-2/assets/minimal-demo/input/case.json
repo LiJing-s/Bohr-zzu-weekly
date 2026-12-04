@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-minimal-demo-not-a-formal-case",
+  "source_language": "en",
+  "target_language": "zh",
+  "scope": "two synthetic paragraphs",
+  "output_contract": {
+    "properties": {
+      "translation": {"type": "object"},
+      "terminology_table": {"type": "array"},
+      "verification_report": {"type": "object"},
+      "evidence": {"type": "array"},
+      "status": {"type": "string"},
+      "artifacts": {"type": "array"},
+      "custom_note": {"type": "string"}
+    }
+  }
+}

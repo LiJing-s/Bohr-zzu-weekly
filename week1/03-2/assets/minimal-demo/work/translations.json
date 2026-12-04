@@ -1,0 +1,17 @@
+{
+  "language_direction": "en2zh",
+  "scope": "two synthetic paragraphs",
+  "segments": [
+    {
+      "seg_id": "demo-p1-s0..demo-p1-s1",
+      "source_ids": ["demo-p1-s0", "demo-p1-s1"],
+      "page": 1,
+      "kind": "body",
+      "source": "The LLPS may alter 2.5 μm samples [1]. However, the samples were not all stable.",
+      "target": "液-液相分离（LLPS）可能改变 2.5 μm 样品 [1]。然而，并非所有样品都稳定。",
+      "locator": "合成材料第1页两个连续段落",
+      "rationale": "may→可能；not all→并非所有；2.5 μm 与 [1] 保留",
+      "flags": []
+    }
+  ]
+}

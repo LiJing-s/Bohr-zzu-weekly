@@ -1,0 +1,7 @@
+{
+  "source_type": "synthetic plain text; no PDF is used in this demo",
+  "segments": [
+    {"seg_id": "demo-p1-s0", "sequence": 0, "page": 1, "kind": "body", "text": "The LLPS may alter 2.5 μm samples [1]."},
+    {"seg_id": "demo-p1-s1", "sequence": 1, "page": 1, "kind": "body", "text": "However, the samples were not all stable."}
+  ]
+}

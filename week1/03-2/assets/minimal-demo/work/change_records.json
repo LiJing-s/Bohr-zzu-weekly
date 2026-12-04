@@ -1,0 +1,10 @@
+[
+  {
+    "id": "demo-change-1",
+    "loc": "demo-p1-s0..demo-p1-s1",
+    "type": "terminology",
+    "original": "液液相分离",
+    "revised": "液-液相分离（LLPS）",
+    "reason": "演示按锁定术语表回填；均为合成内容"
+  }
+]

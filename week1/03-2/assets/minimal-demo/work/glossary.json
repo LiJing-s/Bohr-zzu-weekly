@@ -1,0 +1,5 @@
+{
+  "terms": [
+    {"source": "LLPS", "target": "液-液相分离（LLPS）", "kind": "acronym", "status": "locked", "pages": [1], "rationale": "仅用于合成示例的术语锁定演示"}
+  ]
+}
