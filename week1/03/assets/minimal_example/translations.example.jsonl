@@ -1,2 +1,0 @@
-{"unit_id":"D001-S0001-U001","translation":"该传感器在 10 次循环后仍保持了初始响应的 95% [1]。","status":"translated","rationale":"示例：采用锁定术语；保留百分比、循环次数和引用标记。","uncertainty":[]}
-{"unit_id":"D001-S0001-U002","translation":"然而，该响应在 4 °C 下并未恢复。","status":"translated","rationale":"示例：保留让步关系、否定和温度条件。","uncertainty":[]}

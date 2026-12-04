@@ -1,3 +1,0 @@
-The sensor retained 95% of its initial response after 10 cycles [1].
-
-However, the response did not recover at 4 °C.
