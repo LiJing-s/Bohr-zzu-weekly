@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Canonical nanopublication assertion extraction v2.0",
+  "type": "object",
+  "required": ["schema_version", "case_id", "status", "paper", "assertions", "uncertainty", "change_log"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["success", "partial", "unable", "refused"]},
+    "status_reason": {"type": ["string", "null"]},
+    "paper": {
+      "type": "object",
+      "required": ["title", "authors", "year", "venue", "doi", "arxiv_id", "pmid", "version", "source_path", "source_sha256", "text_quality"],
+      "properties": {
+        "title": {"type": ["string", "null"]},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"]},
+        "venue": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "arxiv_id": {"type": ["string", "null"]},
+        "pmid": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "source_path": {"type": "string", "minLength": 1},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "text_quality": {"enum": ["native_text", "ocr", "mixed", "unparsed"]}
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "assertion", "evidence", "provenance", "quality"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^np-[0-9]{4}$"},
+          "assertion": {
+            "type": "object",
+            "required": ["text", "subject", "relation_type", "relation_label", "object", "scope", "polarity", "hedges", "quantities"],
+            "properties": {
+              "text": {"type": "string", "minLength": 1},
+              "subject": {"$ref": "#/definitions/entity"},
+              "relation_type": {"enum": ["quantitative_result", "causal", "correlational", "comparative", "definitional", "methodological", "negative_result", "predictive", "temporal", "part_whole", "other"]},
+              "relation_label": {"type": ["string", "null"]},
+              "object": {"anyOf": [{"$ref": "#/definitions/entity"}, {"type": "null"}]},
+              "scope": {
+                "type": "object",
+                "required": ["condition", "population", "temporal"],
+                "properties": {
+                  "condition": {"type": ["string", "null"]},
+                  "population": {"type": ["string", "null"]},
+                  "temporal": {"type": ["string", "null"]}
+                }
+              },
+              "polarity": {"enum": ["positive", "negative"]},
+              "hedges": {"type": "array", "items": {"type": "string"}},
+              "quantities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["value", "unit", "kind"],
+                  "properties": {
+                    "value": {"type": "string"},
+                    "unit": {"type": ["string", "null"]},
+                    "kind": {"enum": ["count", "ratio", "statistic", "other"]}
+                  }
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["quote", "locator", "evidence_type", "role", "match"],
+              "properties": {
+                "quote": {"type": "string", "minLength": 1},
+                "locator": {
+                  "type": "object",
+                  "required": ["page", "section", "paragraph", "sentence", "figure_or_table"],
+                  "properties": {
+                    "page": {"$ref": "#/definitions/position"},
+                    "section": {"type": ["string", "null"]},
+                    "paragraph": {"$ref": "#/definitions/position"},
+                    "sentence": {"$ref": "#/definitions/position"},
+                    "figure_or_table": {"type": ["string", "null"]}
+                  }
+                },
+                "evidence_type": {"enum": ["direct", "indirect", "context"]},
+                "role": {"enum": ["supports", "contradicts", "defines"]},
+                "match": {
+                  "type": "object",
+                  "required": ["status", "matched_pages", "char_start", "char_end", "offset_basis"],
+                  "properties": {
+                    "status": {"enum": ["exact", "normalized"]},
+                    "matched_pages": {"type": "array", "items": {"type": ["integer", "null"]}},
+                    "char_start": {"type": "integer", "minimum": 0},
+                    "char_end": {"type": "integer", "minimum": 1},
+                    "offset_basis": {"enum": ["raw_page_text", "normalized_page_text"]}
+                  }
+                }
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["source_id", "source_path", "source_sha256", "derived_from", "method", "confidence"],
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1},
+              "source_path": {"type": "string", "minLength": 1},
+              "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "derived_from": {"type": "array", "items": {"type": "string"}},
+              "method": {"type": "string"},
+              "confidence": {
+                "type": "object",
+                "required": ["level", "basis"],
+                "properties": {
+                  "level": {"enum": ["high", "medium", "low"]},
+                  "basis": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          },
+          "quality": {
+            "type": "object",
+            "required": ["atomicity", "flags"],
+            "properties": {
+              "atomicity": {"enum": ["atomic", "compound"]},
+              "flags": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "text", "assertion_ids"],
+        "properties": {
+          "id": {"type": "string"},
+          "question": {"type": "string"},
+          "text": {"type": "string"},
+          "assertion_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "assertion_id", "type", "detail", "locator"],
+        "properties": {
+          "id": {"type": "string"},
+          "assertion_id": {"type": ["string", "null"]},
+          "type": {"enum": ["not_reported", "cannot_judge", "conflict", "missing_evidence", "out_of_scope", "ocr_limit", "contract_limit"]},
+          "detail": {"type": "string", "minLength": 1},
+          "locator": {"type": ["object", "null"]}
+        }
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["step", "what"],
+        "properties": {
+          "step": {"type": "string"},
+          "what": {"type": "string"}
+        }
+      }
+    }
+  },
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "required": ["label", "type", "id"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "type": {"enum": ["class", "individual", "method", "quantity", "other"]},
+        "id": {"type": ["string", "null"]}
+      }
+    },
+    "position": {"type": ["integer", "null"], "minimum": 1}
+  }
+}

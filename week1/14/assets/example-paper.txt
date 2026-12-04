@@ -1,0 +1,13 @@
+SYNTHETIC EXAMPLE — NOT A REAL PAPER OR FORMAL CASE
+
+Methods
+We measured activity using assay S in adult cells.
+
+Results
+Compound X increased activity Y from 1.0 to 1.4 arbitrary units under hypoxia.
+Drug D did not alter marker Z.
+Results, continued
+Activity Y correlated with marker W (r = 0.61), but this association does not establish causation.
+
+Discussion
+Factor F may predict outcome G; this hypothesis requires independent validation.

@@ -1,0 +1,1421 @@
+{
+  "_note": "SYNTHETIC EXAMPLE CORPUS（合成示例语料）。全部条目为构造样例，用于演示 result.json 断言记录的字段范围与边界情形，并作为 validate_result.py 的测试夹具；不是任何正式案例或真实论文的结果。",
+  "_paper_fixture": "assets/example-corpus-paper.txt",
+  "schema_version": "2.0",
+  "case_id": "synthetic-corpus-v2",
+  "status": "success",
+  "paper": {
+    "title": "合成示例论文（SYNTHETIC EXAMPLE PAPER）",
+    "authors": [
+      "示例作者"
+    ],
+    "year": null,
+    "venue": "合成示例（非真实期刊）",
+    "doi": null,
+    "arxiv_id": null,
+    "pmid": null,
+    "version": "v0",
+    "source_path": "assets/example-corpus-paper.txt",
+    "text_quality": "native_text",
+    "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+  },
+  "assertions": [
+    {
+      "id": "np-0001",
+      "note": "定量结果，带数值与单位",
+      "assertion": {
+        "text": "处理组活性为 3.2 ± 0.1（合成示例）",
+        "subject": {
+          "label": "处理组活性",
+          "type": "quantity",
+          "id": null
+        },
+        "relation_type": "quantitative_result",
+        "relation_label": "为",
+        "object": {
+          "label": "3.2 ± 0.1",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": [
+          {
+            "value": "3.2",
+            "unit": null,
+            "kind": "statistic"
+          },
+          {
+            "value": "0.1",
+            "unit": null,
+            "kind": "statistic"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "quote": "the treated group activity was 3.2 ± 0.1",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 204,
+            "char_end": 244,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文直接陈述数值"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0002",
+      "note": "因果关系",
+      "assertion": {
+        "text": "化合物 A 导致通路 B 激活（合成示例）",
+        "subject": {
+          "label": "化合物 A",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "导致",
+        "object": {
+          "label": "通路 B 激活",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": "体外",
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "compound A led to activation of pathway B",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 245,
+            "char_end": 286,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文直接陈述因果"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0003",
+      "note": "相关关系（非因果）",
+      "assertion": {
+        "text": "X 与 Y 呈正相关（合成示例）",
+        "subject": {
+          "label": "X",
+          "type": "quantity",
+          "id": null
+        },
+        "relation_type": "correlational",
+        "relation_label": "正相关",
+        "object": {
+          "label": "Y",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": [
+          {
+            "value": "r=0.61",
+            "unit": null,
+            "kind": "statistic"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "quote": "X was positively associated with Y (r = 0.61)",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 287,
+            "char_end": 332,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文陈述相关且给出统计量"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0004",
+      "note": "比较关系，保留基准与方向",
+      "assertion": {
+        "text": "方法 M 的准确率高于基线 N（合成示例）",
+        "subject": {
+          "label": "方法 M",
+          "type": "method",
+          "id": null
+        },
+        "relation_type": "comparative",
+        "relation_label": "高于",
+        "object": {
+          "label": "基线 N 的准确率",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "method M achieved higher accuracy than baseline N",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 333,
+            "char_end": 382,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文直接陈述比较方向"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0005",
+      "note": "定义关系",
+      "assertion": {
+        "text": "P 被定义为 Q（合成示例）",
+        "subject": {
+          "label": "P",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "definitional",
+        "relation_label": "被定义为",
+        "object": {
+          "label": "Q",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "P is defined as Q",
+          "locator": {
+            "page": null,
+            "section": "Introduction",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "defines",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 99,
+            "char_end": 116,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文给出定义"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0006",
+      "note": "方法/过程关系",
+      "assertion": {
+        "text": "用方法 S 测量指标 T（合成示例）",
+        "subject": {
+          "label": "指标 T",
+          "type": "quantity",
+          "id": null
+        },
+        "relation_type": "methodological",
+        "relation_label": "用…测量",
+        "object": {
+          "label": "方法 S",
+          "type": "method",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "T was measured using method S",
+          "locator": {
+            "page": null,
+            "section": "Methods",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 127,
+            "char_end": 156,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文陈述方法"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0007",
+      "note": "否定结果（保留否定）",
+      "assertion": {
+        "text": "药物 D 不改变指标 E（合成示例）",
+        "subject": {
+          "label": "药物 D",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "negative_result",
+        "relation_label": "不改变",
+        "object": {
+          "label": "指标 E",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "negative",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "drug D did not alter E",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 383,
+            "char_end": 405,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文直接陈述否定结果"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0008",
+      "note": "预测关系，带不确定语气（hedges）",
+      "assertion": {
+        "text": "因子 F 可能预测结局 G（合成示例）",
+        "subject": {
+          "label": "因子 F",
+          "type": "quantity",
+          "id": null
+        },
+        "relation_type": "predictive",
+        "relation_label": "可能预测",
+        "object": {
+          "label": "结局 G",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [
+          "may",
+          "suggest"
+        ],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "factor F may predict outcome G",
+          "locator": {
+            "page": null,
+            "section": "Discussion",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 764,
+            "char_end": 794,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "medium",
+          "basis": "原文为推测语气"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0009",
+      "note": "时间顺序关系",
+      "assertion": {
+        "text": "事件 H 先于事件 I 发生（合成示例）",
+        "subject": {
+          "label": "事件 H",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "temporal",
+        "relation_label": "先于",
+        "object": {
+          "label": "事件 I",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "H occurred before I",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 406,
+            "char_end": 425,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文陈述时间顺序"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0010",
+      "note": "部分-整体/组成关系",
+      "assertion": {
+        "text": "复合体 J 由 K 和 L 组成（合成示例）",
+        "subject": {
+          "label": "复合体 J",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "part_whole",
+        "relation_label": "由…组成",
+        "object": {
+          "label": "K 和 L",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "complex J consists of K and L",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 426,
+            "char_end": 455,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文陈述组成"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0011",
+      "note": "条件限定（scope.condition）",
+      "assertion": {
+        "text": "在低氧条件下，细胞 R 增殖加快（合成示例）",
+        "subject": {
+          "label": "细胞 R",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "加快",
+        "object": {
+          "label": "增殖",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": "低氧",
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "under hypoxia, cell R proliferated faster",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 456,
+            "char_end": 497,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用并保留条件",
+        "confidence": {
+          "level": "high",
+          "basis": "原文带条件限定"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0012",
+      "note": "图表证据（figure_or_table，无文本层结论）",
+      "assertion": {
+        "text": "曲线 U 随剂量上升而上升（合成示例）",
+        "subject": {
+          "label": "曲线 U",
+          "type": "quantity",
+          "id": null
+        },
+        "relation_type": "quantitative_result",
+        "relation_label": "随…上升",
+        "object": {
+          "label": "剂量",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "Fig. 3. Dose-response curve for U",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": "Fig. 3"
+          },
+          "evidence_type": "indirect",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 498,
+            "char_end": 531,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "由图注与图表推断",
+        "confidence": {
+          "level": "medium",
+          "basis": "证据在图表，需视觉判读"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0013",
+      "note": "间接证据（需跨句推断）",
+      "assertion": {
+        "text": "机制 V 介导了 W 的效应（合成示例）",
+        "subject": {
+          "label": "机制 V",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "介导",
+        "object": {
+          "label": "W 的效应",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "blocking V abolished the effect of W",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "indirect",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 532,
+            "char_end": 568,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "由阻断实验结果推断介导关系",
+        "confidence": {
+          "level": "medium",
+          "basis": "需由实验设计推断因果"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0014",
+      "note": "context 证据（定义范围/方法）",
+      "assertion": {
+        "text": "本研究的样本为成年人（合成示例）",
+        "subject": {
+          "label": "样本",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "definitional",
+        "relation_label": "为",
+        "object": {
+          "label": "成年人",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": "adults",
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "participants were adults aged 18-65",
+          "locator": {
+            "page": null,
+            "section": "Methods",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "context",
+          "role": "defines",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 158,
+            "char_end": 193,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用样本描述",
+        "confidence": {
+          "level": "high",
+          "basis": "原文陈述样本范围"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0015",
+      "note": "并列复合句拆分后的第一条：提高 X",
+      "assertion": {
+        "text": "药物 D 提高 X（合成示例）",
+        "subject": {
+          "label": "药物 D",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "increased",
+        "object": {
+          "label": "X",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "drug D increased X and decreased Y",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 569,
+            "char_end": 603,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "从并列句拆出单一关系",
+        "confidence": {
+          "level": "high",
+          "basis": "逐字证据明确支持 D→X 的方向"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0016",
+      "note": "并列复合句拆分后的第二条：降低 Y",
+      "assertion": {
+        "text": "药物 D 降低 Y（合成示例）",
+        "subject": {
+          "label": "药物 D",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "decreased",
+        "object": {
+          "label": "Y",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "drug D increased X and decreased Y",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 569,
+            "char_end": 603,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "从并列句拆出单一关系",
+        "confidence": {
+          "level": "high",
+          "basis": "逐字证据明确支持 D→Y 的方向"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0017",
+      "note": "推测语气与预测关系",
+      "assertion": {
+        "text": "Z 可能具有意义（合成示例）",
+        "subject": {
+          "label": "结论 Z",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "predictive",
+        "relation_label": "may have",
+        "object": {
+          "label": "意义",
+          "type": "class",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [
+          "may"
+        ],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "Z may have implications",
+          "locator": {
+            "page": null,
+            "section": "Discussion",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 795,
+            "char_end": 818,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "保留推测语气的直接引用",
+        "confidence": {
+          "level": "medium",
+          "basis": "原文使用 may，不能改写为确定事实"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0018",
+      "note": "冲突证据（role=contradicts）",
+      "assertion": {
+        "text": "因素 A 提高 B（合成示例）",
+        "subject": {
+          "label": "因素 A",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "提高",
+        "object": {
+          "label": "B",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "factor A increased B",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 604,
+            "char_end": 624,
+            "offset_basis": "raw_page_text"
+          }
+        },
+        {
+          "quote": "factor A did not affect B in cohort 2",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "contradicts",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 625,
+            "char_end": 662,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "记录正反两处证据",
+        "confidence": {
+          "level": "low",
+          "basis": "两处证据方向冲突"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": [
+          "conflict"
+        ]
+      }
+    },
+    {
+      "note": "新增合成样例",
+      "assertion": {
+        "text": "处理组误差低于对照组（合成示例）",
+        "subject": {
+          "label": "处理组误差",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "comparative",
+        "relation_label": "lower than",
+        "object": {
+          "label": "对照组误差",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "the treated group had lower error than the control group",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 663,
+            "char_end": 719,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文直接陈述"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      },
+      "id": "np-0019"
+    },
+    {
+      "note": "新增合成样例",
+      "assertion": {
+        "text": "方法 Q 未提高召回率（合成示例）",
+        "subject": {
+          "label": "方法 Q",
+          "type": "class",
+          "id": null
+        },
+        "relation_type": "negative_result",
+        "relation_label": "did not improve",
+        "object": {
+          "label": "召回率",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "negative",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "method Q did not improve recall",
+          "locator": {
+            "page": null,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": null,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              null
+            ],
+            "char_start": 720,
+            "char_end": 751,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "example-corpus-paper.txt",
+        "derived_from": [],
+        "method": "直接引用",
+        "confidence": {
+          "level": "high",
+          "basis": "原文直接陈述"
+        },
+        "source_path": "assets/example-corpus-paper.txt",
+        "source_sha256": "58d04d3cb80ffee9a649af17a46e29867a4f2a167448a294da229679cb5ea6f9"
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      },
+      "id": "np-0020"
+    }
+  ],
+  "uncertainty": [
+    {
+      "id": "u-0001",
+      "assertion_id": null,
+      "type": "not_reported",
+      "detail": "原文未报告样本量（合成示例），无法给出 n。",
+      "locator": {
+        "page": null,
+        "section": null,
+        "paragraph": null,
+        "sentence": null,
+        "figure_or_table": null
+      }
+    },
+    {
+      "id": "u-0002",
+      "assertion_id": null,
+      "type": "missing_evidence",
+      "detail": "摘要声称「显著改善」，但正文未给出支撑数据（合成示例）。",
+      "locator": {
+        "page": null,
+        "section": "Abstract",
+        "paragraph": null,
+        "sentence": null,
+        "figure_or_table": null
+      }
+    },
+    {
+      "id": "u-0003",
+      "assertion_id": null,
+      "type": "cannot_judge",
+      "detail": "图 5 为扫描图且无文本层，无法判断曲线趋势（合成示例）。",
+      "locator": {
+        "page": null,
+        "section": "Results",
+        "paragraph": null,
+        "sentence": null,
+        "figure_or_table": "Fig. 5"
+      }
+    }
+  ],
+  "change_log": [
+    {
+      "step": "migrate",
+      "what": "将旧版 17 条合成样例规范化到 v2；复合断言拆成两条并修正页码未知字段"
+    },
+    {
+      "step": "extend",
+      "what": "增加比较和否定结果样例，合计 20 条合成断言；未使用正式案例"
+    }
+  ],
+  "status_reason": null
+}

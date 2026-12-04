@@ -1,0 +1,266 @@
+{
+  "_note": "SYNTHETIC EXAMPLE / 合成示意，非真实论文、非正式案例答案。",
+  "schema_version": "2.0",
+  "case_id": "synthetic-demo",
+  "status": "success",
+  "status_reason": null,
+  "paper": {
+    "title": null,
+    "authors": [],
+    "year": null,
+    "venue": null,
+    "doi": null,
+    "arxiv_id": null,
+    "pmid": null,
+    "version": null,
+    "source_path": "assets/example-paper.txt",
+    "source_sha256": "323e97a0ea93e35fa4ad2f0af3dc9545a12a8ee16e2be3b9baad5803bb8d8b7b",
+    "text_quality": "native_text"
+  },
+  "assertions": [
+    {
+      "id": "np-0001",
+      "assertion": {
+        "text": "在低氧条件下，化合物 X 使活性 Y 从 1.0 升至 1.4 任意单位。",
+        "subject": {
+          "label": "化合物 X",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "causal",
+        "relation_label": "increased",
+        "object": {
+          "label": "活性 Y",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": "低氧",
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": [
+          {
+            "value": "1.0",
+            "unit": "arbitrary units",
+            "kind": "other"
+          },
+          {
+            "value": "1.4",
+            "unit": "arbitrary units",
+            "kind": "other"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "quote": "Compound X increased activity Y from 1.0 to 1.4 arbitrary units under hypoxia.",
+          "locator": {
+            "page": 1,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": 1,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              1
+            ],
+            "char_start": 121,
+            "char_end": 199,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "assets/example-paper.txt",
+        "source_path": "assets/example-paper.txt",
+        "source_sha256": "323e97a0ea93e35fa4ad2f0af3dc9545a12a8ee16e2be3b9baad5803bb8d8b7b",
+        "derived_from": [],
+        "method": "直接陈述；条件与数值均保留",
+        "confidence": {
+          "level": "high",
+          "basis": "单页逐字证据完整覆盖主体、关系、数值与条件"
+        }
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0002",
+      "assertion": {
+        "text": "药物 D 未改变标志物 Z。",
+        "subject": {
+          "label": "药物 D",
+          "type": "individual",
+          "id": null
+        },
+        "relation_type": "negative_result",
+        "relation_label": "did not alter",
+        "object": {
+          "label": "标志物 Z",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "negative",
+        "hedges": [],
+        "quantities": []
+      },
+      "evidence": [
+        {
+          "quote": "Drug D did not alter marker Z.",
+          "locator": {
+            "page": 1,
+            "section": "Results",
+            "paragraph": null,
+            "sentence": 2,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              1
+            ],
+            "char_start": 200,
+            "char_end": 230,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "assets/example-paper.txt",
+        "source_path": "assets/example-paper.txt",
+        "source_sha256": "323e97a0ea93e35fa4ad2f0af3dc9545a12a8ee16e2be3b9baad5803bb8d8b7b",
+        "derived_from": [],
+        "method": "直接陈述否定结果",
+        "confidence": {
+          "level": "high",
+          "basis": "逐字证据明确保留否定"
+        }
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    },
+    {
+      "id": "np-0003",
+      "assertion": {
+        "text": "活性 Y 与标志物 W 呈相关（r = 0.61），该关联不构成因果证据。",
+        "subject": {
+          "label": "活性 Y",
+          "type": "quantity",
+          "id": null
+        },
+        "relation_type": "correlational",
+        "relation_label": "correlated with",
+        "object": {
+          "label": "标志物 W",
+          "type": "quantity",
+          "id": null
+        },
+        "scope": {
+          "condition": null,
+          "population": null,
+          "temporal": null
+        },
+        "polarity": "positive",
+        "hedges": [],
+        "quantities": [
+          {
+            "value": "0.61",
+            "unit": null,
+            "kind": "statistic"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "quote": "Activity Y correlated with marker W (r = 0.61), but this association does not establish causation.",
+          "locator": {
+            "page": 2,
+            "section": "Results, continued",
+            "paragraph": null,
+            "sentence": 1,
+            "figure_or_table": null
+          },
+          "evidence_type": "direct",
+          "role": "supports",
+          "match": {
+            "status": "exact",
+            "matched_pages": [
+              2
+            ],
+            "char_start": 19,
+            "char_end": 117,
+            "offset_basis": "raw_page_text"
+          }
+        }
+      ],
+      "provenance": {
+        "source_id": "assets/example-paper.txt",
+        "source_path": "assets/example-paper.txt",
+        "source_sha256": "323e97a0ea93e35fa4ad2f0af3dc9545a12a8ee16e2be3b9baad5803bb8d8b7b",
+        "derived_from": [],
+        "method": "直接陈述相关，并保留原文对因果解释的限制",
+        "confidence": {
+          "level": "high",
+          "basis": "逐字证据同时覆盖相关系数与因果限制"
+        }
+      },
+      "quality": {
+        "atomicity": "atomic",
+        "flags": []
+      }
+    }
+  ],
+  "answers": [
+    {
+      "id": "a-0001",
+      "question": "哪些结果被明确报告？",
+      "text": "材料报告了低氧下 X 对 Y 的影响、D 对 Z 的否定结果，以及 Y 与 W 的相关；相关未被解释为因果。",
+      "assertion_ids": [
+        "np-0001",
+        "np-0002",
+        "np-0003"
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "id": "u-0001",
+      "assertion_id": null,
+      "type": "not_reported",
+      "detail": "合成材料未给出真实论文题名、作者、年份或外部标识符；对应字段保留 null/空数组。",
+      "locator": null
+    }
+  ],
+  "change_log": [
+    {
+      "step": "fixture",
+      "what": "读取合成文本并保留其真实 SHA-256"
+    },
+    {
+      "step": "extract",
+      "what": "抽取三条原子断言并保留条件、否定和相关/因果边界"
+    },
+    {
+      "step": "bind",
+      "what": "由 bind_evidence.py 对分页文本逐字绑定"
+    }
+  ]
+}

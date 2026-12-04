@@ -1,0 +1,34 @@
+SYNTHETIC EXAMPLE CORPUS FIXTURE (合成示例语料夹具). Not a real paper and not a formal case.
+
+Introduction
+P is defined as Q.
+
+Methods
+T was measured using method S.
+participants were adults aged 18-65.
+
+Results
+the treated group activity was 3.2 ± 0.1
+compound A led to activation of pathway B
+X was positively associated with Y (r = 0.61)
+method M achieved higher accuracy than baseline N
+drug D did not alter E
+H occurred before I
+complex J consists of K and L
+under hypoxia, cell R proliferated faster
+Fig. 3. Dose-response curve for U
+blocking V abolished the effect of W
+drug D increased X and decreased Y
+factor A increased B
+factor A did not affect B in cohort 2
+the treated group had lower error than the control group
+method Q did not improve recall
+
+Discussion
+factor F may predict outcome G
+Z may have implications
+
+Abstract
+The method shows a marked improvement. No supporting data is reported in the body.
+
+Fig. 5 (scanned image, no text layer).
