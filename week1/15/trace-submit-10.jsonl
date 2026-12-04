@@ -14,3 +14,9 @@
 {"role": "assistant", "content": "Skill 通过本地预检；下一步按官方 CLI 执行 dry-run 并提交。"}
 {"role": "tool", "content": "bash: playground submit --challenge-id product-arena-10-760d1a0b --outputs literature-kg-builder --skill literature-kg-builder --trace trace-submit-10.jsonl --harness SciMaster --dry-run -> status=dry_run，bundle 254141 字节，14 个工件，skills/manifest.json 正常。"}
 {"role": "assistant", "content": "dry-run 通过；bundle 结构正常、skill 已打包。执行 playground submit 正式提交。"}
+{"role": "user", "content": "提供 GitHub 公开仓库 https://github.com/LiJing-s/Bohr-zzu-weekly，作品文件在 week1/15 目录；要求按题面补 GITHUB_URL.txt 后重新提交。"}
+{"role": "tool", "content": "curl https://api.github.com/repos/LiJing-s/Bohr-zzu-weekly -> visibility=public, default_branch=main。"}
+{"role": "tool", "content": "curl https://api.github.com/repos/LiJing-s/Bohr-zzu-weekly/contents/week1/15 -> 5 文件（SKILL.md、SUBMISSION-SUMMARY-10.md、playground-arm.zip、submission-result-10.json、trace-submit-10.jsonl）。"}
+{"role": "assistant", "content": "确认仓库公开、week1/15 存在且含作品文件；按题面在提交目录根放置 GITHUB_URL.txt，第一行写直接指向作品目录的链接（https://github.com/LiJing-s/Bohr-zzu-weekly/tree/main/week1/15）。"}
+{"role": "tool", "content": "write literature-kg-builder/GITHUB_URL.txt；check_skill.py -> OK: 15 files, 71200 bytes。"}
+{"role": "assistant", "content": "GitHub 链接已加入提交；重新执行 dry-run 与正式提交。"}
