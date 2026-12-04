@@ -1,0 +1,31 @@
+{
+  "case_id": "MINIMAL-EXAMPLE-NOT-OFFICIAL",
+  "translation_file": "bilingual.md",
+  "glossary_file": "glossary.csv",
+  "status": "success",
+  "status_reason": "最小示例的两个逻辑段均已完成结构化接口核验。",
+  "sources": [
+    {
+      "source_path": "assets/minimal_example/source.txt",
+      "unit_id": "D001-S0001-U001",
+      "page": null
+    },
+    {
+      "source_path": "assets/minimal_example/source.txt",
+      "unit_id": "D001-S0001-U002",
+      "page": null
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    "创建明确标注的最小接口示例；未使用或替代任何正式案例。"
+  ],
+  "warning_resolutions": [],
+  "artifacts": [
+    "bilingual.md",
+    "bilingual.json",
+    "glossary.csv",
+    "validation_report.json"
+  ],
+  "example_notice": "MINIMAL EXAMPLE ONLY; NOT AN OFFICIAL CASE OR TEST RESULT"
+}
