@@ -1,0 +1,70 @@
+{
+  "challenge_id": "product-arena-08-3027d350",
+  "challenge_status": "open",
+  "platform_deadline": null,
+  "cli_version": "0.1.59",
+  "authenticated_account": "bohr64b3a4",
+  "submission_created": false,
+  "skill_validation": {
+    "status": "PASS",
+    "utf8_text_files": 15,
+    "total_bytes": 110681,
+    "symlinks": 0,
+    "python_compilation": "PASS",
+    "dry_run_skill_warnings": []
+  },
+  "trace_validation": {
+    "status": "PASS",
+    "usable_events": 13,
+    "events_used_by_dry_run": 11
+  },
+  "official_dry_run": {
+    "status": "dry_run",
+    "bundle_bytes": 371216,
+    "bundle_sha256": "3397175d036ff405c47047fe8bd2b79c6cc19a6a7a94a2d41bc4fb77a66db1db",
+    "skill_name": "literature-pdf-parser"
+  },
+  "development_tests": {
+    "public_paper": {
+      "status": "PASS",
+      "pages": 15,
+      "authors": 8,
+      "sections": 23,
+      "footnote_blocks": 5,
+      "evidence_objects": 415,
+      "tables": [
+        {"number": "1", "rows": 6, "columns": 4},
+        {"number": "2", "rows": 13, "columns": 5},
+        {"number": "3", "rows": 22, "columns": 13},
+        {"number": "4", "rows": 13, "columns": 3}
+      ],
+      "real_page_and_table_renders": "PASS",
+      "baseline_status": "partial"
+    },
+    "synthetic_two_column": {
+      "status": "PASS",
+      "result_contract": "valid",
+      "final_status": "success"
+    },
+    "synthetic_scanned_without_tesseract": {
+      "status": "PASS",
+      "ocr_status": "unavailable",
+      "ocr_text_fabricated": false
+    },
+    "corrupt_pdf": {
+      "status": "PASS",
+      "exit_code": 2
+    }
+  },
+  "github_upload_zip": {
+    "path": "reading01-github-upload.zip",
+    "sha256": "98d37518b9c9c99b5bd4574b29c5959f8198ebc7289beb08309b6298b74d5dfe",
+    "integrity": "PASS",
+    "target_directory": "week1/01"
+  },
+  "notes": [
+    "Tests used public or synthetic inputs only.",
+    "No official answers, credentials, local test outputs or platform-score claims are included in the upload archive.",
+    "A dry run and local regression do not predict the hidden evaluation score."
+  ]
+}

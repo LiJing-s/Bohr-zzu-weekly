@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "title": "Synthetic document title",
+    "answer": "Synthetic task answer for interface illustration only."
+  },
+  "status": "success",
+  "reviews": [],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "type": "synthetic_example",
+      "detail": "This record illustrates the schema and is not an execution log."
+    }
+  ]
+}

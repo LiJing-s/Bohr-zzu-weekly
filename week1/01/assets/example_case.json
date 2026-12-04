@@ -1,0 +1,9 @@
+{
+  "case_id": "synthetic-interface-example",
+  "output_contract": {
+    "title": "string",
+    "answer": "string"
+  },
+  "synthetic": true,
+  "note": "Interface fixture only; not an official case or a scientific claim."
+}
