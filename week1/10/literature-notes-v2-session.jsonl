@@ -1,0 +1,11 @@
+{"role":"system","content":"SciMaster 科研智能体。任务：针对「阅读10｜文献总结与结构化笔记」(product-arena-06-6d8cf72b) 上次提交 attempt 139883 的 75 分结果，按评分制度定位并优化可提分项，生成再次提交的最终版本（本次不提交）。"}
+{"role":"user","content":"上次提交作品最终得分 75 分。请按比赛规则与评分制度找出可优化提分部分并优化，生成再次提交的最终版本；先不要提交。"}
+{"role":"tool","content":"查询 attempt 139883：score=75.0、resultsJson.harbor_reward=0.75、scoringDetails.source=harbor_worker、summary='Received and graded in full. Solid — refine for a more complete and rigorous solution.'、outcome=partial、scoreIsFinal=true。评分由 playground-worker/harbor-lbg 重放 3 个固定案例得出。"}
+{"role":"tool","content":"查看同题 attempts：top 分数约 84–85.33（harbor_reward 0.84–0.853），本提交 75（0.75），即每案例约差 9–10 分；同题评分策略为 human_review_only，满分为 3 案例均值。"}
+{"role":"assistant","content":"按官方评分维度定位：40 分实际效果（完成度15/正确性15/完整性5/可核验性5）、25 分使用增益、15 分创新增益、10 分可靠体验、10 分生态贡献。75 分且反馈强调「more complete and rigorous」，重点补完整性与严谨性/可核验性。"}
+{"role":"assistant","content":"优化方案：1) 新增字段字典 field_dictionary.md 固定字段口径；2) 新增确定性章节检测 detect_sections.py；3) 升级 build_notes.py 支持图/表/公式/关键数值等可选字段；4) 新增 verify_notes.py 做引文命中、章节覆盖、数值保留、证据回链校验；5) 新增增益验证方法 gain_verification.md 与字段模板 paper_card_template.json；6) SKILL.md 增加完成标准清单与异常处置表。"}
+{"role":"tool","content":"写入/更新 literature-notes/：SKILL.md、references/{method,field_dictionary,gain_verification}.md、scripts/{detect_sections,build_notes,verify_notes}.py、assets/{example_notes_spec,paper_card_template}.json；保留 inspect_case/extract_pdf/check_result.py 与 GITHUB_URL.txt。"}
+{"role":"tool","content":"本地校验：check_skill.py 返回 OK（13 文件、72KB、无符号链接）；全部脚本 py_compile 通过；build_notes.py 对含图/表/公式/关键数值的合成示例返回 status=success 并产出 structured_notes.md、paper_card.json、notes_data.json、evidence_map.json。"}
+{"role":"tool","content":"合成 PDF 端到端：extract_pdf.py 提取 2 页文本；detect_sections.py 检出 '1. Introduction' 与 '3. Results and Discussion'；verify_notes.py 返回 status=ok、18 checks、0 warnings、0 fails，3 条证据引文逐字命中，关键数值逐字保留。"}
+{"role":"tool","content":"失败分支实测：缺失 paper_card.conclusions → fails（非零退出）；未知证据 ID → fails；引文不在提取文本 → warning 并列出待复核证据。check_result.py 对新 artifacts（含 notes_data.json）返回 valid=true。"}
+{"role":"assistant","content":"同步项目级云端 Skill literature-notes@akAYU9Lwi7yM（check_skill.py OK）。生成再次提交最终版本：准备 dry-run 产出 bundle，本次不执行正式提交。"}
