@@ -1,0 +1,352 @@
+{
+  "_note": "SYNTHETIC EXAMPLE CORPUS（合成示例图谱）。全部节点/边/对齐/查询为构造样例，用于演示 result.json 字段范围与边界，并作为 validate_kg.py 的测试夹具；不是任何正式案例或真实论文的结果。",
+  "schema_version": "1.0",
+  "case_id": "example-corpus",
+  "status": "success",
+  "corpus": {
+    "primary": {
+      "source_id": "paper1",
+      "title": "Synthetic Example Paper 1（合成示例论文一）",
+      "authors": ["示例作者一"],
+      "doi": null,
+      "license": "synthetic",
+      "source_hash": null,
+      "file": "paper1.txt"
+    },
+    "secondary": {
+      "source_id": "paper2",
+      "title": "Synthetic Example Paper 2（合成示例论文二）",
+      "authors": ["示例作者二"],
+      "doi": null,
+      "license": "synthetic",
+      "source_hash": null,
+      "file": "paper2.txt"
+    }
+  },
+  "entities": [
+    {
+      "id": "e0001",
+      "label": "Method A",
+      "type": "method",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "methods-1", "quote": "We propose Method A, a neural network model for Task T", "statement_type": "self_stated"},
+        {"source_id": "paper2", "paragraph_id": "intro-1", "quote": "Method A was proposed for Task T", "statement_type": "paraphrased"}
+      ]
+    },
+    {
+      "id": "e0002",
+      "label": "Task T",
+      "type": "task",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "intro-1", "quote": "Task T is an important problem in materials science", "statement_type": "self_stated"},
+        {"source_id": "paper2", "paragraph_id": "intro-1", "quote": "Method A was proposed for Task T", "statement_type": "paraphrased"}
+      ]
+    },
+    {
+      "id": "e0003",
+      "label": "Dataset D1",
+      "type": "material",
+      "aliases": [
+        {"text": "the Benchmark Corpus", "source_id": "paper1", "paragraph_id": "methods-2", "quote": "Dataset D1 (the Benchmark Corpus)"}
+      ],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "methods-2", "quote": "We trained Method A on Dataset D1", "statement_type": "self_stated"},
+        {"source_id": "paper2", "paragraph_id": "methods-2", "quote": "We trained Method A2 on Dataset D1", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0004",
+      "label": "accuracy",
+      "type": "metric",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "methods-4", "quote": "using accuracy as the metric", "statement_type": "self_stated"},
+        {"source_id": "paper2", "paragraph_id": "results-1", "quote": "Method A2 achieved accuracy 0.95 on Task T", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0005",
+      "label": "baseline B",
+      "type": "method",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "results-2", "quote": "Method A outperformed baseline B", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0006",
+      "label": "sample S (lab-prepared)",
+      "type": "material",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "methods-3", "quote": "We used sample S prepared in our lab", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0007",
+      "label": "sample S (supplier X)",
+      "type": "material",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper2", "paragraph_id": "intro-2", "quote": "We used sample S from supplier X", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0008",
+      "label": "Method A2",
+      "type": "method",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper2", "paragraph_id": "methods-1", "quote": "We introduce Method A2, which extends Method A with attention", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0009",
+      "label": "Method A2 improves Task T accuracy over Method A",
+      "type": "conclusion",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper2", "paragraph_id": "conclusion-1", "quote": "Method A2 improves Task T accuracy over Method A", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0010",
+      "label": "Synthetic Example Paper 1",
+      "type": "document",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": null, "quote": "SYNTHETIC EXAMPLE PAPER 1 (合成示例论文一)", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0011",
+      "label": "Synthetic Example Paper 2",
+      "type": "document",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper2", "paragraph_id": null, "quote": "SYNTHETIC EXAMPLE PAPER 2 (合成示例论文二)", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0012",
+      "label": "Alice Chen",
+      "type": "researcher",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "authors", "quote": "Alice Chen", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0013",
+      "label": "Carol Li",
+      "type": "researcher",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper2", "paragraph_id": "authors", "quote": "Carol Li", "statement_type": "self_stated"}
+      ]
+    },
+    {
+      "id": "e0014",
+      "label": "Method A advances Task T with higher accuracy than baseline B",
+      "type": "conclusion",
+      "aliases": [],
+      "mentions": [
+        {"source_id": "paper1", "paragraph_id": "conclusion-1", "quote": "Method A advances Task T with higher accuracy than baseline B", "statement_type": "self_stated"}
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "r0001",
+      "source": "e0001",
+      "target": "e0003",
+      "relation_type": "uses",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-2", "quote": "We trained Method A on Dataset D1", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0002",
+      "source": "e0001",
+      "target": "e0002",
+      "relation_type": "evaluates",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-4", "quote": "We evaluated Method A on Task T", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0003",
+      "source": "e0001",
+      "target": "e0004",
+      "relation_type": "measures",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-4", "quote": "using accuracy as the metric", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0004",
+      "source": "e0001",
+      "target": "e0005",
+      "relation_type": "outperforms",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "results-2", "quote": "Method A outperformed baseline B", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0005",
+      "source": "e0008",
+      "target": "e0003",
+      "relation_type": "uses",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "methods-2", "quote": "We trained Method A2 on Dataset D1", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0006",
+      "source": "e0008",
+      "target": "e0001",
+      "relation_type": "outperforms",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "results-2", "quote": "Method A2 outperformed Method A", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0007",
+      "source": "e0008",
+      "target": "e0002",
+      "relation_type": "evaluates",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "results-1", "quote": "Method A2 achieved accuracy 0.95 on Task T", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0008",
+      "source": "e0008",
+      "target": "e0009",
+      "relation_type": "supports",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "results-1", "quote": "Method A2 achieved accuracy 0.95 on Task T", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0009",
+      "source": "e0010",
+      "target": "e0014",
+      "relation_type": "reports",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "conclusion-1", "quote": "Method A advances Task T with higher accuracy than baseline B", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "id": "r0010",
+      "source": "e0011",
+      "target": "e0009",
+      "relation_type": "reports",
+      "scope": {"condition": null, "population": null, "temporal": null},
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "conclusion-1", "quote": "Method A2 improves Task T accuracy over Method A", "evidence_strength": "direct"}
+      ]
+    }
+  ],
+  "alignments": [
+    {
+      "kind": "merge",
+      "decision": "merged",
+      "canonical_id": "e0001",
+      "candidates": [
+        {"entity_id": "e0001", "source_id": "paper1", "paragraph_id": "methods-1", "quote": "We propose Method A, a neural network model for Task T"},
+        {"entity_id": "e0001", "source_id": "paper2", "paragraph_id": "intro-1", "quote": "Method A was proposed for Task T"}
+      ],
+      "basis": "paper2 明确引述 paper1 提出的 Method A（同一方法），两处提及合并为同一节点 e0001。",
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "intro-1", "quote": "Method A was proposed for Task T", "evidence_strength": "context"}
+      ]
+    },
+    {
+      "kind": "merge",
+      "decision": "merged",
+      "canonical_id": "e0003",
+      "candidates": [
+        {"entity_id": "e0003", "source_id": "paper1", "paragraph_id": "methods-2", "quote": "Dataset D1 (the Benchmark Corpus)"},
+        {"entity_id": "e0003", "source_id": "paper2", "paragraph_id": "methods-2", "quote": "Dataset D1 (the Benchmark Corpus)"}
+      ],
+      "basis": "两篇论文均使用 'Dataset D1 (the Benchmark Corpus)'，全称与缩写一致，合并；别名记录 'the Benchmark Corpus'。",
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-2", "quote": "Dataset D1 (the Benchmark Corpus)", "evidence_strength": "direct"}
+      ]
+    },
+    {
+      "kind": "distinct",
+      "decision": "distinct",
+      "canonical_id": null,
+      "candidates": [
+        {"entity_id": "e0006", "source_id": "paper1", "paragraph_id": "methods-3", "quote": "We used sample S prepared in our lab"},
+        {"entity_id": "e0007", "source_id": "paper2", "paragraph_id": "intro-2", "quote": "We used sample S from supplier X"}
+      ],
+      "basis": "同名 'sample S' 但来源不同（本实验室制备 vs 供应商 X），无证据表明同一物理样品，不合并。",
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-3", "quote": "We used sample S prepared in our lab", "evidence_strength": "direct"},
+        {"source_id": "paper2", "paragraph_id": "intro-2", "quote": "We used sample S from supplier X", "evidence_strength": "direct"}
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "question": "哪些方法被用于 Task T？",
+      "matched_entities": ["e0001", "e0008", "e0002"],
+      "matched_relations": ["r0002", "r0007"],
+      "subgraph": {"nodes": ["e0001", "e0008", "e0002"], "edges": ["r0002", "r0007"]},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-4", "quote": "We evaluated Method A on Task T"},
+        {"source_id": "paper2", "paragraph_id": "results-1", "quote": "Method A2 achieved accuracy 0.95 on Task T"}
+      ],
+      "undetermined": []
+    },
+    {
+      "id": "q2",
+      "question": "Method A2 是否优于 Method A？",
+      "matched_entities": ["e0008", "e0001"],
+      "matched_relations": ["r0006"],
+      "subgraph": {"nodes": ["e0008", "e0001"], "edges": ["r0006"]},
+      "evidence": [
+        {"source_id": "paper2", "paragraph_id": "results-2", "quote": "Method A2 outperformed Method A"}
+      ],
+      "undetermined": []
+    },
+    {
+      "id": "q3",
+      "question": "sample S 在两篇论文中是否为同一物理样品？",
+      "matched_entities": ["e0006", "e0007"],
+      "matched_relations": [],
+      "subgraph": {"nodes": ["e0006", "e0007"], "edges": []},
+      "evidence": [
+        {"source_id": "paper1", "paragraph_id": "methods-3", "quote": "We used sample S prepared in our lab"},
+        {"source_id": "paper2", "paragraph_id": "intro-2", "quote": "We used sample S from supplier X"}
+      ],
+      "undetermined": [
+        {"type": "conflict", "detail": "同名但来源不同，已判定为不同对象（alignments decision=distinct），不是同一物理样品。"}
+      ]
+    }
+  ],
+  "uncertainty": [
+    {"id": "u0001", "type": "not_reported", "detail": "paper1 未报告 Dataset D1 的样本量或重复次数（合成示例）。", "source_id": "paper1", "paragraph_id": null},
+    {"id": "u0002", "type": "cannot_judge", "detail": "本包不提供图像像素与底层数据，无法核验 accuracy 数值（合成示例）。", "source_id": null, "paragraph_id": null}
+  ],
+  "change_log": [
+    {"step": "build_primary", "what": "从 paper1 建 document 节点与研究者节点，抽取实体与关系建立基线（合成示例）。"},
+    {"step": "incremental_secondary", "what": "加入 paper2：新建 document 节点与研究者节点，新增 Method A2；Method A/Dataset D1/Task T/accuracy 跨篇合并；sample S 判定为不同对象不合并（合成示例）。"}
+  ],
+  "graph_export": {"format": "json", "file": "graph.json", "node_count": 14, "edge_count": 10}
+}

@@ -1,0 +1,40 @@
+{
+  "challenge_id": "product-arena-10-760d1a0b",
+  "title": "阅读15｜文献知识图谱构建",
+  "attempt_id": "140748",
+  "status": "submitted",
+  "submitted_at": "2026-12-04T03:58:03+00:00",
+  "author": "bohr64b3a4 (id 4768499)",
+  "harness": "SciMaster",
+  "method": "Playground CLI submission",
+  "bundle": {
+    "path": "playground-arm.zip",
+    "sha256": "aefab1fd303fdcf2b2463e2ad7cc0d800e9d970b3fe0e68658046df03267839c",
+    "bytes": 262713,
+    "entries": 59
+  },
+  "skill": "literature-kg-builder",
+  "skill_dir": "literature-kg-builder/",
+  "github": {
+    "url": "https://github.com/LiJing-s/Bohr-zzu-weekly/tree/main/week1/15",
+    "verified_public": true,
+    "note": "GITHUB_URL.txt 已置于提交目录根，第一行为直接指向作品目录的链接。仓库经 GitHub API 确认 public、default_branch=main，week1/15 含 SKILL.md 等作品文件。"
+  },
+  "materials": {
+    "skill_dir": "literature-kg-builder/",
+    "session_log": "trace-submit-10.jsonl",
+    "bundle": "playground-arm.zip"
+  },
+  "scoring": {
+    "state": "queued",
+    "queue_position": 1148,
+    "worker_status": "queued",
+    "score": null,
+    "provisional_score": null,
+    "score_is_final": false,
+    "score_max": 100,
+    "strategy": "human_review_only"
+  },
+  "status_query": "playground status --attempt-id 140748",
+  "note": "重新提交（含 GITHUB_URL.txt，5 分附加项）。进入排队（queue_position 1148），尚无临时或最终成绩；scoring.strategy 为 human_review_only。此前 attempt 140236 为无 GitHub 链接的旧提交，以本次为准。"
+}
