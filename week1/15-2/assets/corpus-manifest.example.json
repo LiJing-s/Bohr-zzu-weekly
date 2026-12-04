@@ -1,0 +1,19 @@
+{
+  "_note": "SYNTHETIC EXAMPLE MANIFEST（合成示例清单），不是正式案例材料。",
+  "primary": {
+    "source_id": "paper1",
+    "title": "Synthetic Example Paper 1",
+    "authors": ["Alice Chen", "Bob Wang"],
+    "doi": null,
+    "license": "synthetic",
+    "source_hash": null
+  },
+  "secondary": {
+    "source_id": "paper2",
+    "title": "Synthetic Example Paper 2",
+    "authors": ["Carol Li"],
+    "doi": null,
+    "license": "synthetic",
+    "source_hash": null
+  }
+}
