@@ -1,0 +1,63 @@
+{
+  "schema_version": "playground-submission/v0",
+  "task_id": "challenge-98e5a474",
+  "challenge_id": "challenge-98e5a474",
+  "run_id": "local-20261212t060358z-d00595c1",
+  "created_at": "2026-12-12T06:03:58Z",
+  "task_url": "",
+  "agent": {
+    "name": "playground-cli",
+    "version": "0.1.61",
+    "model": "unknown"
+  },
+  "harness": {
+    "name": "harbor-lbg",
+    "native_trace_format": "auto"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/SKILL.md",
+      "sha256": "43704f32927c6e07d1da486e31ae1a98b32f227d48a3a0ca4738f1b1b6eae73e"
+    },
+    {
+      "path": "outputs/SUBMISSION.md",
+      "sha256": "893cfe29439bba42a8c1d42a38758ab6f803ee3fa978dd08eec54b049b411922"
+    },
+    {
+      "path": "outputs/references/example_spec.json",
+      "sha256": "239acf2481fa094d23ad9420262bf0ddb22ebb525673a42c4eb7d33295a03e74"
+    },
+    {
+      "path": "outputs/references/relationship_grammar.md",
+      "sha256": "a770265e6587957ae250def3952f45006e7b1ded1c3cbef45974ba7c23df98e0"
+    },
+    {
+      "path": "outputs/scripts/grammar.py",
+      "sha256": "07bf393db18e0e3ab381d7da5c3cd3c417de5b4747bb51a71cd58e4714574bdb"
+    },
+    {
+      "path": "outputs/scripts/render_export.py",
+      "sha256": "fd719a1e590dbb0cd8ad393c6312f7d5ac560e1bde5a2942dd8441bc5fc17cd7"
+    },
+    {
+      "path": "outputs/scripts/result_build.py",
+      "sha256": "739152ffef620d0396c3be182dfb259fe1dd1a5f05b0586416e50ba82315b4c1"
+    },
+    {
+      "path": "outputs/scripts/spec_validate.py",
+      "sha256": "e38e8c5969309e4f561644e087a273c4babf81b3b5388d749a684b1c856ef840"
+    },
+    {
+      "path": "outputs/scripts/svg_build.py",
+      "sha256": "a5ab1863addc9eee41a3cd921040f4584f1bca86940ed181c54881f0c275f3dd"
+    },
+    {
+      "path": "outputs/scripts/svg_edit.py",
+      "sha256": "d1d8a0405f476753605636c60ca002b871b4b24ddc159e17084595ae59cd31ed"
+    }
+  ],
+  "privacy": {
+    "redaction": "playground-cli-secret-scan-v0",
+    "contains_raw_credentials": false
+  }
+}

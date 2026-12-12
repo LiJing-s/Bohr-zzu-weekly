@@ -1,0 +1,197 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "challenge-98e5a474",
+    "url": ""
+  },
+  "entrypoint": "src/reproduce.py",
+  "environment": {
+    "dependencies": "requirements.txt"
+  },
+  "execution": {
+    "log_path": "execution/run.log",
+    "artifacts": [
+      {
+        "id": "artifact-1",
+        "path": "outputs/SKILL.md",
+        "kind": "output",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "artifact-2",
+        "path": "outputs/SUBMISSION.md",
+        "kind": "output",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "artifact-3",
+        "path": "outputs/references/example_spec.json",
+        "kind": "output",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "artifact-4",
+        "path": "outputs/references/relationship_grammar.md",
+        "kind": "output",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "artifact-5",
+        "path": "outputs/scripts/grammar.py",
+        "kind": "output",
+        "type": "data",
+        "format": "other"
+      },
+      {
+        "id": "artifact-6",
+        "path": "outputs/scripts/render_export.py",
+        "kind": "output",
+        "type": "data",
+        "format": "other"
+      },
+      {
+        "id": "artifact-7",
+        "path": "outputs/scripts/result_build.py",
+        "kind": "output",
+        "type": "data",
+        "format": "other"
+      },
+      {
+        "id": "artifact-8",
+        "path": "outputs/scripts/spec_validate.py",
+        "kind": "output",
+        "type": "data",
+        "format": "other"
+      },
+      {
+        "id": "artifact-9",
+        "path": "outputs/scripts/svg_build.py",
+        "kind": "output",
+        "type": "data",
+        "format": "other"
+      },
+      {
+        "id": "artifact-10",
+        "path": "outputs/scripts/svg_edit.py",
+        "kind": "output",
+        "type": "data",
+        "format": "other"
+      }
+    ]
+  },
+  "expected_outputs": [
+    {
+      "name": "SKILL.md",
+      "path": "outputs/SKILL.md",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-1"
+      ]
+    },
+    {
+      "name": "SUBMISSION.md",
+      "path": "outputs/SUBMISSION.md",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-2"
+      ]
+    },
+    {
+      "name": "example_spec.json",
+      "path": "outputs/references/example_spec.json",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-3"
+      ]
+    },
+    {
+      "name": "relationship_grammar.md",
+      "path": "outputs/references/relationship_grammar.md",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-4"
+      ]
+    },
+    {
+      "name": "grammar.py",
+      "path": "outputs/scripts/grammar.py",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-5"
+      ]
+    },
+    {
+      "name": "render_export.py",
+      "path": "outputs/scripts/render_export.py",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-6"
+      ]
+    },
+    {
+      "name": "result_build.py",
+      "path": "outputs/scripts/result_build.py",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-7"
+      ]
+    },
+    {
+      "name": "spec_validate.py",
+      "path": "outputs/scripts/spec_validate.py",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-8"
+      ]
+    },
+    {
+      "name": "svg_build.py",
+      "path": "outputs/scripts/svg_build.py",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-9"
+      ]
+    },
+    {
+      "name": "svg_edit.py",
+      "path": "outputs/scripts/svg_edit.py",
+      "type": "data",
+      "comparison_method": "custom",
+      "produced_by": [
+        "artifact-10"
+      ]
+    }
+  ],
+  "characterization": "characterization.json",
+  "trace": "traces/trace.jsonl",
+  "raw_messages": "raw_messages.jsonl",
+  "provenance": {
+    "created_by": "agent",
+    "toolchain": "@paper2arm/playground-cli 0.1.61",
+    "created_at": "2026-12-12T06:03:58Z",
+    "challenge_id": "challenge-98e5a474",
+    "task_id": "challenge-98e5a474",
+    "run_id": "local-20261212t060358z-d00595c1",
+    "model": "unknown",
+    "harness": "harbor-lbg",
+    "declared_model": "",
+    "declared_harness": "",
+    "detected_model": "",
+    "detected_harness": "",
+    "model_source": "fallback",
+    "harness_source": "fallback"
+  }
+}
