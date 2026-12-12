@@ -1,0 +1,24 @@
+{
+  "width": 960,
+  "height": 600,
+  "background": "#FFFFFF",
+  "font_family": "Noto Sans CJK SC",
+  "font_size": 15,
+  "title_size": 24,
+  "axis_title_size": 18,
+  "line_width": 1.4,
+  "axis_color": "#222222",
+  "grid_color": "#D9D9D9",
+  "text_color": "#1F1F1F",
+  "colors": ["#4472C4", "#ED7D31", "#70AD47", "#A5A5A5", "#5B9BD5", "#FFC000"],
+  "heatmap_low": "#F7FBFF",
+  "heatmap_high": "#08519C",
+  "marker_size": 6,
+  "margin": {
+    "left": 100,
+    "right": 42,
+    "top": 112,
+    "bottom": 88
+  },
+  "png_width": 1920
+}
