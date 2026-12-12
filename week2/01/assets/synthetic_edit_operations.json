@@ -1,0 +1,11 @@
+{
+  "operations": [
+    {
+      "op": "set_text",
+      "target_id": "label-control",
+      "expected": "Control C",
+      "value": "Control C2",
+      "evidence": {"file": "assets/synthetic_source.md", "locator": "S2"}
+    }
+  ]
+}

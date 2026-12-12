@@ -1,0 +1,19 @@
+{
+  "case_id": "synthetic-relation-001",
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "main_result": {"type": "string"},
+      "artifacts": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainties": {"type": "array"},
+      "change_records": {"type": "array"},
+      "export_checks": {"type": "object"},
+      "input_checksums": {"type": "array"},
+      "errors": {"type": "array"}
+    },
+    "required": ["case_id", "status", "main_result", "artifacts", "sources", "uncertainties", "change_records", "export_checks", "input_checksums", "errors"]
+  }
+}
