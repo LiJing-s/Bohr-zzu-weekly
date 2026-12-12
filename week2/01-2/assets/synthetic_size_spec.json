@@ -1,0 +1,13 @@
+{
+  "case_id": "synthetic-size-001",
+  "title": "Synthetic relative-size schematic (not an official case)",
+  "canvas": {"width": 1200, "height": 600},
+  "font_family": "DejaVu Sans",
+  "nodes": [
+    {"id": "small", "label": "Small", "size_value": 10, "size_unit": "a.u.", "source": {"file": "assets/synthetic_source.md", "locator": "S7"}},
+    {"id": "medium", "label": "Medium", "size_value": 40, "size_unit": "a.u.", "source": {"file": "assets/synthetic_source.md", "locator": "S7"}},
+    {"id": "large", "label": "Large", "size_value": 90, "size_unit": "a.u.", "source": {"file": "assets/synthetic_source.md", "locator": "S7"}},
+    {"id": "chem", "label": "Ca^2+^ and H~2~O", "size_value": 60, "size_unit": "a.u.", "source": {"file": "assets/synthetic_source.md", "locator": "S7"}}
+  ],
+  "relations": []
+}

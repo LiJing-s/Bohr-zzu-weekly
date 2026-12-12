@@ -1,0 +1,7 @@
+{
+  "elapsed_seconds": null,
+  "manual_edits": null,
+  "model_requests": null,
+  "render_attempts": null,
+  "notes": "Replace nulls only with measured values using the same definitions on both sides; omit unmeasured metrics."
+}

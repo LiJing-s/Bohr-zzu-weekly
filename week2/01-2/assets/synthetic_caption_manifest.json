@@ -1,0 +1,9 @@
+{
+  "title": "Figure 1",
+  "caption_source": {"file": "assets/synthetic_source.md", "locator": "S1-S6"},
+  "panels": [
+    {"label": "A", "spec": "synthetic_relation_spec.json"},
+    {"label": "B", "config": "synthetic_chart_config.json", "data": "synthetic_chart.csv"}
+  ],
+  "abbreviations": ["S: Signal", "M: Mediator", "R: Response", "C: Control"]
+}

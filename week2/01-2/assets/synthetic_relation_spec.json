@@ -1,0 +1,23 @@
+{
+  "case_id": "synthetic-relation-001",
+  "title": "Synthetic relationship example (not an official case)",
+  "canvas": {"width": 1200, "height": 600},
+  "font_family": "DejaVu Sans",
+  "categories": [
+    {"id": "input", "label": "Input", "color": "#2878b5", "marker": "round", "source": {"file": "assets/synthetic_source.md", "locator": "S3"}},
+    {"id": "process", "label": "Process", "color": "#4c9a62", "marker": "rect", "source": {"file": "assets/synthetic_source.md", "locator": "S3"}},
+    {"id": "outcome", "label": "Outcome", "color": "#8a5aa5", "marker": "diamond", "source": {"file": "assets/synthetic_source.md", "locator": "S3"}}
+  ],
+  "nodes": [
+    {"id": "signal", "label": "Signal S", "category": "input", "layer": 0, "source": {"file": "assets/synthetic_source.md", "locator": "S1"}},
+    {"id": "mediator", "label": "Mediator M", "category": "process", "layer": 1, "source": {"file": "assets/synthetic_source.md", "locator": "S1"}},
+    {"id": "response", "label": "Response R", "category": "outcome", "layer": 2, "source": {"file": "assets/synthetic_source.md", "locator": "S1"}},
+    {"id": "control", "label": "Control C", "category": "process", "layer": 1, "source": {"file": "assets/synthetic_source.md", "locator": "S2"}}
+  ],
+  "relations": [
+    {"id": "r1", "type": "activation", "source": "signal", "target": "mediator", "label": "activates", "evidence": {"file": "assets/synthetic_source.md", "locator": "S1"}},
+    {"id": "r2", "type": "causation", "source": "mediator", "target": "response", "label": "causes", "evidence": {"file": "assets/synthetic_source.md", "locator": "S1"}},
+    {"id": "r3", "type": "inhibition", "source": "control", "target": "mediator", "label": "inhibits", "evidence": {"file": "assets/synthetic_source.md", "locator": "S2"}},
+    {"id": "r4", "type": "correlation", "source": "control", "target": "response", "label": "correlates", "evidence": {"file": "assets/synthetic_source.md", "locator": "S2"}}
+  ]
+}

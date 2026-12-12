@@ -1,0 +1,18 @@
+{
+  "case_id": "synthetic-directed-001",
+  "title": "Synthetic directed layout (not an official case)",
+  "canvas": {"width": 1200, "height": 600},
+  "font_family": "DejaVu Sans",
+  "nodes": [
+    {"id": "up", "label": "Upstream", "source": {"file": "assets/synthetic_source.md", "locator": "S6"}},
+    {"id": "mid1", "label": "Mid 1", "source": {"file": "assets/synthetic_source.md", "locator": "S6"}},
+    {"id": "mid2", "label": "Mid 2", "source": {"file": "assets/synthetic_source.md", "locator": "S6"}},
+    {"id": "down", "label": "Downstream", "source": {"file": "assets/synthetic_source.md", "locator": "S6"}}
+  ],
+  "relations": [
+    {"id": "r1", "type": "upstream", "source": "up", "target": "mid1", "label": "feeds", "evidence": {"file": "assets/synthetic_source.md", "locator": "S6"}},
+    {"id": "r2", "type": "upstream", "source": "up", "target": "mid2", "label": "feeds", "evidence": {"file": "assets/synthetic_source.md", "locator": "S6"}},
+    {"id": "r3", "type": "causation", "source": "mid1", "target": "down", "label": "causes", "evidence": {"file": "assets/synthetic_source.md", "locator": "S6"}},
+    {"id": "r4", "type": "causation", "source": "mid2", "target": "down", "label": "causes", "evidence": {"file": "assets/synthetic_source.md", "locator": "S6"}}
+  ]
+}

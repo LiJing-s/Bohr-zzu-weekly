@@ -1,0 +1,19 @@
+{
+  "case_id": "synthetic-chart-001",
+  "title": "Synthetic chart example (not an official case)",
+  "chart_type": "bar",
+  "x_field": "treatment",
+  "y_field": "value",
+  "category_field": "group",
+  "error_field": "error",
+  "x_label": "Treatment",
+  "y_label": "Value",
+  "y_unit": "arbitrary units",
+  "source": {"file": "assets/synthetic_chart.csv", "locator": "synthetic rows 1-6"},
+  "significance": [
+    {"pair": ["Vehicle", "DoseA"], "level": "*", "source": {"file": "assets/synthetic_chart.csv", "locator": "synthetic"}},
+    {"pair": ["DoseA", "DoseB"], "level": "**", "source": {"file": "assets/synthetic_chart.csv", "locator": "synthetic"}}
+  ],
+  "canvas": {"width": 1200, "height": 700},
+  "font_family": "DejaVu Sans"
+}

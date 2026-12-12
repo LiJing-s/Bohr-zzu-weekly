@@ -1,0 +1,19 @@
+{
+  "palette": ["#2878b5", "#d64545", "#2a9d8f", "#8a5aa5", "#e89b3c", "#5b6570"],
+  "markers": ["circle", "square", "diamond", "triangle-up"],
+  "line": {
+    "stroke_width": 2,
+    "axis_stroke": "#5b6570",
+    "grid_stroke": "#dde4ea"
+  },
+  "typography": {
+    "default_font_family": "DejaVu Sans",
+    "title_size": 20,
+    "axis_label_size": 14,
+    "tick_label_size": 12,
+    "legend_label_size": 12,
+    "min_font_pt_note": "Adjust to the target journal; do not treat a vector file as having a fixed raster DPI."
+  },
+  "marker_size": 5,
+  "usage_note": "Colors and markers are assigned deterministically by data category order. A user-supplied color_map must cover every category actually present in the data; extra keys only warn."
+}

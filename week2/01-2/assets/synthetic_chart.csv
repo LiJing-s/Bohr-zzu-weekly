@@ -1,0 +1,7 @@
+treatment,group,value,error
+Vehicle,Control,1.0,0.2
+Vehicle,Control,0.9,0.15
+DoseA,Treated,2.1,0.3
+DoseA,Treated,2.3,0.25
+DoseB,Treated,3.4,0.4
+DoseB,Treated,3.1,0.35
