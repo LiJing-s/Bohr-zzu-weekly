@@ -1,0 +1,20 @@
+{
+  "case_id": "synthetic-group-001",
+  "title": "Synthetic grouped schematic (not an official case)",
+  "canvas": {"width": 1200, "height": 700},
+  "font_family": "DejaVu Sans",
+  "groups": [
+    {"id": "compartment-a", "label": "Compartment A", "members": ["a1", "a2"], "source": {"file": "assets/synthetic_source.md", "locator": "S4"}},
+    {"id": "compartment-b", "label": "Compartment B", "members": ["b1", "b2"], "source": {"file": "assets/synthetic_source.md", "locator": "S4"}}
+  ],
+  "nodes": [
+    {"id": "a1", "label": "Node A1", "group": "compartment-a", "source": {"file": "assets/synthetic_source.md", "locator": "S4"}},
+    {"id": "a2", "label": "Node A2", "group": "compartment-a", "source": {"file": "assets/synthetic_source.md", "locator": "S4"}},
+    {"id": "b1", "label": "Node B1", "group": "compartment-b", "source": {"file": "assets/synthetic_source.md", "locator": "S4"}},
+    {"id": "b2", "label": "Node B2", "group": "compartment-b", "source": {"file": "assets/synthetic_source.md", "locator": "S4"}}
+  ],
+  "relations": [
+    {"id": "r1", "type": "activation", "source": "a1", "target": "a2", "label": "activates", "evidence": {"file": "assets/synthetic_source.md", "locator": "S4"}},
+    {"id": "r2", "type": "causation", "source": "a2", "target": "b1", "label": "causes", "evidence": {"file": "assets/synthetic_source.md", "locator": "S4"}}
+  ]
+}

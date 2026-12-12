@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+  <title>Synthetic source-preserving edit example</title>
+  <g id="entities">
+    <g id="node-control" data-source-file="assets/synthetic_source.md" data-source-locator="S2">
+      <rect id="shape-control" x="40" y="70" width="180" height="72" rx="5" fill="#4c9a62" stroke="#28633a"/>
+      <text id="label-control" x="130" y="113" text-anchor="middle" font-family="DejaVu Sans" font-size="16">Control C</text>
+    </g>
+    <g id="node-fixed">
+      <rect id="shape-fixed" x="360" y="70" width="180" height="72" fill="#e8eef3" stroke="#245b9e"/>
+      <text id="label-fixed" x="450" y="113" text-anchor="middle" font-family="DejaVu Sans" font-size="16">Unchanged target</text>
+    </g>
+  </g>
+</svg>
