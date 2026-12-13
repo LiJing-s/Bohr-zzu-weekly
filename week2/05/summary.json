@@ -1,0 +1,267 @@
+{
+  "synthetic_only": true,
+  "scientific_validity_claim": false,
+  "tests": [
+    {
+      "name": "generate_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "generate",
+        "--spec",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_spec.json",
+        "--output",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generation.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "source_preserving_edit",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "edit",
+        "--input",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--operations",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_edits.json",
+        "--output",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/edited schematic.svg",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/edit.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "render_png_pdf",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "render",
+        "--svg",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--png",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/preview.png",
+        "--pdf",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/preview.pdf",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/render.json",
+        "--require-font",
+        "DejaVu Sans"
+      ],
+      "pass": true
+    },
+    {
+      "name": "result_init_partial",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/case_result.py",
+        "init",
+        "--case",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_case.json",
+        "--result",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/result.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "result_partial_valid",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/case_result.py",
+        "check",
+        "--case",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_case.json",
+        "--result",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/result.json",
+        "--output-root",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/result-check.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "result_wrong_case_fails",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/case_result.py",
+        "check",
+        "--case",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_case.json",
+        "--result",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/wrong-case-result.json",
+        "--output-root",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2"
+      ],
+      "pass": true
+    },
+    {
+      "name": "result_complete_nulls_fail",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/case_result.py",
+        "check",
+        "--case",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_case.json",
+        "--result",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/incomplete-complete-result.json",
+        "--output-root",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2"
+      ],
+      "pass": true
+    },
+    {
+      "name": "result_complete_valid",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/case_result.py",
+        "check",
+        "--case",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_case.json",
+        "--result",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/result.json",
+        "--output-root",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/result-check.json",
+        "--overwrite"
+      ],
+      "pass": true
+    },
+    {
+      "name": "invalid_relation_fails",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "generate",
+        "--spec",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/invalid-spec.json",
+        "--output",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/invalid.svg",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/invalid-report.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "expected_text_mismatch_fails",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "edit",
+        "--input",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--operations",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/bad-edit.json",
+        "--output",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/bad-edit.svg",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/bad-edit-report.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "in_place_edit_fails",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "edit",
+        "--input",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--operations",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_edits.json",
+        "--output",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/in-place.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "repeat_without_overwrite_fails",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "generate",
+        "--spec",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/assets/synthetic_spec.json",
+        "--output",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/repeat.json"
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing_renderer_partial",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "render",
+        "--svg",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--png",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/no-renderer.png",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/missing-renderer.json",
+        "--renderer",
+        "none"
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing_font_partial",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "command": [
+        "/opt/mamba/bin/python3",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/source-bound-schematics/scripts/diagram.py",
+        "render",
+        "--svg",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/generated schematic.svg",
+        "--png",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/no-font.png",
+        "--report",
+        "/bohr-workspace/session-files/0ad16dc4-e9b7-496a-b139-fd8939d66017/bohrium/validation/contract tests v2/missing-font.json",
+        "--require-font",
+        "Definitely Missing Family XYZ"
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "source_spec_sha256": "d63ef90cf72e4adfa2185dad53b11e4bf3e1c66af5c8f20927e5e578c1028247",
+  "original_svg_sha256": "78498aa23c29639a651e255db6a809180f9bdf699e425225849795863864eaa4",
+  "edited_svg_sha256": "7e8ac078e83202931af0fc241a6ecdb1b726612a212455a6226036726e7c1a9e",
+  "result": "all expected exits and assertions passed"
+}

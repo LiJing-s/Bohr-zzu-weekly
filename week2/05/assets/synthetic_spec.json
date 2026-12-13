@@ -1,0 +1,82 @@
+{
+  "schema_version": "source-bound-schematic/v1",
+  "case_id": "synthetic-relay-001",
+  "synthetic": true,
+  "title": "Synthetic relay mechanism (illustrative only)",
+  "font_family": "DejaVu Sans",
+  "canvas": {
+    "width": 1100,
+    "height": 620
+  },
+  "groups": [
+    {
+      "id": "input",
+      "label": "Input",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 1"}
+    },
+    {
+      "id": "relay",
+      "label": "Relay",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 1"}
+    },
+    {
+      "id": "readout",
+      "label": "Readout",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 1"}
+    }
+  ],
+  "entities": [
+    {
+      "id": "kinase_a",
+      "label": "Kinase A",
+      "kind": "protein",
+      "group": "input",
+      "annotation": "37 °C assay",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 2", "quote": "Kinase A 激活 Relay B"}
+    },
+    {
+      "id": "blocker_c",
+      "label": "Blocker C",
+      "kind": "drug",
+      "group": "input",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 3"}
+    },
+    {
+      "id": "relay_b",
+      "label": "Relay B",
+      "kind": "process",
+      "group": "relay",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 2"}
+    },
+    {
+      "id": "reporter_d",
+      "label": "Reporter D",
+      "kind": "apparatus",
+      "group": "readout",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 4"}
+    }
+  ],
+  "relations": [
+    {
+      "id": "activate_relay",
+      "source_entity": "kinase_a",
+      "target_entity": "relay_b",
+      "type": "activation",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 2"}
+    },
+    {
+      "id": "inhibit_relay",
+      "source_entity": "blocker_c",
+      "target_entity": "relay_b",
+      "type": "inhibition",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 3"}
+    },
+    {
+      "id": "cause_readout",
+      "source_entity": "relay_b",
+      "target_entity": "reporter_d",
+      "type": "causal",
+      "source": {"file": "assets/synthetic_source.md", "locator": "paragraph 4"}
+    }
+  ]
+}
