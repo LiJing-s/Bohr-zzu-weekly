@@ -1,0 +1,293 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "elements": [
+    {
+      "element_id": "F1",
+      "element_type": "entity",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "P1",
+      "element_type": "entity",
+      "source_refs": [
+        "src-material-p1",
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        },
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "R1",
+      "element_type": "entity",
+      "source_refs": [
+        "src-material-p1",
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        },
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "T1",
+      "element_type": "entity",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "C1",
+      "element_type": "entity",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "F1-out",
+      "element_type": "port",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "P1-in",
+      "element_type": "port",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "P1-out",
+      "element_type": "port",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "R1-in",
+      "element_type": "port",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "T1-out",
+      "element_type": "port",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "C1-in",
+      "element_type": "port",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "feed-to-pump",
+      "element_type": "connection",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "pump-to-reactor",
+      "element_type": "connection",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "sources": [
+        {
+          "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p1",
+          "locator": "Paragraph 1",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "sensor-to-controller",
+      "element_type": "connection",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "step-pump",
+      "element_type": "step",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    },
+    {
+      "element_id": "step-reactor",
+      "element_type": "step",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "sources": [
+        {
+          "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+          "file": "examples/minimal/material.md",
+          "id": "src-material-p2",
+          "locator": "Paragraph 2",
+          "version": "synthetic-example-1"
+        }
+      ]
+    }
+  ],
+  "source_register": [
+    {
+      "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+      "file": "examples/minimal/material.md",
+      "id": "src-material-p1",
+      "locator": "Paragraph 1",
+      "version": "synthetic-example-1"
+    },
+    {
+      "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+      "file": "examples/minimal/material.md",
+      "id": "src-material-p2",
+      "locator": "Paragraph 2",
+      "version": "synthetic-example-1"
+    }
+  ]
+}

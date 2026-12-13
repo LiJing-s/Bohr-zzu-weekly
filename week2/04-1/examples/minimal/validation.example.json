@@ -1,0 +1,12 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "error_count": 0,
+  "errors": [],
+  "mechanical_consistency": "passed",
+  "scientific_semantics": "not_determined_by_script",
+  "status": "passed",
+  "tool": "diagram_tool",
+  "tool_version": "1.0.0",
+  "warning_count": 0,
+  "warnings": []
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "source-bound-diagram/v1",
+  "case_id": "synthetic-minimal-001",
+  "title": "Synthetic Solution A feed and temperature monitoring setup",
+  "diagram_type": "apparatus",
+  "canvas": {"width": 1500, "height": 720, "background": "#FFFFFF"},
+  "source_register": [
+    {
+      "id": "src-material-p1",
+      "file": "examples/minimal/material.md",
+      "locator": "Paragraph 1",
+      "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+      "version": "synthetic-example-1"
+    },
+    {
+      "id": "src-material-p2",
+      "file": "examples/minimal/material.md",
+      "locator": "Paragraph 2",
+      "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+      "version": "synthetic-example-1"
+    }
+  ],
+  "entities": [
+    {"id": "F1", "label": "Reservoir F1\nSolution A", "kind": "apparatus", "source_refs": ["src-material-p1"]},
+    {"id": "P1", "label": "Pump P1", "kind": "apparatus", "source_refs": ["src-material-p1", "src-material-p2"]},
+    {"id": "R1", "label": "Reactor R1", "kind": "apparatus", "source_refs": ["src-material-p1", "src-material-p2"]},
+    {"id": "T1", "label": "Temperature sensor T1", "kind": "data", "source_refs": ["src-material-p2"]},
+    {"id": "C1", "label": "Controller C1", "kind": "process", "source_refs": ["src-material-p2"]}
+  ],
+  "ports": [
+    {"id": "F1-out", "entity_id": "F1", "label": "outlet", "direction": "out", "source_refs": ["src-material-p1"]},
+    {"id": "P1-in", "entity_id": "P1", "label": "inlet", "direction": "in", "source_refs": ["src-material-p1"]},
+    {"id": "P1-out", "entity_id": "P1", "label": "outlet", "direction": "out", "source_refs": ["src-material-p1"]},
+    {"id": "R1-in", "entity_id": "R1", "label": "inlet", "direction": "in", "source_refs": ["src-material-p1"]},
+    {"id": "T1-out", "entity_id": "T1", "label": "reading", "direction": "out", "source_refs": ["src-material-p2"]},
+    {"id": "C1-in", "entity_id": "C1", "label": "input", "direction": "in", "source_refs": ["src-material-p2"]}
+  ],
+  "connections": [
+    {"id": "feed-to-pump", "from": "F1", "to": "P1", "from_port": "F1-out", "to_port": "P1-in", "kind": "material", "direction": "forward", "label": "Solution A", "source_refs": ["src-material-p1"], "evidence_status": "explicit"},
+    {"id": "pump-to-reactor", "from": "P1", "to": "R1", "from_port": "P1-out", "to_port": "R1-in", "kind": "material", "direction": "forward", "label": "Solution A", "source_refs": ["src-material-p1"], "evidence_status": "explicit"},
+    {"id": "sensor-to-controller", "from": "T1", "to": "C1", "from_port": "T1-out", "to_port": "C1-in", "kind": "information", "direction": "forward", "label": "temperature readings", "source_refs": ["src-material-p2"], "evidence_status": "explicit"}
+  ],
+  "steps": [
+    {"id": "step-pump", "order": 1, "branch": "main", "entity_id": "P1", "label": "Operate pump P1", "source_refs": ["src-material-p2"]},
+    {"id": "step-reactor", "order": 2, "branch": "main", "entity_id": "R1", "label": "Operate reactor R1", "source_refs": ["src-material-p2"]}
+  ],
+  "data_series": [],
+  "annotations": [
+    {"text": "SYNTHETIC EXAMPLE — NOT AN OFFICIAL CASE RESULT", "x": 60, "y": 675, "source_refs": ["src-material-p1"]}
+  ],
+  "uncertainties": [],
+  "change_records": []
+}

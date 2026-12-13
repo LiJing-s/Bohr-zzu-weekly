@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="720" viewBox="0 0 1500 720" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Synthetic Solution A feed and temperature monitoring setup</title>
+<desc id="svg-desc">Editable source-bound apparatus diagram. Case synthetic-minimal-001. Scientific semantics require review against the registered sources.</desc>
+<metadata>generator=diagram_tool 1.0.0; schema=source-bound-diagram/v1; case_id=synthetic-minimal-001</metadata>
+<defs><marker id="arrow-material" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 Z" fill="#0072B2"/></marker><marker id="arrow-energy" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 Z" fill="#D55E00"/></marker><marker id="arrow-information" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 Z" fill="#009E73"/></marker><marker id="arrow-sequence" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 Z" fill="#4B5563"/></marker><marker id="arrow-dependency" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 Z" fill="#CC79A7"/></marker><filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/></filter></defs>
+<rect id="canvas-background" x="0" y="0" width="1500.0" height="720.0" fill="#FFFFFF"/>
+<g id="layer-title" data-layer="title">
+<text x="750.00" y="55.00" text-anchor="middle" font-size="30" font-weight="600" fill="#172B4D" ><tspan x="750.00" dy="0">Synthetic Solution A feed and temperature monitoring setup</tspan></text>
+<text x="1460.0" y="88" text-anchor="end" font-size="13" fill="#64748B">Case: synthetic-minimal-001</text>
+</g>
+<g id="layer-connections" data-layer="connections" fill="none">
+<g id="conn-feed-to-pump" data-connection-id="feed-to-pump" data-source-refs="src-material-p1" data-evidence="explicit">
+<path d="M 310.00 280.00 L 475.00 280.00 L 475.00 272.00 L 640.00 272.00" stroke="#0072B2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-material)"/>
+<rect x="469.0" y="248.0" width="4" height="4" fill="none"/>
+<text x="475.00" y="266.00" text-anchor="middle" font-size="14" font-weight="400" fill="#0072B2" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"><tspan x="475.00" dy="0">Solution A</tspan></text>
+<title>Solution A; sources: src-material-p1</title></g>
+<g id="conn-pump-to-reactor" data-connection-id="pump-to-reactor" data-source-refs="src-material-p1" data-evidence="explicit">
+<path d="M 860.00 288.00 L 1025.00 288.00 L 1025.00 360.00 L 1190.00 360.00" stroke="#0072B2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-material)"/>
+<rect x="1019.0" y="296.0" width="4" height="4" fill="none"/>
+<text x="1025.00" y="314.00" text-anchor="middle" font-size="14" font-weight="400" fill="#0072B2" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"><tspan x="1025.00" dy="0">Solution A</tspan></text>
+<title>Solution A; sources: src-material-p1</title></g>
+<g id="conn-sensor-to-controller" data-connection-id="sensor-to-controller" data-source-refs="src-material-p2" data-evidence="explicit">
+<path d="M 310.00 440.00 L 475.00 440.00 L 475.00 440.00 L 640.00 440.00" stroke="#009E73" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4" marker-end="url(#arrow-information)"/>
+<rect x="469.0" y="412.0" width="4" height="4" fill="none"/>
+<text x="475.00" y="430.00" text-anchor="middle" font-size="14" font-weight="400" fill="#009E73" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"><tspan x="475.00" dy="0">temperature readings</tspan></text>
+<title>temperature readings; sources: src-material-p2</title></g>
+</g>
+<g id="layer-entities" data-layer="entities" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<g id="n-F1" data-element-id="F1" data-kind="apparatus" data-source-refs="src-material-p1">
+<rect x="90.00" y="230.00" width="220.00" height="100.00" rx="16" fill="#E3F2FD" stroke="#64748B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+<text x="200.00" y="273.00" text-anchor="middle" font-size="17" font-weight="500" fill="#172B4D" ><tspan x="200.00" dy="0">Reservoir F1 Solution A</tspan></text>
+<text x="200.00" y="318.00" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B" ><tspan x="200.00" dy="0">src-material-p1</tspan></text>
+<title>Reservoir F1
+Solution A; kind=apparatus; sources=src-material-p1</title>
+</g>
+<g id="n-P1" data-element-id="P1" data-kind="apparatus" data-source-refs="src-material-p1,src-material-p2">
+<rect x="640.00" y="230.00" width="220.00" height="100.00" rx="16" fill="#E3F2FD" stroke="#64748B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+<circle cx="658.0" cy="248.0" r="15" fill="#172B4D"/>
+<text x="658.00" y="254.00" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF" ><tspan x="658.00" dy="0">1</tspan></text>
+<text x="750.00" y="273.00" text-anchor="middle" font-size="17" font-weight="500" fill="#172B4D" ><tspan x="750.00" dy="0">Pump P1</tspan></text>
+<text x="750.00" y="318.00" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B" ><tspan x="750.00" dy="0">src-material-p1, src-material-p2</tspan></text>
+<title>Pump P1; kind=apparatus; sources=src-material-p1, src-material-p2</title>
+</g>
+<g id="n-R1" data-element-id="R1" data-kind="apparatus" data-source-refs="src-material-p1,src-material-p2">
+<rect x="1190.00" y="310.00" width="220.00" height="100.00" rx="16" fill="#E3F2FD" stroke="#64748B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+<circle cx="1208.0" cy="328.0" r="15" fill="#172B4D"/>
+<text x="1208.00" y="334.00" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF" ><tspan x="1208.00" dy="0">2</tspan></text>
+<text x="1300.00" y="353.00" text-anchor="middle" font-size="17" font-weight="500" fill="#172B4D" ><tspan x="1300.00" dy="0">Reactor R1</tspan></text>
+<text x="1300.00" y="398.00" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B" ><tspan x="1300.00" dy="0">src-material-p1, src-material-p2</tspan></text>
+<title>Reactor R1; kind=apparatus; sources=src-material-p1, src-material-p2</title>
+</g>
+<g id="n-T1" data-element-id="T1" data-kind="data" data-source-refs="src-material-p2">
+<rect x="90.00" y="390.00" width="220.00" height="100.00" rx="7" fill="#FFF4E5" stroke="#64748B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+<text x="200.00" y="433.00" text-anchor="middle" font-size="17" font-weight="500" fill="#172B4D" ><tspan x="200.00" dy="0">Temperature sensor T1</tspan></text>
+<text x="200.00" y="478.00" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B" ><tspan x="200.00" dy="0">src-material-p2</tspan></text>
+<title>Temperature sensor T1; kind=data; sources=src-material-p2</title>
+</g>
+<g id="n-C1" data-element-id="C1" data-kind="process" data-source-refs="src-material-p2">
+<rect x="640.00" y="390.00" width="220.00" height="100.00" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+<text x="750.00" y="433.00" text-anchor="middle" font-size="17" font-weight="500" fill="#172B4D" ><tspan x="750.00" dy="0">Controller C1</tspan></text>
+<text x="750.00" y="478.00" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B" ><tspan x="750.00" dy="0">src-material-p2</tspan></text>
+<title>Controller C1; kind=process; sources=src-material-p2</title>
+</g>
+</g>
+<g id="layer-annotations" data-layer="annotations">
+<g id="annotation-0" data-source-refs="src-material-p1"><text x="60.00" y="675.00" text-anchor="start" font-size="14" font-weight="400" fill="#475569" ><tspan x="60.00" dy="0">SYNTHETIC EXAMPLE — NOT AN OFFICIAL CASE RESULT</tspan></text></g>
+</g>
+<g id="layer-legend" data-layer="legend">
+<line x1="530.0" y1="678.0" x2="575.0" y2="678.0" stroke="#0072B2" stroke-width="2.5" marker-end="url(#arrow-material)"/>
+<text x="588.00" y="683.00" text-anchor="start" font-size="14" font-weight="400" fill="#374151" ><tspan x="588.00" dy="0">Material</tspan></text>
+<line x1="750.0" y1="678.0" x2="795.0" y2="678.0" stroke="#009E73" stroke-width="2.5" stroke-dasharray="3 4" marker-end="url(#arrow-information)"/>
+<text x="808.00" y="683.00" text-anchor="start" font-size="14" font-weight="400" fill="#374151" ><tspan x="808.00" dy="0">Information</tspan></text>
+</g>
+</svg>
