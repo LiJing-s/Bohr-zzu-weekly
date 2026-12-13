@@ -1,0 +1,166 @@
+{
+  "schema_version": "editable-relationship-spec/v1",
+  "case_id": "synthetic-demo",
+  "title": "SYNTHETIC EXAMPLE: activation and inhibition (illustrative)",
+  "canvas": {
+    "width": 1200,
+    "height": 720
+  },
+  "entities": [
+    {
+      "id": "ligand_a",
+      "label": "Synthetic ligand A",
+      "kind": "molecule",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    },
+    {
+      "id": "receptor_b",
+      "label": "Receptor B",
+      "kind": "molecule",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    },
+    {
+      "id": "reporter_c",
+      "label": "Reporter C",
+      "kind": "process",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "Illustrative response",
+          "value": 2.5,
+          "unit": "fold",
+          "sources": [
+            {
+              "file": "synthetic-notes.md",
+              "locator": "paragraph 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inhibitor_d",
+      "label": "Synthetic inhibitor D",
+      "kind": "molecule",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_activation",
+      "type": "activation",
+      "from": "ligand_a",
+      "to": "receptor_b",
+      "label": "activates",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    },
+    {
+      "id": "rel_causal",
+      "type": "causal",
+      "from": "receptor_b",
+      "to": "reporter_c",
+      "label": "leads to",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    },
+    {
+      "id": "rel_inhibition",
+      "type": "inhibition",
+      "from": "inhibitor_d",
+      "to": "reporter_c",
+      "label": "inhibits",
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "group_module",
+      "label": "Synthetic module",
+      "members": [
+        "receptor_b",
+        "reporter_c"
+      ],
+      "sources": [
+        {
+          "file": "synthetic-notes.md",
+          "locator": "paragraph 1"
+        }
+      ]
+    }
+  ],
+  "data_mappings": [
+    {
+      "id": "map_conditions",
+      "file": "synthetic-conditions.csv",
+      "category_column": "condition",
+      "categories": [
+        {
+          "value": "control",
+          "label": "Control",
+          "color": "#0072B2",
+          "marker": "circle"
+        },
+        {
+          "value": "treated",
+          "label": "Treated",
+          "color": "#D55E00",
+          "marker": "square"
+        }
+      ],
+      "target_ids": [],
+      "sources": [
+        {
+          "file": "synthetic-conditions.csv",
+          "locator": "condition column, data rows 1-2"
+        }
+      ]
+    }
+  ],
+  "uncertainties": [],
+  "provenance": {
+    "inputs": [
+      {
+        "path": "synthetic-notes.md",
+        "sha256": "36b3103fc34d323c689d5d9e45dee0d81e3e1a4e395a1edb7cf092a69124b7c1"
+      },
+      {
+        "path": "synthetic-conditions.csv",
+        "sha256": "6519feb9f972e2e01c50184677beaf401b40ec84ec221c0a5b684c7aabc91867"
+      }
+    ]
+  }
+}
