@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "case_id": "SYN-FIGURE",
+  "title": "Synthetic pathway - schema demonstration only",
+  "canvas": {
+    "width_px": 1400,
+    "height_px": 900,
+    "dpi": 160,
+    "font_candidates": ["DejaVu Sans", "Arial", "Noto Sans CJK SC"]
+  },
+  "compartments": [
+    {"id": "extracellular", "label": "Extracellular", "bounds": [0.05, 0.73, 0.68, 0.18], "color": "#90CDF4", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/compartments/extracellular", "version": "1.0"}},
+    {"id": "membrane", "label": "Membrane", "bounds": [0.05, 0.64, 0.68, 0.07], "color": "#F6AD55", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/compartments/membrane", "version": "1.0"}},
+    {"id": "cytosol", "label": "Cytosol", "bounds": [0.05, 0.24, 0.68, 0.38], "color": "#9AE6B4", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/compartments/cytosol", "version": "1.0"}},
+    {"id": "nucleus", "label": "Nucleus", "bounds": [0.05, 0.05, 0.68, 0.17], "color": "#D6BCFA", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/compartments/nucleus", "version": "1.0"}}
+  ],
+  "entities": [
+    {"id": "ligand", "label": "Ligand", "entity_type": "metabolite", "compartment": "extracellular", "position": [0.12, 0.82], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/ligand", "version": "1.0"}},
+    {"id": "receptor", "label": "Receptor", "entity_type": "receptor", "compartment": "membrane", "position": [0.28, 0.675], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/receptor", "version": "1.0"}},
+    {"id": "kinase", "label": "Kinase", "entity_type": "protein", "compartment": "cytosol", "position": [0.43, 0.49], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/kinase", "version": "1.0"}},
+    {"id": "effector", "label": "Effector", "entity_type": "protein", "compartment": "cytosol", "position": [0.23, 0.34], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/effector", "version": "1.0"}},
+    {"id": "tf_cytosol", "label": "TF (cytosol)", "entity_type": "protein", "compartment": "cytosol", "position": [0.59, 0.40], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/tf_cytosol", "version": "1.0"}},
+    {"id": "tf_nucleus", "label": "TF (nucleus)", "entity_type": "protein", "compartment": "nucleus", "position": [0.63, 0.13], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/tf_nucleus", "version": "1.0"}},
+    {"id": "target_gene", "label": "TARGET (gene)", "entity_type": "gene", "compartment": "nucleus", "position": [0.35, 0.13], "evidence": {"citation": "Synthetic example only; not biological evidence", "locator": "example_spec.json#/entities/target_gene", "version": "1.0"}}
+  ],
+  "relations": [
+    {"id": "r_bind", "source": "ligand", "target": "receptor", "type": "binding", "direction": "undirected", "certainty": "certain", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_bind", "version": "1.0"}},
+    {"id": "r_activate", "source": "receptor", "target": "kinase", "type": "activation", "direction": "source_to_target", "certainty": "certain", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_activate", "version": "1.0"}},
+    {"id": "r_branch", "source": "kinase", "target": "effector", "type": "activation", "direction": "source_to_target", "certainty": "certain", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_branch", "version": "1.0"}},
+    {"id": "r_phosphorylate", "source": "kinase", "target": "tf_cytosol", "type": "phosphorylation", "direction": "source_to_target", "certainty": "certain", "label": "P", "label_position": [0.49, 0.57], "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_phosphorylate", "version": "1.0"}},
+    {"id": "r_transport", "source": "tf_cytosol", "target": "tf_nucleus", "type": "transport", "direction": "source_to_target", "certainty": "certain", "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_transport", "version": "1.0"}},
+    {"id": "r_feedback", "source": "tf_nucleus", "target": "kinase", "type": "inhibition", "direction": "source_to_target", "certainty": "inferred", "feedback": true, "curvature": -0.28, "label_position": [0.47, 0.29], "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_feedback", "version": "1.0"}},
+    {"id": "r_unknown", "source": "effector", "target": "target_gene", "type": "unknown", "direction": "unknown", "certainty": "uncertain", "label": "unresolved", "label_position": [0.20, 0.26], "evidence": {"citation": "Synthetic example only", "locator": "example_spec.json#/relations/r_unknown", "version": "1.0"}}
+  ],
+  "uncertainties": [
+    {"id": "r_unknown", "reason": "Synthetic demonstration of an unresolved relation and direction", "action": "Do not infer an arrow without additional source evidence"}
+  ],
+  "change_records": [],
+  "legend_notes": ["Synthetic schema example; not a validated biological mechanism."]
+}

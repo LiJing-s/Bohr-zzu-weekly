@@ -1,0 +1,140 @@
+{
+  "artifacts": "/app/work/skill-tests/bio-skill-test-q96krrv1",
+  "scope": "Synthetic machine checks only; no official cases, baseline comparison, score, or visual review",
+  "status": "passed",
+  "tests": [
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"complete\", \"output\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/first\", \"warnings\": 0}\n",
+      "test": "linear_branch_feedback_multicompartment_unknown"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"complete\", \"output\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/second\", \"warnings\": 0}\n",
+      "test": "repeatability"
+    },
+    {
+      "passed": true,
+      "test": "deterministic_core_artifacts"
+    },
+    {
+      "observed": "complete",
+      "passed": true,
+      "test": "complete_machine_status"
+    },
+    {
+      "passed": true,
+      "test": "unknown_direction_retained"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"complete\", \"output\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/mapped\", \"warnings\": 0}\n",
+      "test": "valid_color_and_size_mapping"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"complete\", \"output\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/ambiguous\", \"warnings\": 1}\n",
+      "test": "ambiguous_gene_protein_labels"
+    },
+    {
+      "passed": true,
+      "test": "ambiguity_warning"
+    },
+    {
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stderr": "ERROR: Invalid diagram specification:\n- relation r_bind: direction must be one of ['bidirectional', 'source_to_target', 'undirected', 'unknown']; use unknown when absent\n",
+      "stdout": "",
+      "test": "missing_direction_rejected"
+    },
+    {
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stderr": "ERROR: Invalid diagram specification:\n- entity ligand: explicit color conflicts with node_color data mapping\n",
+      "stdout": "",
+      "test": "legend_mapping_conflict_rejected"
+    },
+    {
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stderr": "ERROR: Invalid diagram specification:\n- relation r_bind: unknown target entity not-an-entity\n",
+      "stdout": "",
+      "test": "unknown_relation_target_rejected"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"complete\", \"output\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/edited/mechanism.svg\", \"before\": \"Receptor\", \"after\": \"R1\"}\n",
+      "test": "source_preserving_label_edit"
+    },
+    {
+      "passed": true,
+      "test": "original_svg_unchanged"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "/app/submission/scripts/export_svg.py:136: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n  pixels = list(preview.getdata())\n",
+      "stdout": "{\"status\": \"complete\", \"report\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/edited/export-checks.json\"}\n",
+      "test": "edited_svg_reexport"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"complete\", \"files\": 2, \"output\": \"/app/work/skill-tests/bio-skill-test-q96krrv1/case-inventory.json\"}\n",
+      "test": "inspect_actual_case_contract"
+    },
+    {
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 1}\n",
+      "test": "valid_result_contract"
+    },
+    {
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 1}\n",
+      "test": "incomplete_result_rejected"
+    },
+    {
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 1}\n",
+      "test": "missing_public_contract_field_rejected"
+    },
+    {
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stderr": "",
+      "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 1}\n",
+      "test": "missing_declared_artifact_rejected"
+    }
+  ]
+}
