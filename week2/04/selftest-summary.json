@@ -1,0 +1,543 @@
+{
+  "status": "passed",
+  "scope": "Synthetic inputs only; no platform cases, whiteboards or benchmark claims.",
+  "work_directory": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl",
+  "checks_total": 74,
+  "command_checks": 53,
+  "assertion_checks": 21,
+  "checks_passed": 74,
+  "checks_failed": 0,
+  "failed": [],
+  "results": [
+    {
+      "name": "package_main_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/package_main_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/package_main_success.stderr.txt"
+    },
+    {
+      "name": "package_binary_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/package_binary_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/package_binary_failure.stderr.txt"
+    },
+    {
+      "name": "probe_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/probe_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/probe_success.stderr.txt"
+    },
+    {
+      "name": "validate_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_success.stderr.txt"
+    },
+    {
+      "name": "validate_invalid_spec_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_invalid_spec_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_invalid_spec_failure.stderr.txt"
+    },
+    {
+      "name": "generate_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_success.stderr.txt"
+    },
+    {
+      "name": "generate_repeat_refuses_overwrite",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_repeat_refuses_overwrite.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_repeat_refuses_overwrite.stderr.txt"
+    },
+    {
+      "name": "repeat_preserved_original",
+      "passed": true,
+      "detail": "existing SVG hash must remain unchanged"
+    },
+    {
+      "name": "inspect_semantics_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_semantics_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_semantics_success.stderr.txt"
+    },
+    {
+      "name": "skip_layer_edge_routed",
+      "passed": true,
+      "detail": "skip-layer inhibition edge must avoid the intervening node"
+    },
+    {
+      "name": "generate_small_canvas_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_small_canvas_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_small_canvas_failure.stderr.txt"
+    },
+    {
+      "name": "small_canvas_not_created",
+      "passed": true,
+      "detail": "failed generation must not create SVG"
+    },
+    {
+      "name": "inspect_raster_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_raster_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_raster_failure.stderr.txt"
+    },
+    {
+      "name": "edit_preserving_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_preserving_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_preserving_success.stderr.txt"
+    },
+    {
+      "name": "edit_source_unchanged",
+      "passed": true,
+      "detail": "input SVG must not be modified"
+    },
+    {
+      "name": "edit_non_target_preserved",
+      "passed": true,
+      "detail": "non-target semantic changes must be empty"
+    },
+    {
+      "name": "edit_target_text_changed",
+      "passed": true,
+      "detail": "only target label should change"
+    },
+    {
+      "name": "inspect_edited_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_edited_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_edited_success.stderr.txt"
+    },
+    {
+      "name": "edit_unsafe_attribute_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_unsafe_attribute_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_unsafe_attribute_failure.stderr.txt"
+    },
+    {
+      "name": "unsafe_edit_not_created",
+      "passed": true,
+      "detail": "unsafe edit must not create output"
+    },
+    {
+      "name": "edit_in_place_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_in_place_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_in_place_failure.stderr.txt"
+    },
+    {
+      "name": "render_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_success.stderr.txt"
+    },
+    {
+      "name": "png_real_dimensions",
+      "passed": true,
+      "detail": "PNG must have real IHDR dimensions"
+    },
+    {
+      "name": "pdf_real_page",
+      "passed": true,
+      "detail": "PDF must contain one readable page"
+    },
+    {
+      "name": "pdfinfo_open",
+      "passed": true,
+      "detail": "pdfinfo must open the rendered PDF"
+    },
+    {
+      "name": "pdf_rerender_open",
+      "passed": true,
+      "detail": "pdftoppm must rasterize the PDF"
+    },
+    {
+      "name": "render_missing_backend_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_missing_backend_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_missing_backend_failure.stderr.txt"
+    },
+    {
+      "name": "missing_backend_partial",
+      "passed": true,
+      "detail": "missing backend must preserve SVG and report partial"
+    },
+    {
+      "name": "render_missing_font_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_missing_font_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_missing_font_failure.stderr.txt"
+    },
+    {
+      "name": "missing_font_partial",
+      "passed": true,
+      "detail": "font substitution must not be reported as success"
+    },
+    {
+      "name": "render_invalid_svg_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_invalid_svg_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_invalid_svg_failure.stderr.txt"
+    },
+    {
+      "name": "result_complete_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_complete_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_complete_success.stderr.txt"
+    },
+    {
+      "name": "result_contract_complete",
+      "passed": true,
+      "detail": "recognized synthetic fields and case_id must be preserved"
+    },
+    {
+      "name": "result_missing_field_partial",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_missing_field_partial.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_missing_field_partial.stderr.txt"
+    },
+    {
+      "name": "missing_field_null",
+      "passed": true,
+      "detail": "missing contract field must be retained as null"
+    },
+    {
+      "name": "result_invalid_artifact_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_invalid_artifact_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_invalid_artifact_failure.stderr.txt"
+    },
+    {
+      "name": "result_case_mismatch_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_case_mismatch_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_case_mismatch_failure.stderr.txt"
+    },
+    {
+      "name": "result_unknown_contract_partial",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_unknown_contract_partial.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_unknown_contract_partial.stderr.txt"
+    },
+    {
+      "name": "generated_label_roundtrip_edit",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generated_label_roundtrip_edit.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generated_label_roundtrip_edit.stderr.txt"
+    },
+    {
+      "name": "generated_label_roundtrip_inspect",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generated_label_roundtrip_inspect.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generated_label_roundtrip_inspect.stderr.txt"
+    },
+    {
+      "name": "generated_edit_preserves_all_ids",
+      "passed": true,
+      "detail": "generated label edit must preserve tspan and other XML IDs"
+    },
+    {
+      "name": "edit_comments_and_unided_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_comments_and_unided_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_comments_and_unided_success.stderr.txt"
+    },
+    {
+      "name": "comments_pi_unided_preserved",
+      "passed": true,
+      "detail": "comments, PI and un-IDed content must survive source-preserving edit"
+    },
+    {
+      "name": "edit_report_input_alias_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_report_input_alias_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/edit_report_input_alias_failure.stderr.txt"
+    },
+    {
+      "name": "alias_did_not_overwrite_input",
+      "passed": true,
+      "detail": "report alias must never overwrite original SVG"
+    },
+    {
+      "name": "generate_report_spec_alias_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_report_spec_alias_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_report_spec_alias_failure.stderr.txt"
+    },
+    {
+      "name": "render_missing_input_reports_partial",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_missing_input_reports_partial.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_missing_input_reports_partial.stderr.txt"
+    },
+    {
+      "name": "missing_input_render_report",
+      "passed": true,
+      "detail": "missing input must still produce structured partial render report"
+    },
+    {
+      "name": "render_output_escape_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_output_escape_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_output_escape_failure.stderr.txt"
+    },
+    {
+      "name": "escape_output_not_created",
+      "passed": true,
+      "detail": "render output must not escape out-dir"
+    },
+    {
+      "name": "render_external_reference_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_external_reference_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_external_reference_failure.stderr.txt"
+    },
+    {
+      "name": "generate_xml_id_collision_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_xml_id_collision_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_xml_id_collision_failure.stderr.txt"
+    },
+    {
+      "name": "validate_nonfinite_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_nonfinite_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_nonfinite_failure.stderr.txt"
+    },
+    {
+      "name": "generate_long_label_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_long_label_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_long_label_failure.stderr.txt"
+    },
+    {
+      "name": "generate_multirow_obstacle_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_multirow_obstacle_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/generate_multirow_obstacle_success.stderr.txt"
+    },
+    {
+      "name": "inspect_multirow_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_multirow_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_multirow_success.stderr.txt"
+    },
+    {
+      "name": "result_fake_draft_artifact_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_fake_draft_artifact_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_fake_draft_artifact_failure.stderr.txt"
+    },
+    {
+      "name": "result_complete_zero_artifacts_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_complete_zero_artifacts_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_complete_zero_artifacts_failure.stderr.txt"
+    },
+    {
+      "name": "result_stale_render_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_stale_render_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_stale_render_failure.stderr.txt"
+    },
+    {
+      "name": "result_required_field_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_required_field_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_required_field_failure.stderr.txt"
+    },
+    {
+      "name": "result_schema_type_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_schema_type_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_schema_type_failure.stderr.txt"
+    },
+    {
+      "name": "result_truncated_png_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_truncated_png_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_truncated_png_failure.stderr.txt"
+    },
+    {
+      "name": "inspect_comments_pi_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_comments_pi_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/inspect_comments_pi_success.stderr.txt"
+    },
+    {
+      "name": "render_comments_pi_success",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_comments_pi_success.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_comments_pi_success.stderr.txt"
+    },
+    {
+      "name": "render_css_attribute_url_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_css_attribute_url_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_css_attribute_url_failure.stderr.txt"
+    },
+    {
+      "name": "render_css_style_url_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_css_style_url_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_css_style_url_failure.stderr.txt"
+    },
+    {
+      "name": "render_font_substring_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_font_substring_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/render_font_substring_failure.stderr.txt"
+    },
+    {
+      "name": "validate_overflow_number_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_overflow_number_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/validate_overflow_number_failure.stderr.txt"
+    },
+    {
+      "name": "result_null_uncertainty_controlled_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_null_uncertainty_controlled_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_null_uncertainty_controlled_failure.stderr.txt"
+    },
+    {
+      "name": "null_uncertainty_result_written",
+      "passed": true,
+      "detail": "schema-invalid uncertainty must still produce partial result, not crash"
+    },
+    {
+      "name": "result_array_inspection_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_array_inspection_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_array_inspection_failure.stderr.txt"
+    },
+    {
+      "name": "result_array_render_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_array_render_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_array_render_failure.stderr.txt"
+    },
+    {
+      "name": "result_malformed_spec_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_malformed_spec_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_malformed_spec_failure.stderr.txt"
+    },
+    {
+      "name": "result_different_inspection_spec_failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "stdout_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_different_inspection_spec_failure.stdout.txt",
+      "stderr_log": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/664452f6-a903-45cc-b276-66d92c8dc9cb/bohrium/development/selftest-s1vgzqhl/logs/result_different_inspection_spec_failure.stderr.txt"
+    }
+  ],
+  "manual_visual_review": "Performed separately on the rendered PNG; not inferred from export success."
+}

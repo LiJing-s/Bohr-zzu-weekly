@@ -1,0 +1,9 @@
+{
+  "case_id": "synthetic-apparatus-001",
+  "primary_result": "diagram.svg",
+  "sources": [
+    {"element_id": "reservoir", "file": "synthetic_method.md", "locator": "合成材料，第1条"}
+  ],
+  "uncertainty": ["合成示例仅验证软件行为，不证明平台正式案例的科学准确性。"],
+  "change_records": ["由 synthetic_spec.json 确定性生成；未使用正式案例材料。"]
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "synthetic-apparatus-001",
+  "task": "合成示例：根据 synthetic_method.md 生成可编辑关系图并导出预览。",
+  "materials": ["synthetic_method.md"],
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["complete", "partial", "failed"]},
+      "primary_result": {"type": ["string", "null"]},
+      "artifacts": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainty": {"type": "array"},
+      "change_records": {"type": "array"},
+      "validation": {"type": "object"}
+    }
+  }
+}

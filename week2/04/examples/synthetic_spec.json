@@ -1,0 +1,102 @@
+{
+  "schema_version": "source-bound-diagram/v1",
+  "case_id": "synthetic-apparatus-001",
+  "title": "合成示例：供料、反应与调控关系",
+  "nodes": [
+    {
+      "id": "reservoir",
+      "label": "储液瓶 A",
+      "kind": "apparatus",
+      "group": "实验装置（合成）",
+      "layer": 0,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第1条", "quote": "储液瓶 A 经泵 P1 连接混合器 M1。"}
+    },
+    {
+      "id": "pump",
+      "label": "泵 P1",
+      "kind": "apparatus",
+      "group": "实验装置（合成）",
+      "layer": 1,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第1条"}
+    },
+    {
+      "id": "mixer",
+      "label": "混合器 M1",
+      "kind": "apparatus",
+      "group": "实验装置（合成）",
+      "layer": 2,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第1条"}
+    },
+    {
+      "id": "reactor",
+      "label": "反应器 R1",
+      "kind": "apparatus",
+      "group": "实验装置（合成）",
+      "layer": 3,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第2条"}
+    },
+    {
+      "id": "controller",
+      "label": "控制器 C1",
+      "kind": "entity",
+      "group": "调控关系（合成）",
+      "layer": 1,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第3条"}
+    },
+    {
+      "id": "valve",
+      "label": "阀 V1",
+      "kind": "apparatus",
+      "group": "调控关系（合成）",
+      "layer": 2,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第3条"}
+    },
+    {
+      "id": "inhibitor",
+      "label": "抑制信号 I1",
+      "kind": "entity",
+      "group": "调控关系（合成）",
+      "layer": 0,
+      "source": {"file": "synthetic_method.md", "locator": "合成材料，第4条"}
+    }
+  ],
+  "edges": [
+    {
+      "id": "feed-a",
+      "source": "reservoir",
+      "target": "pump",
+      "relation": "material",
+      "label": "液体 A",
+      "evidence": {"file": "synthetic_method.md", "locator": "合成材料，第1条"}
+    },
+    {
+      "id": "feed-b",
+      "source": "pump",
+      "target": "mixer",
+      "relation": "material",
+      "evidence": {"file": "synthetic_method.md", "locator": "合成材料，第1条"}
+    },
+    {
+      "id": "feed-c",
+      "source": "mixer",
+      "target": "reactor",
+      "relation": "sequence",
+      "label": "步骤 2",
+      "evidence": {"file": "synthetic_method.md", "locator": "合成材料，第2条"}
+    },
+    {
+      "id": "control-valve",
+      "source": "controller",
+      "target": "valve",
+      "relation": "activation",
+      "evidence": {"file": "synthetic_method.md", "locator": "合成材料，第3条"}
+    },
+    {
+      "id": "stop-valve",
+      "source": "inhibitor",
+      "target": "valve",
+      "relation": "inhibition",
+      "evidence": {"file": "synthetic_method.md", "locator": "合成材料，第4条"}
+    }
+  ]
+}

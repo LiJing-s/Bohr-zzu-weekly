@@ -1,0 +1,6 @@
+{
+  "operations": [
+    {"op": "replace_text", "element_id": "target-label", "text": "新标签"},
+    {"op": "set_attribute", "element_id": "target-box", "name": "fill", "value": "#dbeafe"}
+  ]
+}

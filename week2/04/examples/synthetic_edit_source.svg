@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="synthetic-edit" viewBox="0 0 640 240" width="640" height="240">
+  <g id="unchanged-group" data-note="合成示例：非目标分组必须保留">
+    <rect id="unchanged-box" x="30" y="50" width="180" height="80" fill="#ffffff" stroke="#18181b" />
+    <text id="unchanged-label" x="120" y="96" text-anchor="middle">保留标签</text>
+  </g>
+  <g id="target-group">
+    <rect id="target-box" x="350" y="50" width="180" height="80" fill="#ffffff" stroke="#18181b" />
+    <text id="target-label" x="440" y="96" text-anchor="middle">旧标签</text>
+  </g>
+</svg>

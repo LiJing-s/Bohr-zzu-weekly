@@ -1,0 +1,76 @@
+{
+  "status": "valid",
+  "stage": "main",
+  "root": "bohrium/weekly-skill",
+  "frontmatter": {
+    "name": "source-bound-scientific-diagrams",
+    "description": "从实际论文、装置清单、工艺描述和源数据建立可追溯的实体—关系规格，生成或局部保源编辑真实可编辑 SVG，并渲染核验 PNG/PDF。适用于实验装置、操作顺序、材料/能量/信息流向、技术路线、机制链条和因果/时序示意图；不用于统计方法选择、数值拟合、实验方案科学性裁判、海报插画或论文排版。"
+  },
+  "file_count": 11,
+  "total_bytes": 103584,
+  "limits": {
+    "files": 50,
+    "single_file_bytes": 512000,
+    "total_bytes": 2097152
+  },
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 11806,
+      "sha256": "c6cb0599bc553d4ec7f4efbda0f931e38acff0df27ca506803981b47f2e48f25"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 4035,
+      "sha256": "e2f764e2726aa4b06d30d3357d69e4df454353dbe5d56f8f26debd71b5d601ce"
+    },
+    {
+      "path": "examples/synthetic_case.json",
+      "bytes": 623,
+      "sha256": "7ae56f300a905e6619b27e12ae47cacc35fa3f34f52ffa1e175b66b5593e02ca"
+    },
+    {
+      "path": "examples/synthetic_edit_operations.json",
+      "bytes": 197,
+      "sha256": "7337e0ebaf9f45e18c6af7e07473ab9e47e71401612cd6aa89b8b49eef7eed4a"
+    },
+    {
+      "path": "examples/synthetic_edit_source.svg",
+      "bytes": 644,
+      "sha256": "e2d4fb63c65a4063cb39321b8fea77dee40c569304ce24cafede6f594749139e"
+    },
+    {
+      "path": "examples/synthetic_method.md",
+      "bytes": 537,
+      "sha256": "a5b5aa5337e4bf7a1ad48b4dfc337ed2f7bb3b551cd720275d1aa0d881d57120"
+    },
+    {
+      "path": "examples/synthetic_result_draft.json",
+      "bytes": 403,
+      "sha256": "d662ff4464c2f6a6b104ee9170fb11ad7600f5942e29b96378c18b5cadf082ee"
+    },
+    {
+      "path": "examples/synthetic_spec.json",
+      "bytes": 2996,
+      "sha256": "97792bc096c5d0ee2d1a9a0cc16f3432d810adda0b89e65bc062aad6c65cded1"
+    },
+    {
+      "path": "references/relationship-spec.schema.json",
+      "bytes": 2327,
+      "sha256": "6fccdda1fd6e880c48af321f747acdfc1983305fa99789db7dddd33aed7ead31"
+    },
+    {
+      "path": "scripts/diagram_skill.py",
+      "bytes": 71160,
+      "sha256": "585f8154cd0c5b3d7356e62a03fa493b748e4629b902322989bfd0533b4e3dbb"
+    },
+    {
+      "path": "scripts/package_check.py",
+      "bytes": 8856,
+      "sha256": "7dda6dbb081d8bdda21f57478712662368b036006db7d1da8b14812af8bf183b"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "github_url_status": "pending"
+}

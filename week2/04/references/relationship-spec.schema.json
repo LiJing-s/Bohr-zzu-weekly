@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-bound-diagram/v1",
+  "title": "Source-bound scientific relationship diagram specification",
+  "type": "object",
+  "required": ["schema_version", "case_id", "title", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "source-bound-diagram/v1"},
+    "case_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {"type": "number", "minimum": 300},
+        "height": {"type": "number", "minimum": 300}
+      },
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "source"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"},
+          "label": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["apparatus", "process", "entity", "data", "milestone"]},
+          "group": {"type": "string", "minLength": 1},
+          "layer": {"type": "integer", "minimum": 0},
+          "value": {"type": ["string", "number"]},
+          "unit": {"type": "string"},
+          "source": {"$ref": "#/$defs/evidence"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "relation", "evidence"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"},
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "relation": {"enum": ["connection", "material", "activation", "inhibition", "causal", "correlation", "contains", "parallel", "upstream", "sequence"]},
+          "label": {"type": "string"},
+          "evidence": {"$ref": "#/$defs/evidence"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["file", "locator"],
+      "properties": {
+        "file": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "quote": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
