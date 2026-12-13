@@ -1,0 +1,96 @@
+{
+  "schema_version": "bio-pathway/v1",
+  "case_id": "synthetic-minimal-001",
+  "title": "SYNTHETIC EXAMPLE — minimal activation pathway",
+  "status": "complete",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/input/examples/synthetic-mechanism.txt",
+      "kind": "text",
+      "version": null,
+      "sha256": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "E1",
+      "label": "Synthetic ligand",
+      "canonical_label": null,
+      "entity_type": "small_molecule",
+      "aliases": [],
+      "external_id": null,
+      "species": null,
+      "compartment": null,
+      "source_refs": [{"source_id": "S1", "locator": "synthetic sentence 1"}],
+      "data": {},
+      "uncertainty": null
+    },
+    {
+      "id": "E2",
+      "label": "Example receptor",
+      "canonical_label": null,
+      "entity_type": "protein",
+      "aliases": [],
+      "external_id": null,
+      "species": null,
+      "compartment": null,
+      "source_refs": [{"source_id": "S1", "locator": "synthetic sentence 1"}],
+      "data": {},
+      "uncertainty": null
+    },
+    {
+      "id": "E3",
+      "label": "Example effector",
+      "canonical_label": null,
+      "entity_type": "protein",
+      "aliases": [],
+      "external_id": null,
+      "species": null,
+      "compartment": null,
+      "source_refs": [{"source_id": "S1", "locator": "synthetic sentence 2"}],
+      "data": {},
+      "uncertainty": null
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "source": "E1",
+      "target": "E2",
+      "relation_type": "binding",
+      "direction": "undirected",
+      "label": "binds",
+      "evidence_strength": "direct",
+      "source_refs": [{"source_id": "S1", "locator": "synthetic sentence 1"}],
+      "data": {},
+      "uncertainty": null
+    },
+    {
+      "id": "R2",
+      "source": "E2",
+      "target": "E3",
+      "relation_type": "activation",
+      "direction": "directed",
+      "label": "activates",
+      "evidence_strength": "direct",
+      "source_refs": [{"source_id": "S1", "locator": "synthetic sentence 2"}],
+      "data": {},
+      "uncertainty": null
+    }
+  ],
+  "compartments": [],
+  "data_encodings": {},
+  "layout": {"width": 1400, "height": 800, "font_family": "Arial, Helvetica, sans-serif", "seed": 0},
+  "uncertainties": [],
+  "change_records": [
+    {
+      "id": "CH1",
+      "target_id": "E1",
+      "action": "created",
+      "reason": "Synthetic interface example entity.",
+      "source_refs": [{"source_id": "S1", "locator": "synthetic sentence 1"}]
+    }
+  ],
+  "notes": ["SYNTHETIC EXAMPLE ONLY — not an official case, source, result, or benchmark score."]
+}

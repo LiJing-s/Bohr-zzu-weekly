@@ -1,0 +1,6 @@
+{
+  "editable_source": "pathway.svg",
+  "exports": {"png": "pathway.png", "pdf": "pathway.pdf"},
+  "source_records": "sources.json",
+  "modification_records": []
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "bio-pathway/v1",
+  "case_id": "synthetic-branch-feedback-001",
+  "title": "SYNTHETIC SELF-TEST — branches and negative feedback",
+  "status": "complete",
+  "sources": [{"id": "S1", "path": "/input/synthetic/branch.txt", "kind": "text", "version": null, "sha256": null}],
+  "entities": [
+    {"id": "A", "label": "Signal A", "canonical_label": null, "entity_type": "protein", "aliases": [], "external_id": null, "species": null, "compartment": null, "source_refs": [{"source_id": "S1", "locator": "synthetic line 1"}], "data": {}, "uncertainty": null},
+    {"id": "B", "label": "Branch B", "canonical_label": null, "entity_type": "protein", "aliases": [], "external_id": null, "species": null, "compartment": null, "source_refs": [{"source_id": "S1", "locator": "synthetic line 2"}], "data": {}, "uncertainty": null},
+    {"id": "C", "label": "Branch C", "canonical_label": null, "entity_type": "protein", "aliases": [], "external_id": null, "species": null, "compartment": null, "source_refs": [{"source_id": "S1", "locator": "synthetic line 3"}], "data": {}, "uncertainty": null},
+    {"id": "D", "label": "Effector D", "canonical_label": null, "entity_type": "complex", "aliases": [], "external_id": null, "species": null, "compartment": null, "source_refs": [{"source_id": "S1", "locator": "synthetic line 4"}], "data": {}, "uncertainty": null}
+  ],
+  "relations": [
+    {"id": "R1", "source": "A", "target": "B", "relation_type": "activation", "direction": "directed", "label": "activates", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 2"}], "data": {}, "uncertainty": null},
+    {"id": "R2", "source": "A", "target": "C", "relation_type": "activation", "direction": "directed", "label": "activates", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 3"}], "data": {}, "uncertainty": null},
+    {"id": "R3", "source": "B", "target": "D", "relation_type": "phosphorylation", "direction": "directed", "label": "p", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 4"}], "data": {}, "uncertainty": null},
+    {"id": "R4", "source": "C", "target": "D", "relation_type": "recruitment", "direction": "directed", "label": "recruits", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 4"}], "data": {}, "uncertainty": null},
+    {"id": "R5", "source": "D", "target": "A", "relation_type": "inhibition", "direction": "directed", "label": "feedback inhibition", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 5"}], "data": {}, "uncertainty": null}
+  ],
+  "compartments": [],
+  "data_encodings": {},
+  "layout": {"width": 1500, "height": 900, "font_family": "Arial, Helvetica, sans-serif", "seed": 0},
+  "uncertainties": [],
+  "change_records": [],
+  "notes": ["SYNTHETIC SELF-TEST — no official case content."]
+}

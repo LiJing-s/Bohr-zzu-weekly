@@ -1,0 +1,17 @@
+{
+  "example_only": true,
+  "case_id": "synthetic-minimal-001",
+  "status": "partial",
+  "primary_result": "pathway.svg",
+  "editable_source": "pathway.svg",
+  "exports": {"png": null, "pdf": null},
+  "source_records": "sources.json",
+  "modification_records": [],
+  "uncertainties": [
+    {
+      "category": "export_limitation",
+      "issue": "This JSON illustrates the interface only; no renderer was invoked for this static example file."
+    }
+  ],
+  "notes": ["ILLUSTRATIVE SYNTHETIC OUTPUT — not an official result or measured score."]
+}

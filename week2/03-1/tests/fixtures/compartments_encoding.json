@@ -1,0 +1,37 @@
+{
+  "schema_version": "bio-pathway/v1",
+  "case_id": "synthetic-compartments-encoding-001",
+  "title": "SYNTHETIC SELF-TEST — compartments and data encoding",
+  "status": "complete",
+  "sources": [
+    {"id": "S1", "path": "/input/synthetic/mechanism.txt", "kind": "text", "version": null, "sha256": null},
+    {"id": "S2", "path": "/input/synthetic/values.csv", "kind": "data", "version": "synthetic-v1", "sha256": null}
+  ],
+  "compartments": [
+    {"id": "C_OUT", "label": "Extracellular", "order": 0},
+    {"id": "C_MEM", "label": "Plasma membrane", "order": 1},
+    {"id": "C_CYTO", "label": "Cytosol", "order": 2},
+    {"id": "C_NUC", "label": "Nucleus", "order": 3}
+  ],
+  "entities": [
+    {"id": "E1", "label": "Synthetic ligand", "canonical_label": null, "entity_type": "small_molecule", "aliases": [], "external_id": null, "species": "Synthetic species", "compartment": "C_OUT", "source_refs": [{"source_id": "S1", "locator": "synthetic line 1"}], "data": {"expression": -1.5, "confidence": 0.5}, "uncertainty": null},
+    {"id": "E2", "label": "Example receptor", "canonical_label": null, "entity_type": "protein", "aliases": [], "external_id": null, "species": "Synthetic species", "compartment": "C_MEM", "source_refs": [{"source_id": "S1", "locator": "synthetic line 1"}], "data": {"expression": 0.2, "confidence": 0.7}, "uncertainty": null},
+    {"id": "E3", "label": "Example kinase", "canonical_label": null, "entity_type": "protein", "aliases": [], "external_id": null, "species": "Synthetic species", "compartment": "C_CYTO", "source_refs": [{"source_id": "S1", "locator": "synthetic line 2"}], "data": {"expression": 1.2, "confidence": 0.9}, "uncertainty": null},
+    {"id": "E4", "label": "Example transcription factor", "canonical_label": null, "entity_type": "protein", "aliases": [], "external_id": null, "species": "Synthetic species", "compartment": "C_NUC", "source_refs": [{"source_id": "S1", "locator": "synthetic line 3"}], "data": {"expression": 0.8, "confidence": 0.8}, "uncertainty": null},
+    {"id": "E5", "label": "EXAMPLE1", "canonical_label": null, "entity_type": "gene", "aliases": [], "external_id": null, "species": "Synthetic species", "compartment": "C_NUC", "source_refs": [{"source_id": "S1", "locator": "synthetic line 4"}], "data": {"expression": -0.4, "confidence": 1.0}, "uncertainty": null}
+  ],
+  "relations": [
+    {"id": "R1", "source": "E1", "target": "E2", "relation_type": "binding", "direction": "undirected", "label": "binds", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 1"}], "data": {}, "uncertainty": null},
+    {"id": "R2", "source": "E2", "target": "E3", "relation_type": "activation", "direction": "directed", "label": "activates", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 2"}], "data": {}, "uncertainty": null},
+    {"id": "R3", "source": "E3", "target": "E4", "relation_type": "phosphorylation", "direction": "directed", "label": "p", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 3"}], "data": {}, "uncertainty": null},
+    {"id": "R4", "source": "E4", "target": "E5", "relation_type": "transcription", "direction": "directed", "label": "transcription", "evidence_strength": "direct", "source_refs": [{"source_id": "S1", "locator": "synthetic line 4"}], "data": {}, "uncertainty": null}
+  ],
+  "data_encodings": {
+    "node_color": {"field": "expression", "label": "Synthetic expression scale", "domain": [-2, 2], "colors": ["#2166ac", "#f7f7f7", "#b2182b"], "missing": "#d9d9d9"},
+    "node_size": {"field": "confidence", "label": "Synthetic confidence", "domain": [0, 1], "range": [48, 84], "missing": 56}
+  },
+  "layout": {"width": 1800, "height": 1050, "font_family": "Arial, Helvetica, sans-serif", "seed": 0},
+  "uncertainties": [],
+  "change_records": [],
+  "notes": ["SYNTHETIC SELF-TEST — values are invented solely to exercise the encoding contract and are not scientific data."]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "example_only": true,
+  "output_contract": {
+    "fields": {
+      "editable_source": {"type": "string", "description": "Relative path to editable SVG"},
+      "exports": {"type": "object", "description": "Rendered PNG/PDF paths or null"},
+      "source_records": {"type": "string", "description": "Relative path to source ledger"},
+      "modification_records": {"type": "array", "description": "Creation or edit records"}
+    }
+  }
+}
