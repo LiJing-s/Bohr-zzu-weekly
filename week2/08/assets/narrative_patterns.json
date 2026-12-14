@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "description": "Reusable decision priorities, not prewritten slide content.",
+  "patterns": {
+    "group_meeting": {
+      "default_order": ["question", "method", "result", "limitation", "conclusion"],
+      "emphasis": ["method fidelity", "progress evidence", "risks", "next decision"],
+      "background_policy": "minimum needed to interpret the method",
+      "backup_candidates": ["implementation details", "additional controls", "risks", "raw or supplementary data"]
+    },
+    "defense": {
+      "default_order": ["question", "method", "result", "limitation", "conclusion"],
+      "emphasis": ["contribution relative to gap", "evidence for each contribution", "scope and limitations"],
+      "background_policy": "explain terminology required by the stated audience",
+      "backup_candidates": ["derivations", "robustness checks", "alternative explanations", "boundary conditions"]
+    },
+    "review": {
+      "default_order": ["question", "result", "method", "limitation", "conclusion"],
+      "emphasis": ["decision-relevant claims", "direct evidence", "controls", "uncertainty"],
+      "background_policy": "minimum needed to evaluate the claim",
+      "backup_candidates": ["full controls", "data definitions", "limitations", "sensitivity analyses"]
+    }
+  },
+  "selection_priority": ["goal-critical direct evidence", "necessary method or question", "claim-changing limitation", "critical control", "general background", "repetition"],
+  "rules": ["Do not infer scientific content from these labels.", "Reorder when the case goal requires it and record the reason.", "Backup pages count toward the slide limit unless the case explicitly separates them."]
+}

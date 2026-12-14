@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "case_id": "",
+  "presentation_type": "group_meeting | defense | review | other",
+  "objective": "",
+  "target_outcome": "",
+  "completion_signals": [],
+  "duration_minutes": null,
+  "qa_minutes": null,
+  "speaking_seconds_budget": null,
+  "slide_limit": null,
+  "success_criteria": [],
+  "constraint_sources": [],
+  "assumptions": [],
+  "uncertainties": []
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Page-level evidence map",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["evidence_id", "page_index", "claim", "role", "evidence_strength", "source_type", "source_ref", "source_locator", "quote", "confidence", "check"],
+    "properties": {
+      "evidence_id": {"type": "string", "pattern": "^E[0-9][0-9][0-9]$"},
+      "page_index": {"type": "integer", "minimum": 1},
+      "claim": {"type": "string", "minLength": 1},
+      "role": {"type": "string", "enum": ["question", "method", "result", "limitation"]},
+      "evidence_strength": {"type": "string", "enum": ["strong", "medium", "weak"]},
+      "source_type": {"type": "string", "enum": ["figure", "table", "equation", "section", "data"]},
+      "source_ref": {"type": "string", "minLength": 1},
+      "source_locator": {"type": "object", "required": ["source_id", "pdf_page", "line_start", "line_end"], "properties": {"source_id": {"type": "string", "minLength": 1}, "pdf_page": {"type": "integer", "minimum": 1}, "line_start": {"type": ["integer", "null"], "minimum": 1}, "line_end": {"type": ["integer", "null"], "minimum": 1}, "slide_index": {"type": ["integer", "null"], "minimum": 1}, "sheet_name": {"type": ["string", "null"]}, "page_image_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}, "bbox": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "extraction": {"type": "string", "enum": ["text", "ocr", "visual", "data", "pptx"]}}},
+      "quote": {"type": "string", "minLength": 1},
+      "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+      "agent_verified": {"type": "boolean", "description": "Only true after direct inspection of the cited image/OCR region; never inferred by a script."},
+      "check": {"type": "string", "enum": ["pass", "warn", "fail"]},
+      "qualifiers": {"type": "array", "items": {"type": "string"}},
+      "numeric_check_override": {"type": "object", "required": ["reason", "reviewed_by"], "properties": {"reason": {"type": "string", "minLength": 1}, "reviewed_by": {"const": "agent-after-source-inspection"}}}
+    }
+  }
+}

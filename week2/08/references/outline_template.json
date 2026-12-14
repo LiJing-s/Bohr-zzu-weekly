@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "case_id": "",
+  "research_question": {"statement": "", "source_refs": []},
+  "gap_or_need": {"statement": "", "source_refs": []},
+  "methods": [],
+  "key_results": [],
+  "limitations": [],
+  "conclusions": [],
+  "negative_or_null_results": [],
+  "narrative_thesis": "",
+  "source_coverage": [],
+  "uncertainties": []
+}

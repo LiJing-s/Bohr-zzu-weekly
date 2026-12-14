@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Presentation export and evidence checks",
+  "type": "object",
+  "required": ["technical_status", "scientific_content_status", "deck_openable", "editable_text", "slide_count", "within_slide_limit", "notes", "template", "fonts", "rendering", "evidence", "qa", "reproducibility", "agent_visual_review", "agent_source_review", "issues"],
+  "properties": {
+    "technical_status": {"type": "string", "enum": ["pass", "warn", "fail"]},
+    "scientific_content_status": {"type": "string", "enum": ["pending", "reviewed", "failed"]},
+    "deck_openable": {"type": "boolean"},
+    "editable_text": {"type": "object"},
+    "slide_count": {"type": "object"},
+    "within_slide_limit": {"type": "boolean"},
+    "notes": {"type": "object"},
+    "template": {"type": "object"},
+    "fonts": {"type": "object"},
+    "rendering": {"type": "object"},
+    "evidence": {"type": "object"},
+    "qa": {"type": "object"},
+    "reproducibility": {"type": "object"},
+    "agent_visual_review": {"type": "object", "required": ["status", "pages_inspected", "issues", "fixes"], "properties": {"status": {"type": "string", "enum": ["pending", "pass", "fail"]}, "pages_inspected": {"type": "array", "items": {"type": "integer", "minimum": 1}}, "issues": {"type": "array"}, "fixes": {"type": "array"}}},
+    "agent_source_review": {"type": "object", "required": ["status", "evidence_ids_checked", "qa_records_checked", "issues"], "properties": {"status": {"type": "string", "enum": ["pending", "pass", "fail"]}, "evidence_ids_checked": {"type": "array", "items": {"type": "string"}}, "qa_records_checked": {"type": "array", "items": {"type": "integer", "minimum": 0}}, "issues": {"type": "array"}}},
+    "issues": {"type": "array", "items": {"type": "object", "required": ["severity", "code", "message"], "properties": {"severity": {"type": "string", "enum": ["info", "warning", "error"]}, "code": {"type": "string"}, "message": {"type": "string"}, "page_index": {"type": ["integer", "null"]}}}}
+  }
+}
