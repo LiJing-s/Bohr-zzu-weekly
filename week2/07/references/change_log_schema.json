@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "change_log_schema.json",
+  "title": "Academic deck change log",
+  "type": "object",
+  "required": ["case_id", "records"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "delivered_version": {"type": "integer", "minimum": 1},
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["version", "page_index", "change_type", "what_changed", "why", "rollback"],
+        "properties": {
+          "version": {"type": "integer", "minimum": 1},
+          "page_index": {"type": ["integer", "null"], "minimum": 1},
+          "change_type": {
+            "enum": ["generate", "edit", "compress", "expand", "audience", "language", "layout", "figure", "render_fix", "evidence_fix", "rollback", "other"]
+          },
+          "what_changed": {"type": "string", "minLength": 1},
+          "why": {"type": "string", "minLength": 1},
+          "rollback": {"type": "string", "minLength": 1, "description": "Concrete previous-version path and page-level restoration action."},
+          "evidence": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

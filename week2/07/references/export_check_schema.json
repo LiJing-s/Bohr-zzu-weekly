@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "export_check_schema.json",
+  "title": "Academic deck export and reproducibility check",
+  "type": "object",
+  "required": ["case_id", "version", "deck", "pdf", "preview_pages", "page_count", "page_limit", "overall_status", "checks", "render", "reproducibility", "scientific_quality"],
+  "properties": {
+    "case_id": {"type": ["string", "null"]},
+    "version": {"type": ["integer", "null"], "minimum": 1},
+    "deck": {"type": "string"},
+    "pdf": {"type": ["string", "null"]},
+    "preview_pages": {"type": "array", "items": {"type": "string"}},
+    "page_count": {"type": "integer", "minimum": 0},
+    "page_limit": {"type": ["integer", "null"], "minimum": 1},
+    "overall_status": {"enum": ["pass", "partial", "fail"]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "detail"],
+        "properties": {
+          "name": {"type": "string"},
+          "status": {"enum": ["pass", "warn", "fail", "skipped", "not_checked", "not_applicable"]},
+          "detail": {"type": "string"},
+          "items": {"type": "array"},
+          "fonts": {"type": "array"},
+          "coverage": {"type": "array"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "render": {
+      "type": "object",
+      "required": ["status", "pdf", "preview_pages", "commands"],
+      "properties": {
+        "status": {"type": "string"},
+        "pdf": {"type": ["string", "null"]},
+        "preview_pages": {"type": "array", "items": {"type": "string"}},
+        "commands": {"type": "object"},
+        "error": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "reproducibility": {
+      "type": "object",
+      "required": ["scope", "algorithm", "first_hash", "second_hash", "status"],
+      "properties": {
+        "scope": {"type": "string"},
+        "algorithm": {"type": "string"},
+        "first_hash": {"type": "string"},
+        "second_hash": {"type": ["string", "null"]},
+        "status": {"enum": ["pass", "fail", "not_checked"]},
+        "field_diff": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "scientific_quality": {"const": "not_certified_by_this_mechanical_script"}
+  },
+  "additionalProperties": true
+}

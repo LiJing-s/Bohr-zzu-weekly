@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_map_schema.json",
+  "title": "Page-level academic evidence map",
+  "type": "object",
+  "required": ["case_id", "version", "records"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page_index", "claim", "role", "source_type", "source_ref", "quote", "confidence", "check"],
+        "properties": {
+          "page_index": {"type": "integer", "minimum": 1},
+          "claim": {"type": "string", "minLength": 1},
+          "role": {
+            "enum": ["title", "background", "question", "method", "result", "discussion", "limitation", "conclusion", "other"]
+          },
+          "source_type": {"enum": ["figure", "table", "equation", "section", "data"]},
+          "source_ref": {"type": "string", "minLength": 1, "description": "Original figure/table/equation identifier or section plus PDF page; never a made-up locator."},
+          "quote": {"type": "string", "description": "Verbatim source excerpt. Whitespace may differ only through PDF extraction; wording and numbers may not."},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "check": {"enum": ["pass", "warn", "fail"]},
+          "limitation": {"type": "string"}
+        },
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {"properties": {"check": {"const": "pass"}}},
+            "then": {"properties": {"quote": {"minLength": 1}}}
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}
