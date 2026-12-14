@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Narrative outline for an academic presentation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "source_documents",
+    "research_question",
+    "central_contribution",
+    "narrative",
+    "limitations",
+    "uncertainties"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "source_documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "research_question": {
+      "type": "object",
+      "required": ["statement", "source_refs"],
+      "properties": {
+        "statement": { "type": "string" },
+        "source_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "audience_and_purpose": { "type": "string" },
+    "central_contribution": {
+      "type": "object",
+      "required": ["statement", "source_refs"],
+      "properties": {
+        "statement": { "type": "string" },
+        "source_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "narrative": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["sequence", "claim", "role", "source_refs", "reason_here"],
+        "properties": {
+          "sequence": { "type": "integer", "minimum": 1 },
+          "claim": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["question", "method", "result", "limitation"] },
+          "source_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "reason_here": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "terminology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["paper_term", "presentation_term"],
+        "properties": {
+          "paper_term": { "type": "string" },
+          "presentation_term": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["statement", "source_refs"],
+        "properties": {
+          "statement": { "type": "string" },
+          "source_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "excluded_related_work": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
