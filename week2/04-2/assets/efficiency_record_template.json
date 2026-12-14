@@ -1,0 +1,12 @@
+{
+  "schema_version": "efficiency-record/v2",
+  "case_id": null,
+  "input_sha256": null,
+  "comparison_scope": "synthetic_or_user_provided_non_official_case",
+  "same_inputs_task_contract_model_tools_budget_confirmed": false,
+  "baseline": {"elapsed_seconds": null, "correction_rounds": null, "manually_changed_elements": null, "native_trace": null},
+  "with_skill": {"elapsed_seconds": null, "correction_rounds": null, "manually_changed_elements": null, "native_trace": null},
+  "same_source_checklist_used": false,
+  "observed_differences": [],
+  "limitations": ["Blank template: no efficiency, quality, or benchmark gain is claimed."]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "diagram-layout-templates/v2",
+  "templates": {
+    "apparatus_linear": {"diagram_types": ["apparatus"], "primary_axis": "upstream_to_downstream", "rank_rule": "directed material connections, then information overlays", "review": ["ports", "parallel components", "recycle", "waste outlets"]},
+    "workflow_branches": {"diagram_types": ["workflow"], "primary_axis": "step order within each named branch", "rank_rule": "step order plus explicit dependencies; cycles remain visible", "review": ["branch labels", "synchronization", "termination"]},
+    "technical_route_stages": {"diagram_types": ["technical_route"], "primary_axis": "research stage order", "rank_rule": "source-faithful step order and panels for stages/milestones", "review": ["inputs_outputs", "dependencies", "milestones"]},
+    "mechanism_panels": {"diagram_types": ["mechanism", "mixed"], "primary_axis": "evidence-supported causal or spatial progression", "rank_rule": "panel order and directed activation/inhibition/association relations", "review": ["localization", "molecular identity", "inhibition T-bars", "uncertain relations"]},
+    "chart_panel": {"diagram_types": ["chart"], "primary_axis": "actual numeric source fields", "rank_rule": "not applicable", "review": ["axis semantics", "units", "source values", "legend"]},
+    "explicit": {"diagram_types": ["apparatus", "workflow", "technical_route", "mechanism", "mixed"], "primary_axis": "source coordinates or reviewed native layout", "rank_rule": "all entities have explicit non-negative positions", "review": ["overlap", "edge obstacles", "canvas overflow"]}
+  }
+}

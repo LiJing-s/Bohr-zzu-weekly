@@ -1,0 +1,35 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "errors": [],
+  "pending": [],
+  "rigor": {
+    "connections": 3,
+    "entities": 5,
+    "flows": 2,
+    "routes_checked": 3,
+    "scientific_semantics": "native_page_review",
+    "steps": 2
+  },
+  "schema_version": "quality-audit/v2",
+  "six_elements": {
+    "data_encoding": true,
+    "editable_source": true,
+    "export_formats": true,
+    "legend_annotations": true,
+    "scientific_entities": true,
+    "spatial_relations": true
+  },
+  "source_map_coverage": {
+    "coverage_ratio": 1.0,
+    "covered_elements": 19,
+    "fail": 0,
+    "missing_elements": 0,
+    "native_scientific_review": "pending",
+    "pass": 19,
+    "total_elements": 19,
+    "warn": 0
+  },
+  "status": "passed",
+  "tool_version": "2.0.0",
+  "warnings": []
+}

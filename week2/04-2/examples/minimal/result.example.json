@@ -1,0 +1,148 @@
+{
+  "artifacts": [
+    {
+      "kind": "change_records",
+      "path": "changes.json",
+      "sha256": "f137484d33fdaf0b590bdf2314c3a72c00a7664afedc6938b364b0c483bc4f80"
+    },
+    {
+      "kind": "deviation_log",
+      "path": "deviation_log.json",
+      "sha256": "418b21834e6788db3c3cd82e32f2a6dd6f8fc3efb4e8fcf79714d3687b7ed05b"
+    },
+    {
+      "kind": "export_check",
+      "path": "export_check.json",
+      "sha256": "2d261abf5f4264d0886d5875f9da2fadc6209608b81cf6bd212be2d545b29e1d"
+    },
+    {
+      "kind": "review_target",
+      "path": "gold_standard.json",
+      "sha256": "6b2d384d4799430b033bd7330a4c3f08f18d30977b3a9f6049762d32a7f100f7"
+    },
+    {
+      "kind": "raw_input_ir",
+      "path": "ir.input.json",
+      "sha256": "a886eb56899f66fab48a203992fe9647f17f926b4e7765ded8c6d1f6dd042013"
+    },
+    {
+      "kind": "validated_ir",
+      "path": "ir.validated.json",
+      "sha256": "46694a75ff5adae88d213a0af1ff45b2c435472604b4b5bf8df0f5bf71e3906a"
+    },
+    {
+      "kind": "page_review",
+      "path": "page_review.json",
+      "sha256": "f15d59114a0f3e32c99909801a973d0d91dafe0695db62cca1b61f8defea4285"
+    },
+    {
+      "kind": "quality_audit",
+      "path": "quality_audit.json",
+      "sha256": "3f399c6a9fcab672ca6ff85575569c421d1eb418c1a1bafdf1b615264a5b50ea"
+    },
+    {
+      "kind": "render_report",
+      "path": "render_report.json",
+      "sha256": "f140a2d4d0775da8d2bef89e2b7947b089ddfa01bc73d944952eb2d9c2a24067"
+    },
+    {
+      "kind": "reproducibility",
+      "path": "reproducibility.json",
+      "sha256": "4846f6dfa567cb100ff248a43f9abb2592239892741023cac9c14dd8117d1c69"
+    },
+    {
+      "kind": "source_map",
+      "path": "source_map.json",
+      "sha256": "36d27a617d063e1f7fd628be98533203336577886cc5c0902c0393c3c3db90e9"
+    },
+    {
+      "kind": "export",
+      "path": "synthetic-minimal-001.pdf",
+      "sha256": "df85749ed27f74e3ecc182e25d81ba504ad14176b6200d2185ae47acdbbfd6f5"
+    },
+    {
+      "kind": "export",
+      "path": "synthetic-minimal-001.png",
+      "sha256": "64fb10ae700f28a3b91d12e182963e9e08b4dafc349f07f1cf1b6246ac285927"
+    },
+    {
+      "kind": "editable_source",
+      "path": "synthetic-minimal-001.svg",
+      "sha256": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33"
+    },
+    {
+      "kind": "validation",
+      "path": "validation.json",
+      "sha256": "95f63c77bec4cb2e7075f60cd9309d459b4a1a302116ec7460a6bb3349a08d6f"
+    }
+  ],
+  "case_id": "synthetic-minimal-001",
+  "change_records": [],
+  "contract_coverage": {
+    "initially_missing_fields": [],
+    "note": "All declared fields are observed. JSON-Schema required fields and value types are enforced; optional nullable fields may remain null when truthfully unavailable.",
+    "required_fields_observed": [
+      "case_id",
+      "status",
+      "primary_result",
+      "artifacts",
+      "sources",
+      "uncertainties",
+      "change_records",
+      "scientific_judgment"
+    ],
+    "schema_required_fields": [
+      "case_id",
+      "status",
+      "primary_result",
+      "artifacts",
+      "sources",
+      "uncertainties",
+      "change_records",
+      "scientific_judgment"
+    ]
+  },
+  "errors": [],
+  "page_review": {
+    "path": "page_review.json",
+    "reviewer": "SciMaster native review of final synthetic v2 run",
+    "status": "passed"
+  },
+  "primary_result": {
+    "diagram_type": "apparatus",
+    "editable_svg": "synthetic-minimal-001.svg",
+    "title": "Synthetic Solution A feed and temperature monitoring setup"
+  },
+  "reproducibility": {
+    "comparisons": 6,
+    "path": "reproducibility.json",
+    "status": "passed"
+  },
+  "scientific_judgment": {
+    "assessment": "Against the two invented source paragraphs, the figure preserves F1→P1→R1 material flow, T1→C1 information flow, pump step 1 and reactor step 2. Five distinct entities and their registered interfaces are present. No quantitative data series or unsupported relation was added. This judgment applies only to the synthetic example.",
+    "review_record": "page_review.json"
+  },
+  "sources": [
+    {
+      "excerpt": "F1 outlet is connected to pump P1 inlet. Pump P1 outlet is connected to reactor R1 inlet.",
+      "file": "material.md",
+      "id": "src-material-p1",
+      "locator": "Paragraph 1",
+      "version": "synthetic-example-1"
+    },
+    {
+      "excerpt": "Operate pump P1 as step 1, then reactor R1 as step 2. A temperature sensor T1 on R1 sends temperature readings to controller C1.",
+      "file": "material.md",
+      "id": "src-material-p2",
+      "locator": "Paragraph 2",
+      "version": "synthetic-example-1"
+    }
+  ],
+  "status": "completed",
+  "uncertainties": [],
+  "validation": {
+    "mechanical": "validation.json",
+    "render": "render_report.json",
+    "scientific_semantics": "native_review_required"
+  }
+}

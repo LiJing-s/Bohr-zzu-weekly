@@ -1,0 +1,24 @@
+{
+  "schema_version": "scientific-glyph-library/v2",
+  "license_note": "Original simple vector shapes authored for this Skill; no external figure or case content.",
+  "coordinate_system": "Each glyph occupies a 28 by 28 view box and is instanced as native SVG vector content.",
+  "glyphs": {
+    "reservoir": {"use_for": "feed tank or reservoir", "shape": "open-top vessel with liquid region"},
+    "pump": {"use_for": "fluid pump", "shape": "circle with directional impeller triangle"},
+    "reactor": {"use_for": "generic reactor vessel", "shape": "rounded vessel with stirrer"},
+    "valve": {"use_for": "flow-control valve", "shape": "opposed triangles"},
+    "sensor": {"use_for": "measurement probe", "shape": "circular indicator with trace"},
+    "controller": {"use_for": "control unit", "shape": "controller panel"},
+    "cell": {"use_for": "generic biological cell only when supported by source", "shape": "elliptical cell and nucleus"},
+    "nucleus": {"use_for": "nucleus", "shape": "nested circular nuclear shapes"},
+    "mitochondrion": {"use_for": "mitochondrion", "shape": "ellipse with internal crista-like curve"},
+    "dna": {"use_for": "DNA or double-stranded nucleic-acid abstraction", "shape": "double helix abstraction"},
+    "protein": {"use_for": "generic protein/complex abstraction", "shape": "irregular closed molecular shape"},
+    "vesicle": {"use_for": "vesicle", "shape": "membrane circle with internal cargo dots"}
+  },
+  "restrictions": [
+    "A glyph is a visual abstraction, not evidence of identity, localization, quantity, or mechanism.",
+    "Do not substitute a generic glyph for source-specific morphology when the task requires faithful reconstruction.",
+    "Keep labels as separate editable SVG text and register the actual source for every use."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "deviations": [],
+  "note": "Add every observed page-specific deviation with severity, artifact/page, element_id, expected, observed, resolution and resolved status.",
+  "schema_version": "deviation-log/v2"
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "source-bound-diagram-v2.schema.json",
+  "title": "Entity-connection-step-flow scientific diagram intermediate representation",
+  "type": "object",
+  "required": ["schema_version", "case_id", "title", "diagram_type", "source_register", "entities", "connections", "steps", "flows"],
+  "properties": {
+    "schema_version": {"const": "source-bound-diagram/v2"},
+    "case_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "diagram_type": {"enum": ["apparatus", "workflow", "technical_route", "mechanism", "chart", "mixed"]},
+    "layout_template": {"enum": ["apparatus_linear", "workflow_branches", "technical_route_stages", "mechanism_panels", "chart_panel", "explicit"]},
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {"type": "number", "minimum": 640, "maximum": 10000},
+        "height": {"type": "number", "minimum": 480, "maximum": 10000},
+        "background": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "dpi": {"type": "integer", "minimum": 300, "maximum": 1200}
+      }
+    },
+    "source_register": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "file", "locator"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "file": {"type": "string", "minLength": 1},
+          "locator": {"type": "string", "minLength": 1},
+          "page": {"type": ["integer", "null"], "minimum": 1},
+          "excerpt": {"type": "string"},
+          "version": {"type": ["string", "number", "null"]},
+          "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "extraction_method": {"type": "string"}
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "label", "kind", "source_refs"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "label": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["apparatus", "process", "stage", "input", "output", "data", "decision", "terminator", "annotation", "sample", "waste", "milestone", "molecule", "cell", "organelle", "compartment"]},
+          "quantity": {"type": "integer", "minimum": 1},
+          "glyph": {"type": "string"},
+          "description": {"type": "string"},
+          "parameters": {"type": "array", "items": {"type": "object", "required": ["name", "value"], "properties": {"name": {"type": "string"}, "value": {"type": ["string", "number"]}, "unit": {"type": ["string", "null"]}, "source_refs": {"type": "array", "items": {"type": "string"}}}}},
+          "rank": {"type": "integer", "minimum": 0},
+          "position": {"type": "object", "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}},
+          "panel_id": {"type": ["string", "null"]},
+          "critical_label": {"type": "boolean"},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "entity_id", "direction", "source_refs"],
+        "properties": {
+          "id": {"type": "string"}, "entity_id": {"type": "string"}, "label": {"type": "string"},
+          "direction": {"enum": ["in", "out", "bidirectional", "unknown"]},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "from", "to", "kind", "direction", "source_refs", "evidence_status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1}, "from": {"type": "string"}, "to": {"type": "string"},
+          "from_port": {"type": ["string", "null"]}, "to_port": {"type": ["string", "null"]},
+          "kind": {"enum": ["material", "energy", "information", "sequence", "dependency", "activation", "inhibition", "association"]},
+          "direction": {"enum": ["forward", "reverse", "bidirectional", "none", "unknown"]},
+          "role": {"enum": ["normal", "feed", "split", "join", "recycle", "waste", "discharge"]},
+          "label": {"type": "string"},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "evidence_status": {"enum": ["explicit", "inferred", "uncertain"]}
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "order", "entity_id", "source_refs"],
+        "properties": {
+          "id": {"type": "string"}, "order": {"type": "integer", "minimum": 1}, "branch": {"type": "string"},
+          "entity_id": {"type": "string"}, "label": {"type": "string"}, "milestone": {"type": "boolean"},
+          "depends_on": {"type": "array", "items": {"type": "string"}},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "kind", "connection_refs", "source_refs"],
+        "properties": {
+          "id": {"type": "string"}, "kind": {"enum": ["material", "energy", "information"]},
+          "label": {"type": "string"},
+          "connection_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "panels": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "label", "entity_ids", "source_refs"], "properties": {
+        "id": {"type": "string"}, "label": {"type": "string"}, "order": {"type": "integer", "minimum": 1},
+        "entity_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }}
+    },
+    "data_series": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "label", "x", "y", "source_refs"],
+        "properties": {
+          "id": {"type": "string"}, "label": {"type": "string"},
+          "x": {"type": "array", "minItems": 1, "items": {"type": "number"}},
+          "y": {"type": "array", "minItems": 1, "items": {"type": "number"}},
+          "x_label": {"type": "string"}, "y_label": {"type": "string"},
+          "chart_type": {"enum": ["line", "scatter", "bar", "trajectory"]},
+          "transform": {"type": "string"},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "annotations": {"type": "array", "items": {"type": "object", "required": ["id", "text", "source_refs"], "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}}}},
+    "legend": {"type": "array"},
+    "uncertainties": {"type": "array"},
+    "change_records": {"type": "array"}
+  }
+}

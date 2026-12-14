@@ -1,0 +1,147 @@
+{
+  "boxes": {
+    "C1": {
+      "h": 100.0,
+      "w": 240.0,
+      "x": 630.0,
+      "y": 390.0
+    },
+    "F1": {
+      "h": 100.0,
+      "w": 240.0,
+      "x": 90.0,
+      "y": 230.0
+    },
+    "P1": {
+      "h": 100.0,
+      "w": 240.0,
+      "x": 630.0,
+      "y": 230.0
+    },
+    "R1": {
+      "h": 100.0,
+      "w": 240.0,
+      "x": 1170.0,
+      "y": 310.0
+    },
+    "T1": {
+      "h": 100.0,
+      "w": 240.0,
+      "x": 90.0,
+      "y": 390.0
+    }
+  },
+  "canvas": {
+    "height": 720,
+    "viewBox": "0 0 1500 720",
+    "width": 1500
+  },
+  "editable": true,
+  "font_embedding": "not_applicable_to_plain_svg; availability must be checked in target renderer",
+  "layers": [
+    "title",
+    "panels",
+    "connections",
+    "entities",
+    "annotations",
+    "legend"
+  ],
+  "layout": {
+    "expanded": false,
+    "max_nodes_per_rank": 2,
+    "mode": "layered",
+    "rank_count": 3
+  },
+  "rasterized": false,
+  "routes": [
+    {
+      "connection_id": "feed-to-pump",
+      "direction": "forward",
+      "end_entity": "P1",
+      "marker_end": "marker-end=\"url(#arrow-material)\"",
+      "marker_start": "",
+      "points": [
+        [
+          330.0,
+          280.0
+        ],
+        [
+          480.0,
+          280.0
+        ],
+        [
+          480.0,
+          272.0
+        ],
+        [
+          630.0,
+          272.0
+        ]
+      ],
+      "role": "normal",
+      "start_entity": "F1",
+      "unrelated_node_collisions": []
+    },
+    {
+      "connection_id": "pump-to-reactor",
+      "direction": "forward",
+      "end_entity": "R1",
+      "marker_end": "marker-end=\"url(#arrow-material)\"",
+      "marker_start": "",
+      "points": [
+        [
+          870.0,
+          288.0
+        ],
+        [
+          1020.0,
+          288.0
+        ],
+        [
+          1020.0,
+          360.0
+        ],
+        [
+          1170.0,
+          360.0
+        ]
+      ],
+      "role": "normal",
+      "start_entity": "P1",
+      "unrelated_node_collisions": []
+    },
+    {
+      "connection_id": "sensor-to-controller",
+      "direction": "forward",
+      "end_entity": "C1",
+      "marker_end": "marker-end=\"url(#arrow-information)\"",
+      "marker_start": "",
+      "points": [
+        [
+          330.0,
+          440.0
+        ],
+        [
+          480.0,
+          440.0
+        ],
+        [
+          480.0,
+          440.0
+        ],
+        [
+          630.0,
+          440.0
+        ]
+      ],
+      "role": "normal",
+      "start_entity": "T1",
+      "unrelated_node_collisions": []
+    }
+  ],
+  "scientific_semantics": "requires_review_against_registered_sources",
+  "text_remains_text": true,
+  "tool": "diagram_tool",
+  "tool_version": "2.0.0",
+  "warnings": []
+}

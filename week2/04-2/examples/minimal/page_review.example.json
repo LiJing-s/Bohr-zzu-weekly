@@ -1,0 +1,40 @@
+{
+  "schema_version": "page-review/v2",
+  "case_id": "synthetic-minimal-001",
+  "reviewer": "SciMaster native review of final synthetic v2 run",
+  "overall_status": "passed",
+  "scientific_judgment": "Against the two invented source paragraphs, the figure preserves F1→P1→R1 material flow, T1→C1 information flow, pump step 1 and reactor step 2. Five distinct entities and their registered interfaces are present. No quantitative data series or unsupported relation was added. This judgment applies only to the synthetic example.",
+  "pages": [
+    {
+      "page_id": "editable-svg",
+      "artifact": "synthetic-minimal-001.svg",
+      "artifact_type": "svg",
+      "sha256": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33",
+      "render_inspected": true,
+      "checks": {"entities_names_counts": true, "ports_interfaces": true, "step_order": true, "flow_direction_and_termini": true, "numeric_values_units": true, "legend_mapping": true, "editable_text_layers": true},
+      "observed": "Parsed and inspected layered native SVG: five entity groups, three directed connections, six visible port markers, two step badges, editable text/tspans and source attributes. No numeric series is present.",
+      "deviation_ids": []
+    },
+    {
+      "page_id": "png-1",
+      "artifact": "synthetic-minimal-001.png",
+      "artifact_type": "png",
+      "sha256": "64fb10ae700f28a3b91d12e182963e9e08b4dafc349f07f1cf1b6246ac285927",
+      "render_inspected": true,
+      "checks": {"entities_names_counts": true, "ports_interfaces": true, "step_order": true, "flow_direction_and_termini": true, "numeric_values_units": true, "legend_mapping": true, "glyphs_fonts": true, "clipping_overlap": true, "svg_png_pdf_consistency": true},
+      "observed": "Inspected the actual 4688×2250 direct PNG. Entity labels, Solution A and temperature-reading labels, arrows, port markers, step badges, legend and synthetic annotation are visible without clipping or overlap. No numeric series is present.",
+      "deviation_ids": []
+    },
+    {
+      "page_id": "pdf-1",
+      "artifact": "synthetic-minimal-001.pdf",
+      "artifact_type": "pdf",
+      "sha256": "df85749ed27f74e3ecc182e25d81ba504ad14176b6200d2185ae47acdbbfd6f5",
+      "render_inspected": true,
+      "checks": {"entities_names_counts": true, "ports_interfaces": true, "step_order": true, "flow_direction_and_termini": true, "numeric_values_units": true, "legend_mapping": true, "glyphs_fonts": true, "clipping_overlap": true, "svg_png_pdf_consistency": true},
+      "observed": "Rendered the one-page PDF back to PNG with pdftoppm and inspected it separately. Labels, routes, arrows, port markers, glyphs and legend agree with the direct PNG/SVG; pdffonts reports all fonts embedded. No numeric series is present.",
+      "deviation_ids": []
+    }
+  ],
+  "note": "Actual native review of the final synthetic example only; not an official case or whiteboard review."
+}

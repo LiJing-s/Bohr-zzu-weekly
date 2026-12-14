@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "source-map-v2.schema.json",
+  "type": "object",
+  "required": ["schema_version", "case_id", "source_register", "elements", "coverage"],
+  "properties": {
+    "schema_version": {"const": "source-map/v2"},
+    "case_id": {"type": "string"},
+    "source_register": {"type": "array"},
+    "elements": {"type": "array", "items": {"type": "object", "required": ["element_type", "element_id", "source_refs", "sources", "checks", "confidence", "status"], "properties": {"element_type": {"enum": ["entity", "port", "connection", "step", "flow", "panel", "annotation", "data_series"]}, "element_id": {"type": "string"}, "svg_id": {"type": "string"}, "source_refs": {"type": "array", "minItems": 1}, "sources": {"type": "array", "minItems": 1}, "source_versions": {"type": "array"}, "checks": {"type": "object"}, "confidence": {"enum": ["high", "medium", "low"]}, "status": {"enum": ["pass", "warn", "fail"]}}}},
+    "coverage": {"type": "object", "required": ["total_elements", "covered_elements", "missing_elements", "coverage_ratio", "pass", "warn", "fail"], "properties": {"total_elements": {"type": "integer", "minimum": 0}, "covered_elements": {"type": "integer", "minimum": 0}, "missing_elements": {"const": 0}, "coverage_ratio": {"const": 1.0}, "pass": {"type": "integer"}, "warn": {"type": "integer"}, "fail": {"const": 0}, "native_scientific_review": {"type": "string"}}}
+  }
+}

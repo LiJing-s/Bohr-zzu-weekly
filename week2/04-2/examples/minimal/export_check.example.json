@@ -1,0 +1,97 @@
+{
+  "effective_settings": {
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "png_width": 4688,
+    "requested_dpi": 300
+  },
+  "errors": [],
+  "exports": [
+    {
+      "bytes": 226006,
+      "chunks": [
+        "IHDR",
+        "pHYs",
+        "bKGD",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ],
+      "effective_command": [
+        "cairosvg"
+      ],
+      "effective_dpi": 300.032,
+      "format": "png",
+      "path": "synthetic-minimal-001.png",
+      "physical_dpi": 299.999,
+      "pixel_height": 2250,
+      "pixel_width": 4688,
+      "renderer": "cairosvg",
+      "renderer_message": "CairoSVG export completed",
+      "renderer_version": "2.9.1",
+      "sha256": "64fb10ae700f28a3b91d12e182963e9e08b4dafc349f07f1cf1b6246ac285927",
+      "valid": true
+    },
+    {
+      "bytes": 38101,
+      "effective_command": [
+        "cairosvg"
+      ],
+      "fonts": {
+        "all_fonts_embedded": true,
+        "pdffonts_output": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nJANPLO+NotoSans-Bold                 TrueType          WinAnsi          yes yes yes      7  0\nJSMIQQ+NotoSans-Medium               TrueType          WinAnsi          yes yes yes      8  0\nYXRRHC+ArialMT                       TrueType          WinAnsi          yes yes yes     10  0\nDKVOEX+Arial-BoldMT                  TrueType          WinAnsi          yes yes yes     12  0",
+        "status": "checked"
+      },
+      "format": "pdf",
+      "page_count": 1,
+      "page_geometry": "1125.0 x 540.0 pts",
+      "page_height_pt": 540.0,
+      "page_width_pt": 1125.0,
+      "path": "synthetic-minimal-001.pdf",
+      "pdfinfo": "Producer:        cairo 1.18.0 (https://cairographics.org)\nCreationDate:    Mon Dec 14 18:34:30 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       1125 x 540 pts\nPage rot:        0\nFile size:       38101 bytes\nOptimized:       no\nPDF version:     1.7",
+      "renderer": "cairosvg",
+      "renderer_message": "CairoSVG export completed",
+      "renderer_version": "2.9.1",
+      "sha256": "df85749ed27f74e3ecc182e25d81ba504ad14176b6200d2185ae47acdbbfd6f5",
+      "valid": true
+    }
+  ],
+  "native_visual_review": "pending",
+  "source": "synthetic-minimal-001.svg",
+  "source_sha256": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33",
+  "status": "success",
+  "svg_dimensions_px": {
+    "height": 720.0,
+    "width": 1500.0
+  },
+  "tool": "export_svg",
+  "tool_version": "2.0.0"
+}

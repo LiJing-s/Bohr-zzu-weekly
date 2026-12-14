@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "export-check-v2.schema.json",
+  "type": "object",
+  "required": ["tool_version", "status", "source_sha256", "exports", "errors", "native_visual_review"],
+  "properties": {
+    "status": {"enum": ["success", "partial", "failed", "unavailable"]},
+    "source_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "svg_dimensions_px": {"type": "object"},
+    "effective_settings": {"type": "object", "properties": {"requested_dpi": {"type": "integer", "minimum": 300}}},
+    "exports": {"type": "array", "items": {"type": "object", "required": ["format", "path", "sha256", "renderer", "valid"], "properties": {"format": {"enum": ["png", "pdf"]}, "path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "renderer": {"type": "string"}, "renderer_version": {"type": "string"}, "pixel_width": {"type": "integer"}, "pixel_height": {"type": "integer"}, "effective_dpi": {"type": "number", "minimum": 300}, "page_count": {"type": ["integer", "null"]}, "fonts": {"type": "object"}}}},
+    "errors": {"type": "array"},
+    "native_visual_review": {"const": "pending"}
+  }
+}

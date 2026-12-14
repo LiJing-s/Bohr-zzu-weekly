@@ -1,0 +1,137 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "connections": [
+    {
+      "direction": "forward",
+      "from": "F1",
+      "id": "feed-to-pump",
+      "kind": "material",
+      "role": "normal",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "to": "P1"
+    },
+    {
+      "direction": "forward",
+      "from": "P1",
+      "id": "pump-to-reactor",
+      "kind": "material",
+      "role": "normal",
+      "source_refs": [
+        "src-material-p1"
+      ],
+      "to": "R1"
+    },
+    {
+      "direction": "forward",
+      "from": "T1",
+      "id": "sensor-to-controller",
+      "kind": "information",
+      "role": "normal",
+      "source_refs": [
+        "src-material-p2"
+      ],
+      "to": "C1"
+    }
+  ],
+  "data_series": [],
+  "entities": [
+    {
+      "id": "F1",
+      "kind": "apparatus",
+      "label": "Reservoir F1\nSolution A",
+      "quantity": 1,
+      "source_refs": [
+        "src-material-p1"
+      ]
+    },
+    {
+      "id": "P1",
+      "kind": "apparatus",
+      "label": "Pump P1",
+      "quantity": 1,
+      "source_refs": [
+        "src-material-p1",
+        "src-material-p2"
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "apparatus",
+      "label": "Reactor R1",
+      "quantity": 1,
+      "source_refs": [
+        "src-material-p1",
+        "src-material-p2"
+      ]
+    },
+    {
+      "id": "T1",
+      "kind": "data",
+      "label": "Temperature sensor T1",
+      "quantity": 1,
+      "source_refs": [
+        "src-material-p2"
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "process",
+      "label": "Controller C1",
+      "quantity": 1,
+      "source_refs": [
+        "src-material-p2"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "connection_refs": [
+        "feed-to-pump",
+        "pump-to-reactor"
+      ],
+      "id": "solution-a-flow",
+      "kind": "material",
+      "label": "Solution A",
+      "source_refs": [
+        "src-material-p1"
+      ]
+    },
+    {
+      "connection_refs": [
+        "sensor-to-controller"
+      ],
+      "id": "temperature-information-flow",
+      "kind": "information",
+      "label": "Temperature readings",
+      "source_refs": [
+        "src-material-p2"
+      ]
+    }
+  ],
+  "provenance": "Derived from the validated case IR; not an organizer whiteboard or hidden answer.",
+  "schema_version": "source-derived-review-target/v2",
+  "steps": [
+    {
+      "branch": "main",
+      "entity_id": "P1",
+      "id": "step-pump",
+      "label": "Operate pump P1",
+      "order": 1,
+      "source_refs": [
+        "src-material-p2"
+      ]
+    },
+    {
+      "branch": "main",
+      "entity_id": "R1",
+      "id": "step-reactor",
+      "label": "Operate reactor R1",
+      "order": 2,
+      "source_refs": [
+        "src-material-p2"
+      ]
+    }
+  ]
+}

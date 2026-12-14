@@ -1,0 +1,32 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "error_count": 0,
+  "errors": [],
+  "mechanical_consistency": "passed",
+  "scientific_semantics": "not_determined_by_script",
+  "source_files": [
+    {
+      "bytes": 450,
+      "excerpt_checked": true,
+      "file": "material.md",
+      "id": "src-material-p1",
+      "locator": "Paragraph 1",
+      "resolved_path": "examples/minimal/material.md",
+      "sha256": "e23d015c98cc2c7d351d256eb367faab193ebef68ecb07bbd61a8d0d7c771f7d"
+    },
+    {
+      "bytes": 450,
+      "excerpt_checked": true,
+      "file": "material.md",
+      "id": "src-material-p2",
+      "locator": "Paragraph 2",
+      "resolved_path": "examples/minimal/material.md",
+      "sha256": "e23d015c98cc2c7d351d256eb367faab193ebef68ecb07bbd61a8d0d7c771f7d"
+    }
+  ],
+  "status": "passed",
+  "tool": "diagram_tool",
+  "tool_version": "2.0.0",
+  "warning_count": 0,
+  "warnings": []
+}

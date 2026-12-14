@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "page-review-v2.schema.json",
+  "type": "object",
+  "required": ["schema_version", "case_id", "reviewer", "overall_status", "scientific_judgment", "pages"],
+  "properties": {
+    "schema_version": {"const": "page-review/v2"},
+    "case_id": {"type": "string"},
+    "reviewer": {"type": ["string", "null"]},
+    "overall_status": {"enum": ["pending", "passed", "failed"]},
+    "scientific_judgment": {"type": "string"},
+    "pages": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["page_id", "artifact", "artifact_type", "sha256", "render_inspected", "checks", "observed", "deviation_ids"], "properties": {"page_id": {"type": "string"}, "artifact": {"type": "string"}, "artifact_type": {"enum": ["svg", "png", "pdf"]}, "sha256": {"type": ["string", "null"]}, "render_inspected": {"type": "boolean"}, "checks": {"type": "object", "additionalProperties": {"type": ["boolean", "null"]}}, "observed": {"type": "string"}, "deviation_ids": {"type": "array"}}}}
+  }
+}

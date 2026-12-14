@@ -1,0 +1,18 @@
+{
+  "case_id": "synthetic-minimal-001",
+  "example": true,
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "primary_result": {"type": "object"},
+      "artifacts": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainties": {"type": "array"},
+      "change_records": {"type": "array"},
+      "scientific_judgment": {"type": "object"}
+    },
+    "required": ["case_id", "status", "primary_result", "artifacts", "sources", "uncertainties", "change_records", "scientific_judgment"]
+  }
+}

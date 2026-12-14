@@ -1,0 +1,79 @@
+{
+  "case_sha256": "29373cc5964a39edf04fd12d8b95299a18d6dde0a41755eacf44f191a3c23281",
+  "comparisons": [
+    {
+      "artifact": "ir.validated.json",
+      "byte_identical": true,
+      "diff": [],
+      "first_sha256": "46694a75ff5adae88d213a0af1ff45b2c435472604b4b5bf8df0f5bf71e3906a",
+      "second_sha256": "46694a75ff5adae88d213a0af1ff45b2c435472604b4b5bf8df0f5bf71e3906a"
+    },
+    {
+      "artifact": "diagram.svg",
+      "byte_identical": true,
+      "diff": [],
+      "first_sha256": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33",
+      "second_sha256": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33"
+    },
+    {
+      "artifact": "source_map.json",
+      "byte_identical": true,
+      "diff": [],
+      "first_sha256": "36d27a617d063e1f7fd628be98533203336577886cc5c0902c0393c3c3db90e9",
+      "second_sha256": "36d27a617d063e1f7fd628be98533203336577886cc5c0902c0393c3c3db90e9"
+    },
+    {
+      "artifact": "validation.json",
+      "byte_identical": true,
+      "diff": [],
+      "first_sha256": "95f63c77bec4cb2e7075f60cd9309d459b4a1a302116ec7460a6bb3349a08d6f",
+      "second_sha256": "95f63c77bec4cb2e7075f60cd9309d459b4a1a302116ec7460a6bb3349a08d6f"
+    },
+    {
+      "artifact": "render_report.json",
+      "byte_identical": true,
+      "diff": [],
+      "first_sha256": "f140a2d4d0775da8d2bef89e2b7947b089ddfa01bc73d944952eb2d9c2a24067",
+      "second_sha256": "f140a2d4d0775da8d2bef89e2b7947b089ddfa01bc73d944952eb2d9c2a24067"
+    },
+    {
+      "artifact": "result.json",
+      "byte_identical": true,
+      "diff": [],
+      "first_sha256": "c9a6499083018b0a482fe9e6494576d5a2dc63adf7bca8c1c724a1eb94a11d88",
+      "second_sha256": "c9a6499083018b0a482fe9e6494576d5a2dc63adf7bca8c1c724a1eb94a11d88"
+    }
+  ],
+  "generator_sha256": "7bf40c273800d1289528dfd35b2dde259b4672079d37f623590a50f7fe74d4cd",
+  "ir_canonical_sha256": "d1d2e7b0c63e1f3d35dc2cfc8b17600b8e8d4ba7905620dea1c9d32a0e282f53",
+  "ir_sha256": "a886eb56899f66fab48a203992fe9647f17f926b4e7765ded8c6d1f6dd042013",
+  "python": "3.12.4",
+  "runs": [
+    {
+      "artifacts": {
+        "diagram.svg": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33",
+        "ir.validated.json": "46694a75ff5adae88d213a0af1ff45b2c435472604b4b5bf8df0f5bf71e3906a",
+        "render_report.json": "f140a2d4d0775da8d2bef89e2b7947b089ddfa01bc73d944952eb2d9c2a24067",
+        "result.json": "c9a6499083018b0a482fe9e6494576d5a2dc63adf7bca8c1c724a1eb94a11d88",
+        "source_map.json": "36d27a617d063e1f7fd628be98533203336577886cc5c0902c0393c3c3db90e9",
+        "validation.json": "95f63c77bec4cb2e7075f60cd9309d459b4a1a302116ec7460a6bb3349a08d6f"
+      },
+      "run": 1
+    },
+    {
+      "artifacts": {
+        "diagram.svg": "f8179006edb6c99affdfd3c77a618ec4da593eb15d1cfb501e28d9883b5ded33",
+        "ir.validated.json": "46694a75ff5adae88d213a0af1ff45b2c435472604b4b5bf8df0f5bf71e3906a",
+        "render_report.json": "f140a2d4d0775da8d2bef89e2b7947b089ddfa01bc73d944952eb2d9c2a24067",
+        "result.json": "c9a6499083018b0a482fe9e6494576d5a2dc63adf7bca8c1c724a1eb94a11d88",
+        "source_map.json": "36d27a617d063e1f7fd628be98533203336577886cc5c0902c0393c3c3db90e9",
+        "validation.json": "95f63c77bec4cb2e7075f60cd9309d459b4a1a302116ec7460a6bb3349a08d6f"
+      },
+      "run": 2
+    }
+  ],
+  "schema_version": "reproducibility/v2",
+  "scope": "Deterministic IR/SVG/evidence generation; renderer and native scientific judgment are separate.",
+  "status": "passed",
+  "tool_version": "2.0.0"
+}
