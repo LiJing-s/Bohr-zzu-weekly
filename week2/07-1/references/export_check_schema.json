@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "export_check_schema.json",
+  "title": "Academic deck export and reproducibility check",
+  "type": "object",
+  "required": ["case_id", "version", "deck", "pdf", "preview_pages", "page_count", "page_limit", "overall_status", "checks", "render", "reproducibility", "scientific_quality"],
+  "properties": {
+    "case_id": {"type": ["string", "null"]},
+    "version": {"type": ["integer", "null"], "minimum": 1},
+    "deck_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "deck_plan": {"type": ["string", "null"]},
+    "deck_plan_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "build_report": {"type": ["string", "null"]},
+    "build_report_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "repeat_build_report": {"type": ["string", "null"]},
+    "repeat_build_report_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "evidence_map": {"type": ["string", "null"]},
+    "evidence_map_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "change_log": {"type": ["string", "null"]},
+    "change_log_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "visual_review": {"type": ["string", "null"]},
+    "visual_review_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "gold_standard": {"type": ["string", "null"]},
+    "gold_standard_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "deck": {"type": "string"},
+    "pdf": {"type": ["string", "null"]},
+    "pdf_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "page_diff": {"type": ["string", "null"]},
+    "preview_pages": {"type": "array", "items": {"type": "string"}},
+    "page_count": {"type": "integer", "minimum": 0},
+    "page_limit": {"type": ["integer", "null"], "minimum": 1},
+    "overall_status": {"enum": ["pass", "partial", "fail"]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "detail"],
+        "properties": {
+          "name": {"type": "string"},
+          "status": {"enum": ["pass", "warn", "fail", "skipped", "not_checked", "not_applicable"]},
+          "detail": {"type": "string"},
+          "items": {"type": "array"},
+          "fonts": {"type": "array"},
+          "coverage": {"type": "array"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "render": {
+      "type": "object",
+      "required": ["status", "pdf", "preview_pages", "commands"],
+      "properties": {
+        "status": {"type": "string"},
+        "pdf": {"type": ["string", "null"]},
+        "preview_pages": {"type": "array", "items": {"type": "string"}},
+        "commands": {"type": "object"},
+        "deck_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "pdf_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "renderer": {"type": "string"},
+        "provenance": {"type": "string"},
+        "external_provenance": {"type": "object"},
+        "error": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "efficiency": {
+      "type": "object",
+      "properties": {
+        "target_pages": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "changed_pages": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "rework_page_count": {"type": "integer", "minimum": 0},
+        "reorder_count": {"type": "integer", "minimum": 0},
+        "export_review_rounds": {"type": "integer", "minimum": 1},
+        "measurement_note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "reproducibility": {
+      "type": "object",
+      "required": ["scope", "algorithm", "first_hash", "second_hash", "first_plan_path", "second_plan_path", "plan_status", "deck_status", "semantic_deck_first_hash", "semantic_deck_second_hash", "status"],
+      "properties": {
+        "scope": {"type": "string"},
+        "algorithm": {"type": "string"},
+        "first_hash": {"type": "string"},
+        "second_hash": {"type": ["string", "null"]},
+        "first_plan_path": {"type": "string"},
+        "second_plan_path": {"type": ["string", "null"]},
+        "plan_status": {"enum": ["pass", "fail", "not_checked"]},
+        "deck_status": {"enum": ["pass", "fail", "not_checked"]},
+        "semantic_deck_first_hash": {"type": ["string", "null"]},
+        "semantic_deck_second_hash": {"type": ["string", "null"]},
+        "status": {"enum": ["pass", "fail", "not_checked"]},
+        "field_diff": {"type": "string"},
+        "semantic_deck_diff": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "reproducibility_path": {"type": ["string", "null"]},
+    "reproducibility_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "scientific_quality": {"const": "not_certified_by_this_mechanical_script"}
+  },
+  "additionalProperties": true
+}

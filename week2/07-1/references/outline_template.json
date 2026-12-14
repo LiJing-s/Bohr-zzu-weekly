@@ -1,0 +1,78 @@
+{
+  "_instructions": [
+    "阶段2输出模板，不是案例答案。所有尖括号内容必须替换为实际论文依据；不得保留占位符成稿。",
+    "slide_candidates 是主线中的候选页，不是段落摘抄。sequence 控制叙事顺序；essential 标记缺页时会破坏主线的页面。",
+    "priority 仅在候选页超过页数上限时用于确定性取舍，高优先级优先保留；被裁页会进入 planning_record.omitted_candidates。",
+    "evidence.quote 必须逐字来自论文或数据表；check=pass 时不得为空；supports 必须逐项标明 claim、bullet:N、caption、visual.source_ref、visual.data_binding 或科学备注。",
+    "paper_type 决定 title/question/method/result 等页面覆盖要求；缺失维度只能在 coverage_waivers 中给出依据，不得静默跳过。",
+    "generate/edit/adapt/rewrite 均可使用。编辑类候选页必须给 page_index，且只列明确目标页。"
+  ],
+  "case_id": "<case.json 的 case_id>",
+  "task_type": "generate",
+  "paper_type": "experimental",
+  "version": 1,
+  "base": {
+    "template_path": "<实际模板绝对路径>",
+    "start_deck_path": null,
+    "remove_template_slides": false
+  },
+  "constraints": {
+    "audience": "<导师|评审|同行|组会等>",
+    "language": "<zh|en|case.json 指定语言>",
+    "duration_minutes": null,
+    "max_slides": null
+  },
+  "layout_policy": {
+    "default_layout": "Title and Content",
+    "title_layout": "Title Slide",
+    "role_layouts": {},
+    "fallback_style": {
+      "font_family": "<模板检查确认可用且可嵌入的字体>",
+      "bullet_font_family": "<可嵌入的项目符号字体，必要时填写>",
+      "font_color": "222222",
+      "title_font_pt": 28,
+      "body_font_pt": 18,
+      "caption_font_pt": 11,
+      "bullet_spacing_pt": 6
+    }
+  },
+  "main_line": {
+    "research_question": {"text": "<研究问题，精简自原文>", "source_ref": "<章节/页码>", "quote": "<逐字短引>"},
+    "scope": {"text": "<综述范围；非综述可为 null>", "source_ref": "<章节/页码>", "quote": "<逐字短引>"},
+    "assumptions": [{"text": "<理论假设；非理论可删除此示例项>", "source_ref": "<章节/页码>", "quote": "<逐字短引>"}],
+    "method": [{"text": "<核心做法>", "source_ref": "<章节/页码>", "quote": "<逐字短引>"}],
+    "main_results": [{"text": "<主结论，数字逐字>", "source_ref": "<Fig./Table/章节/页码>", "quote": "<逐字短引>"}],
+    "supporting_results": [],
+    "limitations": [{"text": "<局限，不推测>", "source_ref": "<章节/页码>", "quote": "<逐字短引>"}],
+    "conclusion": {"text": "<结论>", "source_ref": "<章节/页码>", "quote": "<逐字短引>"}
+  },
+  "preserved_page_roles": {},
+  "coverage_waivers": {},
+  "slide_candidates": [
+    {
+      "candidate_id": "q01",
+      "sequence": 1,
+      "essential": true,
+      "priority": 100,
+      "role": "question",
+      "claim": "<结论式页标题；每页只表达一个主张>",
+      "bullets": ["<不超过5条的可讲短语>"],
+      "visual": null,
+      "evidence": [
+        {
+          "source_type": "section",
+          "source_ref": "<实际章节和PDF页码>",
+          "quote": "<原文逐字短引>",
+          "confidence": "high",
+          "check": "pass",
+          "supports": ["claim", "bullet:1"]
+        }
+      ],
+      "notes": {
+        "transition": "<如何承接上一页，不重复页面文字>",
+        "emphasis": "<口头强调及其理由>",
+        "qa_evidence": "<被追问时指向的补充图/表/章节>"
+      }
+    }
+  ]
+}

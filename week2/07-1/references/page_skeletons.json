@@ -1,0 +1,29 @@
+{
+  "schema_version": "page-skeletons-v2",
+  "purpose": "Generic narrative coverage rules; not prepared scientific content or answers.",
+  "coverage": {
+    "experimental": ["title", "question", "method", "result", "limitation", "conclusion"],
+    "review": ["title", "scope", "synthesis", "gap", "limitation", "conclusion"],
+    "theory": ["title", "question", "assumption", "derivation", "limitation", "conclusion"],
+    "other": ["title", "question", "result", "limitation", "conclusion"]
+  },
+  "roles": {
+    "title": {"purpose": "界定研究对象与汇报主线", "claim_rule": "给出研究对象和中心问题，不堆叠结果", "visual": "none_or_identity"},
+    "background": {"purpose": "提供理解问题所需的最少前提", "claim_rule": "只保留后续页会使用的背景", "visual": "original_or_reference_only"},
+    "question": {"purpose": "明确研究问题或假设", "claim_rule": "标题直接表述问题焦点", "visual": "none_or_original"},
+    "method": {"purpose": "说明设计、对照、测量或分析流程", "claim_rule": "概括方法为何能回答问题", "visual": "original_or_source_bound_redraw"},
+    "result": {"purpose": "呈现支撑主结论的关键结果", "claim_rule": "标题写结果方向与精确证据，不写泛化结论", "visual": "original_or_source_bound_redraw"},
+    "discussion": {"purpose": "解释结果并区分替代解释", "claim_rule": "解释强度不超过证据", "visual": "optional"},
+    "limitation": {"purpose": "呈现来源明确报告的局限和适用范围", "claim_rule": "不虚构作者未报告的限制", "visual": "none_or_reference_only"},
+    "conclusion": {"purpose": "回答问题并收束主张", "claim_rule": "结论限定于已展示证据", "visual": "none"},
+    "scope": {"purpose": "说明综述纳入范围与分类标准", "claim_rule": "范围、对象和排除标准可定位", "visual": "original_or_reference_only"},
+    "synthesis": {"purpose": "综合共识、分歧或主题关系", "claim_rule": "不把综述写成新实验", "visual": "original_or_source_bound_redraw"},
+    "gap": {"purpose": "指出证据缺口", "claim_rule": "区分材料明示缺口与作者推断", "visual": "optional"},
+    "assumption": {"purpose": "列出理论定义和假设", "claim_rule": "符号、条件和来源保持一致", "visual": "original_equation_or_none"},
+    "derivation": {"purpose": "呈现关键推导、定理或证明思路", "claim_rule": "保留公式编号和成立条件", "visual": "original_equation_or_none"},
+    "validation": {"purpose": "验证理论、方法或实现", "claim_rule": "区分数值验证、经验验证和逻辑验证", "visual": "original_or_source_bound_redraw"},
+    "other": {"purpose": "承载论文特有的必要叙事", "claim_rule": "说明其与主线的关系", "visual": "case_dependent"}
+  },
+  "assertion_selectors": ["claim", "bullet:N", "caption", "visual.source_ref", "visual.data_binding", "notes.emphasis", "notes.qa_evidence"],
+  "waiver_rule": "A missing coverage facet requires a source-grounded coverage_waivers entry; a mechanical pass never proves scientific completeness."
+}

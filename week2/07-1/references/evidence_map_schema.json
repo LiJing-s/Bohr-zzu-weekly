@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_map_schema.json",
+  "title": "Page-level academic evidence map",
+  "type": "object",
+  "required": ["case_id", "version", "records"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page_index", "claim", "role", "source_type", "source_ref", "quote", "confidence", "check", "supports"],
+        "properties": {
+          "page_index": {"type": "integer", "minimum": 1},
+          "claim": {"type": "string", "minLength": 1},
+          "role": {
+            "enum": ["title", "background", "question", "method", "result", "discussion", "limitation", "conclusion", "scope", "synthesis", "gap", "assumption", "derivation", "validation", "other"]
+          },
+          "source_type": {"enum": ["figure", "table", "equation", "section", "data"]},
+          "source_ref": {"type": "string", "minLength": 1, "description": "Original figure/table/equation identifier or section plus PDF page; never a made-up locator."},
+          "quote": {"type": "string", "description": "Verbatim source excerpt. Each supported numeric token and number-unit pair must occur inside this record's own quote or supporting_spans."},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "check": {"enum": ["pass", "warn", "fail"]},
+          "supports": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1},
+            "description": "Assertion selectors such as claim, bullet:1, caption, visual.source_ref, visual.data_binding, notes.emphasis and notes.qa_evidence."
+          },
+          "supporting_spans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_ref", "quote"],
+              "properties": {"source_ref": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+              "additionalProperties": true
+            }
+          },
+          "limitation": {"type": "string"}
+        },
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {"properties": {"check": {"const": "pass"}}},
+            "then": {"properties": {"quote": {"minLength": 1}}}
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

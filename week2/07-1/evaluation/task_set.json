@@ -1,0 +1,79 @@
+{
+  "schema_version": "academic-ppt-synthetic-task-set-v2",
+  "status": "reusable synthetic validation specification; not official benchmark data",
+  "required_positive_checks": ["build_binding", "repeat_build_binding", "deck_plan_consistency", "evidence_map", "preview_page_count", "rendered_page_count", "reproducibility", "visual_review", "gold_standard"],
+  "positive_tasks": [
+    {
+      "task_id": "experimental-generate",
+      "task_type": "generate",
+      "paper_type": "experimental",
+      "fixture": "six-page synthetic source corpus, actual template and explicit CSV",
+      "required_roles": ["title", "question", "method", "result", "limitation", "conclusion"],
+      "gold_rules": ["every final page has claim evidence", "every bullet has bullet:N evidence", "native chart matches CSV and embedded workbook", "result caption and source_ref are source-bound"]
+    },
+    {
+      "task_id": "experimental-edit",
+      "task_type": "edit",
+      "paper_type": "experimental",
+      "fixture": "previous deck plus one target result page",
+      "required_roles": ["title", "question", "method", "result", "limitation", "conclusion"],
+      "gold_rules": ["only declared target page changes", "all preserved pages retain evidence", "current version has rollback_deck", "repeat deck matches semantically"]
+    },
+    {
+      "task_id": "preserve-visual-edit",
+      "task_type": "edit",
+      "paper_type": "experimental",
+      "fixture": "previous chart deck plus text-only target page with visual=null",
+      "required_roles": ["title", "question", "method", "result", "limitation", "conclusion"],
+      "gold_rules": ["visual=null preserves the existing chart", "caption and source_ref evidence remain present", "chart values and non-target pages remain unchanged"]
+    },
+    {
+      "task_id": "review-generate",
+      "task_type": "generate",
+      "paper_type": "review",
+      "fixture": "six-page synthetic review corpus and original source image",
+      "required_roles": ["title", "scope", "synthesis", "gap", "limitation", "conclusion"],
+      "gold_rules": ["scope and gap remain distinct", "no new experiment is implied", "original image hash matches plan", "caption and Fig. reference are source-bound"]
+    },
+    {
+      "task_id": "theory-generate",
+      "task_type": "generate",
+      "paper_type": "theory",
+      "fixture": "six-page synthetic theory corpus with an explicitly labelled equation reference",
+      "required_roles": ["title", "question", "assumption", "derivation", "limitation", "conclusion"],
+      "gold_rules": ["assumptions precede derivation", "Eq. reference exists in source corpus", "limitations do not become empirical claims"]
+    },
+    {
+      "task_id": "audience-adapt",
+      "task_type": "adapt",
+      "paper_type": "experimental",
+      "fixture": "previous deck plus one audience-adaptation target page",
+      "required_roles": ["title", "question", "method", "result", "limitation", "conclusion"],
+      "gold_rules": ["audience wording changes only on target page", "scientific values and result visual remain unchanged"]
+    },
+    {
+      "task_id": "language-rewrite",
+      "task_type": "rewrite",
+      "paper_type": "experimental",
+      "fixture": "previous deck plus one language-reorganization target page",
+      "required_roles": ["title", "question", "method", "result", "limitation", "conclusion"],
+      "gold_rules": ["rewording adds no result", "preserved chart and caption match baseline", "rollback restores baseline exactly"]
+    }
+  ],
+  "negative_tasks": [
+    {"task_id": "unsupported-claim", "mutation": "replace a supported claim quote with unrelated source text", "expected": "evidence_map=fail"},
+    {"task_id": "split-number-unit", "mutation": "separate a number from its unit across unrelated spans", "expected": "evidence_map=fail"},
+    {"task_id": "stale-visual-review", "mutation": "bind review to previous deck hash", "expected": "visual_review=fail"},
+    {"task_id": "tampered-preview-png", "mutation": "replace a reviewed PNG content hash", "expected": "visual_review=fail"},
+    {"task_id": "changed-chart-values", "mutation": "change one CSV value after native chart construction", "expected": "chart and workbook verification=fail"},
+    {"task_id": "forbidden-gold-term", "mutation": "place actual claim in forbidden_terms", "expected": "gold_standard=fail"},
+    {"task_id": "tampered-build-hash", "mutation": "edit deck after build report", "expected": "build_binding=fail"},
+    {"task_id": "non-target-page", "mutation": "change a non-target page", "expected": "local_edit_safety=fail and nonzero exit"},
+    {"task_id": "empty-target-parameter", "mutation": "pass an empty allowed-changed-pages value", "expected": "argument exit=2"},
+    {"task_id": "empty-artifacts", "mutation": "submit success with artifacts={}", "expected": "finalizer exit=2 and no result file"},
+    {"task_id": "missing-previous-deck", "mutation": "run generate version>1 without previous deck", "expected": "overall_status!=pass"},
+    {"task_id": "unbound-external-pdf", "mutation": "omit render provenance for external PDF", "expected": "pdf_render=not_checked and overall_status!=pass"},
+    {"task_id": "missing-repeat-build-report", "mutation": "omit the second build report while providing repeat plan/deck", "expected": "repeat_build_binding=not_checked and overall_status!=pass"},
+    {"task_id": "missing-delivery-hash", "mutation": "remove delivery_sha256 from change log", "expected": "change_log=fail"}
+  ]
+}
