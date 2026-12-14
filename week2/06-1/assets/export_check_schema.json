@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Real rendering and inspection record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "status",
+    "source_pptx",
+    "pdf",
+    "png_pages",
+    "slide_count",
+    "pdf_page_count",
+    "fonts",
+    "technical_checks",
+    "visual_review",
+    "uncertainties"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.1" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["pass", "warn", "fail"] },
+    "source_pptx": { "type": "string" },
+    "pdf": { "type": ["string", "null"] },
+    "png_pages": { "type": "array", "items": { "type": "string" } },
+    "slide_count": { "type": "integer", "minimum": 0 },
+    "pdf_page_count": { "type": "integer", "minimum": 0 },
+    "renderer": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "path": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "fonts": {
+      "type": "object",
+      "required": ["all_embedded", "pdf_fonts", "substitutions"],
+      "properties": {
+        "all_embedded": { "type": ["boolean", "null"] },
+        "pdf_fonts": { "type": "array", "items": { "type": "object" } },
+        "substitutions": { "type": ["array", "null"], "items": { "type": "string" } },
+        "substitution_status": { "enum": ["pass", "warn", "fail", "not-run"] }
+      },
+      "additionalProperties": true
+    },
+    "technical_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "details"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "enum": ["pass", "warn", "fail"] },
+          "details": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "visual_review": {
+      "type": "object",
+      "required": ["status", "reviewed_pages", "issues"],
+      "properties": {
+        "status": { "enum": ["pass", "warn", "fail", "not-run"] },
+        "reviewed_pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "issues": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "uncertainties": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

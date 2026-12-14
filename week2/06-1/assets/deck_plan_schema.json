@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deterministic, assertion-linked slide plan",
+  "type": "object",
+  "required": ["schema_version", "case_id", "mode", "outline_path", "template_path", "slide_count_rule", "max_slides", "coverage_notes", "slides", "deleted_original_pages", "change_log", "uncertainties"],
+  "properties": {
+    "schema_version": { "const": "1.1" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["build-from-scratch", "edit-adapt"] },
+    "outline_path": { "type": "string", "minLength": 1 },
+    "template_path": { "type": "string", "minLength": 1 },
+    "starting_deck_path": { "type": ["string", "null"] },
+    "audience": { "type": "string" },
+    "duration_minutes": { "type": ["number", "null"], "minimum": 0 },
+    "slide_count_rule": {
+      "type": "object",
+      "required": ["mode", "value", "title_closing_counted"],
+      "properties": {
+        "mode": { "enum": ["exact", "maximum"] },
+        "value": { "type": "integer", "minimum": 1 },
+        "title_closing_counted": { "type": "boolean" },
+        "source_field": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "max_slides": { "type": "integer", "minimum": 1 },
+    "coverage_notes": {
+      "type": "object",
+      "properties": {
+        "conclusion": { "type": "string", "minLength": 1 },
+        "limitation": { "type": "string", "minLength": 1 },
+        "combined_pages": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page_index", "page_kind", "role", "claim", "title", "layout", "bullets", "sources", "visuals", "speaker_notes", "origin"],
+        "properties": {
+          "page_index": { "type": "integer", "minimum": 1 },
+          "page_kind": { "enum": ["title", "agenda", "content", "section", "closing"] },
+          "role": { "enum": ["question", "background", "method", "result", "conclusion", "limitation"] },
+          "claim": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "subtitle": { "type": "string" },
+          "layout": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "integer", "minimum": 0 }] },
+          "bullets": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "anyOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["text"],
+                  "properties": { "text": { "type": "string" }, "level": { "type": "integer", "minimum": 0, "maximum": 3 } },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+          "visuals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "source_id", "pdf_page", "source_image_sha256", "source_ref", "kind", "evidence_nature"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "source_id": { "type": "string", "minLength": 1 },
+                "pdf_page": { "type": "integer", "minimum": 1 },
+                "source_image_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "source_ref": { "type": "string", "minLength": 1 },
+                "kind": { "enum": ["figure", "table-image", "equation-image", "schematic", "other"] },
+                "evidence_nature": { "enum": ["measured", "simulated", "theoretical", "schematic", "prior-work", "other"] },
+                "panel": { "type": "string" },
+                "caption": { "type": "string" },
+                "alt_text": { "type": "string" },
+                "crop": { "$ref": "#/$defs/crop" }
+              },
+              "additionalProperties": true
+            }
+          },
+          "table": {
+            "type": ["object", "null"],
+            "required": ["headers", "rows", "source_ref"],
+            "properties": {
+              "headers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "rows": { "type": "array", "items": { "type": "array", "items": { "type": ["string", "number", "null"] } } },
+              "source_ref": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "speaker_notes": {
+            "type": "object",
+            "required": ["transition", "emphasis", "question_answer"],
+            "properties": {
+              "transition": { "type": "string" },
+              "emphasis": { "type": "string" },
+              "question_answer": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "origin": {
+            "type": "object",
+            "required": ["action"],
+            "properties": {
+              "action": { "enum": ["new", "keep", "update"] },
+              "original_page": { "type": ["integer", "null"], "minimum": 1 },
+              "update_fields": { "type": "array", "uniqueItems": true, "items": { "enum": ["title", "subtitle", "bullets", "sources", "visuals", "table", "speaker_notes", "layout"] } }
+            },
+            "additionalProperties": true
+          },
+          "source_footer": { "type": "boolean" },
+          "visual_mode": { "enum": ["add", "replace"] },
+          "replace_visual_shape_names": { "type": "array", "items": { "type": "string" } },
+          "table_mode": { "enum": ["add", "replace"] },
+          "replace_table_shape_names": { "type": "array", "items": { "type": "string" } },
+          "title_font_size_pt": { "type": ["number", "null"], "minimum": 18, "maximum": 60 },
+          "body_font_size_pt": { "type": ["number", "null"], "minimum": 14, "maximum": 40 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "deleted_original_pages": { "type": "array", "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } },
+    "change_log": { "type": "array", "items": { "type": "string" } },
+    "uncertainties": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["source_type", "source_ref", "source_id", "pdf_page", "quote", "attribution", "supports", "confidence", "check"],
+      "properties": {
+        "source_type": { "enum": ["figure", "table", "equation", "section", "data"] },
+        "source_ref": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "pdf_page": { "type": ["integer", "null"], "minimum": 1 },
+        "section": { "type": "string" },
+        "quote": { "type": "string", "minLength": 1 },
+        "attribution": { "enum": ["current-study", "prior-work", "unknown"] },
+        "supports": { "$ref": "#/$defs/supportList" },
+ 
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "check": { "enum": ["pass", "warn", "fail"] },
+        "quote_origin": { "enum": ["pdf-text", "ocr", "starting-deck", "data", "user-input"] }
+      },
+      "additionalProperties": true
+    },
+    "supportList": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "crop": {
+      "type": ["object", "null"],
+      "properties": {
+        "left": { "type": "number", "minimum": 0, "maximum": 99 },
+        "top": { "type": "number", "minimum": 0, "maximum": 99 },
+        "right": { "type": "number", "minimum": 0, "maximum": 99 },
+        "bottom": { "type": "number", "minimum": 0, "maximum": 99 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
