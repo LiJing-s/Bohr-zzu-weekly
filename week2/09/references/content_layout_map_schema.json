@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content Layout Map Schema",
+  "description": "逐页记录内容写入的真实版式、占位符或替代对象；坐标统一使用 EMU，补位不得伪装成母版继承。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["coordinate_unit", "pages", "issues"],
+  "properties": {
+    "coordinate_unit": {
+      "const": "emu"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pageMap"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "$defs": {
+    "pageMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_index", "slide_id", "source_page_index", "layout_used", "placeholder_inherited", "placements", "fallbacks", "check"],
+      "properties": {
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slide_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_page_index": {"type": ["integer", "null"], "minimum": 1},
+        "layout_used": {
+          "$ref": "#/$defs/layoutUsed"
+        },
+        "placeholder_inherited": {
+          "type": "boolean",
+          "description": "页面真实实例化该版式，且至少一个已填充的标题/正文/副标题经 idx 验证继承真实占位符时为 true；纯空白页或关键文本全部补位时为 false。图表新增对象另记 placement/fallback。"
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/placement"
+          }
+        },
+        "fallbacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fallback"
+          }
+        },
+        "check": {
+          "enum": ["pass", "warn", "fail"]
+        }
+      }
+    },
+    "layoutUsed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "index"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "master_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "content_path", "target_type", "placeholder_index", "bounds", "style_source"],
+      "properties": {
+        "field": {
+          "enum": ["title", "subtitle", "body", "figures", "tables", "notes", "page_number", "footer"]
+        },
+        "content_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "指向 deck_plan 当前页具体内容的 RFC 6901 JSON Pointer；用于区分多个图表或段落。"
+        },
+        "target_type": {
+          "enum": ["placeholder", "text_box", "picture", "table", "notes", "page_number", "footer"]
+        },
+        "placeholder_index": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "target_type=placeholder 时为实际占位符 idx，否则为 null。"
+        },
+        "bounds": {
+          "oneOf": [
+            {"$ref": "#/$defs/bounds"},
+            {"type": "null"}
+          ],
+          "description": "最终实际几何；notes 等无页面对象时为 null。"
+        },
+        "style_source": {
+          "enum": ["inherited_placeholder", "inherited_placeholder_geometry", "layout", "master", "theme", "explicit_fallback"]
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "width", "height"],
+      "properties": {
+        "left": {
+          "type": "integer"
+        },
+        "top": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "content_path", "reason", "strategy", "theme_style_preserved"],
+      "properties": {
+        "field": {
+          "enum": ["title", "subtitle", "body", "figures", "tables", "notes", "page_number", "footer"]
+        },
+        "content_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "theme_style_preserved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": ["info", "warning", "error"]
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

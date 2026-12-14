@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deck Plan Schema",
+  "description": "支持从零套模板、迁移已有 deck 与格式修整的确定性逐页计划；所有证据条目与 evidence_map 使用同一字段契约。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mode", "constraints", "design", "slides"],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": ["from_scratch", "migration", "repair"]
+    },
+    "source_deck": {
+      "type": ["string", "null"],
+      "description": "migration/repair 的实际起始 deck；from_scratch 为 null 或省略。"
+    },
+    "require_font_embedding": {"type": "boolean", "description": "任务要求嵌入字体时为 true；缺省 false 但仍需记录实际包状态。"},
+    "constraints": {
+      "$ref": "#/$defs/constraints"
+    },
+    "design": {
+      "$ref": "#/$defs/design"
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/change"
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_slides", "audience", "duration_minutes", "language"],
+      "properties": {
+        "max_slides": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_minutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "description": "使用输入给定的 BCP 47 语言标签或原始语言约定，不自行改写。"
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_body_font_pt", "min_caption_font_pt", "body_font_pt", "title_font_pt", "latin_font", "cjk_font", "accent_color"],
+      "properties": {
+        "min_body_font_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_caption_font_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "body_font_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "title_font_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "latin_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cjk_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accent_color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        {"required": ["name"]},
+        {"required": ["index"]}
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "template_spec 中稳定的版式索引。"
+        },
+        "master_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "跨母版消歧；同名或同索引版式不唯一时必须提供。"
+        }
+      }
+    },
+    "slide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_index", "slide_id", "kind", "action", "layout", "title", "subtitle", "body", "figures", "tables", "notes", "evidence", "page_number", "footer"],
+      "properties": {
+        "page_index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "全册连续、唯一的一基页序。"
+        },
+        "slide_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "跨阶段稳定且全册唯一的标识；迁移/修整时优先沿用起始 deck 标识。"
+        },
+        "kind": {
+          "enum": ["cover", "agenda", "section", "problem", "methods", "results", "figure", "table", "conclusion", "references", "other"]
+        },
+        "scientific_content": {"type": "boolean", "description": "非科研接口示例可设 false；含科研正文/图表时不得借此绕过 evidence。"},
+        "action": {
+          "enum": ["create", "migrate", "keep", "repair"]
+        },
+        "source_page_index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "migration/repair 的实际源页；migration 缺省按 page_index 一一对应，重排时必须显式填写。"
+        },
+        "layout": {
+          "oneOf": [
+            {"$ref": "#/$defs/layout"},
+            {"type": "null"}
+          ],
+          "description": "目标版式；规划未完成时可为 null，进入生成前必须解析到实际版式或登记替代。"
+        },
+        "title": {
+          "type": ["string", "null"]
+        },
+        "subtitle": {
+          "type": ["string", "null"]
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bodyItem"
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/figure"
+          }
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/table"
+          }
+        },
+        "notes": {
+          "type": ["string", "null"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceItem"
+          }
+        },
+        "page_number": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "实际显示页码；不显示时为 null。"
+        },
+        "footer": {
+          "type": ["string", "null"],
+          "description": "实际页脚文字；继承模板且无覆写时可为 null。"
+        }
+      }
+    },
+    "bodyItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "level", "bullet", "bold", "accent"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "bullet": {
+          "type": "boolean"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "accent": {
+          "type": "boolean",
+          "description": "是否使用 design.accent_color；不得替代证据或改变语义。"
+        },
+        "runs": {
+          "type": "array",
+          "description": "可选富文本分段；省略时由 text 与段级样式生成单一 run。",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "accent": {
+          "type": "boolean"
+        },
+        "latin_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cjk_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "font_size_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "caption", "fit", "crop", "source_ref"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "实际图表文件或论文内图像定位符。"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "fit": {
+          "enum": ["contain", "crop"]
+        },
+        "crop": {
+          "$ref": "#/$defs/crop"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "原论文图号、页码与区域等可追溯定位，不由目标文件名猜测。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fit": {"const": "contain"}
+            },
+            "required": ["fit"]
+          },
+          "then": {
+            "properties": {
+              "crop": {
+                "properties": {
+                  "left": {"const": 0},
+                  "top": {"const": 0},
+                  "right": {"const": 0},
+                  "bottom": {"const": 0}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "crop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "right", "bottom"],
+      "description": "从源图四边去除的归一化比例；left+right<1 且 top+bottom<1 由跨字段检查强制执行。",
+      "properties": {
+        "left": {"$ref": "#/$defs/cropFraction"},
+        "top": {"$ref": "#/$defs/cropFraction"},
+        "right": {"$ref": "#/$defs/cropFraction"},
+        "bottom": {"$ref": "#/$defs/cropFraction"}
+      }
+    },
+    "cropFraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headers", "rows", "caption"],
+      "properties": {
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "description": "每行单元格数必须等于 headers 数；数值不得擅自格式化或改写。",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": ["string", "number", "null"]
+            }
+          }
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "evidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_index", "claim", "source_type", "source_ref", "quote", "confidence", "check"],
+      "properties": {
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "enum": ["figure", "table", "equation", "section", "data"]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "description": "逐字短引文；纯图表无合适文字时为空字符串，不得补写原文。"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "基于实际定位与核对结果的置信度；未核实不得给高置信度。"
+        },
+        "check": {
+          "enum": ["pass", "warn", "fail"]
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_index", "slide_id", "action", "reason"],
+      "properties": {
+        "page_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 表示全册事件；source_page_removed 时为源页码。"
+        },
+        "source_page_index": {"type": "integer", "minimum": 1},
+        "slide_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+  }
+}

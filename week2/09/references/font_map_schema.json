@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Font Map Schema",
+  "description": "记录中英文字体、字号层级、强调色、实际替换与颜色对比度核对；未知嵌入能力或字覆盖必须显式标注。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["latin_font", "cjk_font", "accent_color", "roles", "color_contrast", "substitutions", "embedding", "issues"],
+  "properties": {
+    "latin_font": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cjk_font": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accent_color": {
+      "$ref": "#/$defs/color"
+    },
+    "roles": {
+      "type": "array",
+      "description": "page_indexes 为空的角色项是全局默认；同角色页级覆写必须具有互不重叠的页码范围。",
+      "items": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    "color_contrast": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contrast"
+      }
+    },
+    "substitutions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/substitution"
+      }
+    },
+    "embedding": {"$ref": "#/$defs/embedding"},
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "page_indexes", "latin_font", "cjk_font", "font_size_pt", "min_font_size_pt", "bold", "color"],
+      "properties": {
+        "role": {
+          "enum": ["title", "subtitle", "body", "caption", "table", "figure_label", "footer", "page_number", "notes", "other"]
+        },
+        "page_indexes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "latin_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cjk_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "font_size_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_font_size_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "contrast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "foreground", "background", "min_ratio", "actual_ratio", "check"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/color"
+        },
+        "min_ratio": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 21
+        },
+        "actual_ratio": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 21,
+          "description": "由 sRGB 相对亮度公式计算的实际值，不是主观评分。"
+        },
+        "check": {
+          "enum": ["pass", "fail"]
+        }
+      }
+    },
+    "substitution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_font", "replacement_font", "reason", "page_indexes", "glyph_coverage", "embeddable", "check"],
+      "properties": {
+        "requested_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replacement_font": {
+          "type": ["string", "null"],
+          "description": "无可用替代字体时为 null，且 check=fail。"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_indexes": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "空数组表示全局替换。",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "glyph_coverage": {
+          "enum": ["full", "partial", "unknown"]
+        },
+        "embeddable": {
+          "type": ["boolean", "null"],
+          "description": "字体授权/格式是否允许嵌入；无法确认时为 null。"
+        },
+        "check": {
+          "enum": ["pass", "warn", "fail"]
+        }
+      }
+    },
+    "embedding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "typefaces", "font_parts", "missing_parts", "verified_scope", "required_by_task", "missing_typefaces", "check"],
+      "properties": {
+        "status": {"enum": ["embedded", "partial", "not_embedded"]},
+        "typefaces": {"type": "array", "items": {"type": "string"}},
+        "font_parts": {"type": "array", "items": {"type": "string"}},
+        "missing_parts": {"type": "array", "items": {"type": "string"}},
+        "verified_scope": {"const": "package_parts_and_relationships"},
+        "required_by_task": {"type": "boolean"},
+        "missing_typefaces": {"type": "array", "items": {"type": "string"}},
+        "check": {"enum": ["pass", "warn", "fail", "info"]}
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": ["info", "warning", "error"]
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+  }
+}

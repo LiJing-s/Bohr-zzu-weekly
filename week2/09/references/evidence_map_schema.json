@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Map Schema",
+  "description": "逐条连接幻灯片科学主张与实际来源；quote 不得编造，confidence 必须反映实际核对而非自我评分。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence"],
+  "properties": {
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceItem"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "$defs": {
+    "evidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_index", "claim", "source_type", "source_ref", "quote", "confidence", "check"],
+      "properties": {
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "description": "当前页可由来源支持的最小科学主张。"
+        },
+        "source_type": {
+          "enum": ["figure", "table", "equation", "section", "data"]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "实际材料定位符，至少能定位到文件及页码/章节/图表编号/数据区域之一。"
+        },
+        "quote": {
+          "type": "string",
+          "description": "支持 claim 的逐字短引文；纯图表或数据无合适文字时为空字符串，并以 source_ref 精确定位。"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "核对置信度；直接、完整、已复核的证据方可取高值，无法核实时为 0。"
+        },
+        "check": {
+          "enum": ["pass", "warn", "fail"]
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": ["info", "warning", "error"]
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

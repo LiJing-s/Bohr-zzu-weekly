@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Template Spec Schema",
+  "description": "与 scripts/inspect_template.py 的真实输出一致；版式索引为跨母版的全局零基索引，placeholder idx 为 OOXML 占位符标识。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "template_path", "template_sha256", "slide_width_emu", "slide_height_emu", "slide_width_inches", "slide_height_inches", "masters", "layouts", "theme", "existing_slide_count", "extraction"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "template_path": {"type": "string", "minLength": 1},
+    "template_sha256": {"$ref": "#/$defs/sha256"},
+    "slide_width_emu": {"type": "integer", "exclusiveMinimum": 0},
+    "slide_height_emu": {"type": "integer", "exclusiveMinimum": 0},
+    "slide_width_inches": {"type": "number", "exclusiveMinimum": 0},
+    "slide_height_inches": {"type": "number", "exclusiveMinimum": 0},
+    "masters": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/master"}},
+    "layouts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/layout"}},
+    "theme": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/theme"}},
+    "existing_slide_count": {"type": "integer", "minimum": 0},
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["library", "library_version", "warnings"],
+      "properties": {
+        "library": {"const": "python-pptx"},
+        "library_version": {"type": "string", "minLength": 1},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "coordinate": {"type": ["integer", "null"]},
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "width", "height"],
+      "properties": {
+        "left": {"$ref": "#/$defs/coordinate"},
+        "top": {"$ref": "#/$defs/coordinate"},
+        "width": {"$ref": "#/$defs/coordinate"},
+        "height": {"$ref": "#/$defs/coordinate"}
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "shape_id", "idx", "type", "shape_type", "placeholder_type", "is_placeholder", "name", "bounds_emu", "bounds_inches", "has_text_frame", "text_style"],
+      "properties": {
+        "index": {"type": "integer", "minimum": 0},
+        "shape_id": {"type": "integer", "exclusiveMinimum": 0},
+        "idx": {"type": ["integer", "null"], "minimum": 0},
+        "type": {"type": ["string", "null"]},
+        "shape_type": {"type": ["string", "null"]},
+        "placeholder_type": {"type": ["string", "null"]},
+        "is_placeholder": {"type": "boolean"},
+        "name": {"type": "string"},
+        "bounds_emu": {"$ref": "#/$defs/bounds"},
+        "bounds_inches": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["left", "top", "width", "height"],
+          "properties": {
+            "left": {"type": ["number", "null"]},
+            "top": {"type": ["number", "null"]},
+            "width": {"type": ["number", "null"]},
+            "height": {"type": ["number", "null"]}
+          }
+        },
+        "has_text_frame": {"type": "boolean"},
+        "text_style": {"type": ["object", "null"]}
+      }
+    },
+    "master": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "name", "partname", "shapes", "placeholders", "layouts", "theme_index"],
+      "properties": {
+        "index": {"type": "integer", "minimum": 0},
+        "name": {"type": "string"},
+        "partname": {"type": "string", "pattern": "^/ppt/slideMasters/"},
+        "shapes": {"type": "array", "items": {"$ref": "#/$defs/shape"}},
+        "placeholders": {"type": "array", "items": {"$ref": "#/$defs/shape"}},
+        "layouts": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
+        "theme_index": {"type": "integer", "minimum": 0}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "name", "partname", "master_index", "matching_name", "show_master_shapes", "placeholders", "shapes"],
+      "properties": {
+        "index": {"type": "integer", "minimum": 0},
+        "name": {"type": "string"},
+        "partname": {"type": "string", "pattern": "^/ppt/slideLayouts/"},
+        "master_index": {"type": "integer", "minimum": 0},
+        "matching_name": {"type": ["string", "null"]},
+        "show_master_shapes": {"type": "boolean"},
+        "placeholders": {"type": "array", "items": {"$ref": "#/$defs/shape"}},
+        "shapes": {"type": "array", "items": {"$ref": "#/$defs/shape"}}
+      }
+    },
+    "fontGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latin", "ea", "cs", "supplemental_fonts"],
+      "properties": {
+        "latin": {"type": ["string", "null"]},
+        "ea": {"type": ["string", "null"]},
+        "cs": {"type": ["string", "null"]},
+        "supplemental_fonts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["script", "typeface"],
+            "properties": {"script": {"type": ["string", "null"]}, "typeface": {"type": ["string", "null"]}}
+          }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["master_index", "relationship_id", "partname", "name", "font_scheme_name", "major", "minor", "color_scheme", "clrMap"],
+      "properties": {
+        "master_index": {"type": "integer", "minimum": 0},
+        "relationship_id": {"type": ["string", "null"]},
+        "partname": {"type": ["string", "null"]},
+        "name": {"type": ["string", "null"]},
+        "font_scheme_name": {"type": ["string", "null"]},
+        "major": {"$ref": "#/$defs/fontGroup"},
+        "minor": {"$ref": "#/$defs/fontGroup"},
+        "color_scheme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "colors"],
+          "properties": {
+            "name": {"type": ["string", "null"]},
+            "colors": {"type": "object"}
+          }
+        },
+        "clrMap": {"type": "object"}
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Export Check Schema",
+  "description": "逐页记录模板继承、溢出、字体替换、图片缺失和导出差异；render_diff 保存直接 PPTX PNG 与 PDF PNG 的可复核像素硬证据。同引擎固定阈值为 MAE≤3.0 且 changed_pixel_ratio≤0.05，并须结合文本与图片结构检查。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overall_check", "metrics", "pages"],
+  "properties": {
+    "artifacts": {
+      "$ref": "#/$defs/artifacts"
+    },
+    "overall_check": {
+      "enum": ["pass", "warn", "fail"]
+    },
+    "metrics": {"$ref": "#/$defs/metrics"},
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pageCheck"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "$defs": {
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pptx", "pdf", "pptx_png_dir", "pdf_png_dir"],
+      "properties": {
+        "pptx": {
+          "type": ["string", "null"]
+        },
+        "pdf": {
+          "type": ["string", "null"]
+        },
+        "pptx_png_dir": {
+          "type": ["string", "null"]
+        },
+        "pdf_png_dir": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "pageCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page_index", "layout_used", "placeholder_inherited", "text_overflow", "font_substitution", "image_missing", "pptx_pdf_diff", "check"],
+      "properties": {
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "layout_used": {
+          "type": "string",
+          "minLength": 1,
+          "description": "实际版式名称，与 content_layout_map 对应页一致。"
+        },
+        "placeholder_inherited": {
+          "type": "boolean"
+        },
+        "text_overflow": {
+          "type": "boolean",
+          "description": "任一实际文本对象仍有溢出即为 true。"
+        },
+        "text_overflow_basis": {
+          "enum": ["renderer_textframe2", "deterministic_estimate_and_pdf_text_coverage"],
+          "description": "区分 Office 实际文本边界与估算/PDF 覆盖证据，不将估算冒充渲染测量。"
+        },
+        "font_substitution": {
+          "type": "array",
+          "description": "空数组表示经核对未发生替换；未完成核对时不得据此宣称无替换。每项记录实际请求字体与替代字体。",
+          "items": {
+            "$ref": "#/$defs/fontSubstitution"
+          }
+        },
+        "image_missing": {
+          "type": "boolean",
+          "description": "任一计划图像未进入最终可编辑 deck 或渲染件即为 true。"
+        },
+        "pptx_pdf_diff": {
+          "enum": ["一致", "差异", "未检查"],
+          "description": "一致/差异由 render_diff 的固定算法与阈值决定；无法比较时为未检查。"
+        },
+        "render_diff": {
+          "$ref": "#/$defs/renderDiff"
+        },
+        "notes_misplaced": {
+          "type": "boolean",
+          "description": "可选备注错位硬检查；未执行时省略而不是填 false。"
+        },
+        "uncertainty": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "check": {
+          "enum": ["pass", "warn", "fail"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pptx_pdf_diff": {"enum": ["一致", "差异"]}
+            },
+            "required": ["pptx_pdf_diff"]
+          },
+          "then": {
+            "required": ["render_diff"],
+            "properties": {
+              "render_diff": {
+                "required": ["status"],
+                "properties": {
+                  "status": {"const": "compared"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pptx_pdf_diff": {"const": "未检查"}
+            },
+            "required": ["pptx_pdf_diff"]
+          },
+          "then": {
+            "properties": {
+              "check": {"const": "fail"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pptx_pdf_diff": {"const": "差异"}
+            },
+            "required": ["pptx_pdf_diff"]
+          },
+          "then": {
+            "properties": {
+              "check": {"const": "fail"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "text_overflow": {"const": true}
+            },
+            "required": ["text_overflow"]
+          },
+          "then": {
+            "properties": {
+              "check": {"const": "fail"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "image_missing": {"const": true}
+            },
+            "required": ["image_missing"]
+          },
+          "then": {
+            "properties": {
+              "check": {"const": "fail"}
+            }
+          }
+        }
+      ]
+    },
+    "fontSubstitution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_font", "replacement_font", "reason", "glyph_coverage", "embeddable"],
+      "properties": {
+        "requested_font": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replacement_font": {
+          "type": ["string", "null"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glyph_coverage": {
+          "enum": ["full", "partial", "unknown"]
+        },
+        "embeddable": {
+          "type": ["boolean", "null"]
+        }
+      }
+    },
+    "renderDiff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "algorithm", "change_metric", "pptx_png", "pdf_png", "image_width", "image_height", "pixel_tolerance", "mae", "changed_pixel_ratio"],
+      "properties": {
+        "status": {
+          "enum": ["compared", "unavailable", "error"]
+        },
+        "algorithm": {
+          "const": "rgb_absolute_mae",
+          "description": "同尺寸 RGB 像素逐通道绝对差的均值，值域 0–255。"
+        },
+        "change_metric": {
+          "const": "max_channel_abs_gt_tolerance",
+          "description": "单像素任一 RGB 通道绝对差大于 pixel_tolerance 即计为变化像素。"
+        },
+        "pptx_png": {
+          "type": ["string", "null"],
+          "description": "直接渲染可编辑 PPTX 得到的当前页 PNG。"
+        },
+        "pdf_png": {
+          "type": ["string", "null"],
+          "description": "从导出 PDF 的同一页渲染得到的 PNG。"
+        },
+        "image_width": {
+          "type": ["integer", "null"],
+          "exclusiveMinimum": 0
+        },
+        "image_height": {
+          "type": ["integer", "null"],
+          "exclusiveMinimum": 0
+        },
+        "pixel_tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "mae": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 255,
+          "description": "实际计算的直接 PPTX PNG 与 PDF PNG 的 RGB 平均绝对误差；未比较时为 null。"
+        },
+        "changed_pixel_ratio": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "变化像素数除以总像素数；未比较时为 null。"
+        },
+        "pptx_png_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pdf_png_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "difference_png": {
+          "type": ["string", "null"],
+          "description": "可选差异热图路径；不得代替数值指标。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {"const": "compared"}
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "pptx_png": {"type": "string", "minLength": 1},
+              "pdf_png": {"type": "string", "minLength": 1},
+              "image_width": {"type": "integer", "exclusiveMinimum": 0},
+              "image_height": {"type": "integer", "exclusiveMinimum": 0},
+              "mae": {"type": "number", "minimum": 0, "maximum": 255},
+              "changed_pixel_ratio": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_pages", "pass_pages", "warn_pages", "fail_pages", "batch_consistency_pass_rate", "placeholder_inherited_pages", "placeholder_inheritance_rate", "render_consistent_pages", "render_consistency_rate", "text_overflow_pages", "image_missing_pages", "manual_review_pages", "global_review_required", "evidence_entries", "change_records"],
+      "properties": {
+        "total_pages": {"type": "integer", "minimum": 0},
+        "pass_pages": {"type": "integer", "minimum": 0},
+        "warn_pages": {"type": "integer", "minimum": 0},
+        "fail_pages": {"type": "integer", "minimum": 0},
+        "batch_consistency_pass_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "placeholder_inherited_pages": {"type": "integer", "minimum": 0},
+        "placeholder_inheritance_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "render_consistent_pages": {"type": "integer", "minimum": 0},
+        "render_consistency_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "text_overflow_pages": {"type": "integer", "minimum": 0},
+        "image_missing_pages": {"type": "integer", "minimum": 0},
+        "manual_review_pages": {"type": "integer", "minimum": 0},
+        "global_review_required": {"type": "boolean"},
+        "evidence_entries": {"type": "integer", "minimum": 0},
+        "change_records": {"type": "integer", "minimum": 0}
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": ["info", "warning", "error"]
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

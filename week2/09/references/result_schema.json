@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime Result Contract",
+  "description": "result.json 的固定字段。additionalProperties=true 用于逐字保留 case.json output_contract 的未知原始键，不能用 Schema 裁剪这些键。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["case_id", "status", "output_contract", "artifacts", "template_spec", "deck_plan", "content_layout_map", "font_map", "evidence_map", "export_check", "uncertainty", "change_log", "reproducibility", "metrics", "sources"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["success", "partial", "failed"]},
+    "output_contract": {"type": "object", "description": "case.json output_contract 的完整深拷贝。"},
+    "artifacts": {
+      "type": "object",
+      "required": ["pptx", "pdf", "pptx_png_dir", "pdf_png_dir"],
+      "properties": {
+        "pptx": {"type": ["string", "null"]},
+        "pdf": {"type": ["string", "null"]},
+        "pptx_png_dir": {"type": ["string", "null"]},
+        "pdf_png_dir": {"type": ["string", "null"]},
+        "diff_png_dir": {"type": ["string", "null"]},
+        "render_manifest": {"type": ["string", "null"]},
+        "text_metrics": {"type": ["string", "null"]}
+      }
+    },
+    "template_spec": {"type": ["string", "null"]},
+    "deck_plan": {"type": ["string", "null"]},
+    "content_layout_map": {"type": ["string", "null"]},
+    "font_map": {"type": ["string", "null"]},
+    "evidence_map": {"type": ["string", "null"]},
+    "export_check": {"type": ["string", "null"]},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "change_log": {"type": "array", "items": {"type": "object"}},
+    "reproducibility": {"type": "object"},
+    "metrics": {"$ref": "export_check_schema.json#/$defs/metrics"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "path", "sha256", "status"],
+        "properties": {
+          "role": {"enum": ["source", "source_deck", "template"]},
+          "path": {"type": "string"},
+          "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "status": {"enum": ["available", "missing", "unverified"]}
+        }
+      }
+    }
+  }
+}
