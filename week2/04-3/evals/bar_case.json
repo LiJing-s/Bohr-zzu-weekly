@@ -1,0 +1,26 @@
+{
+  "case_id": "synthetic-grouped-bar-eval",
+  "sources": [{"source_id": "G1", "locator": "inline synthetic grouped-bar values"}],
+  "diagram_ir": {
+    "case_id": "synthetic-grouped-bar-eval",
+    "title": "Synthetic grouped bars with signed values",
+    "diagram_type": "bar_chart",
+    "axes": {"x_label": "Condition", "y_label": "Change Δ"},
+    "series": [
+      {
+        "id": "before",
+        "label": "Before",
+        "data": [{"x": "A", "y": 1.0}, {"x": "B", "y": 2.0}],
+        "source_refs": ["G1"]
+      },
+      {
+        "id": "after",
+        "label": "After",
+        "data": [{"x": "A", "y": 1.5}, {"x": "B", "y": -0.5}],
+        "source_refs": ["G1"]
+      }
+    ],
+    "uncertainties": []
+  }
+}
+

@@ -1,0 +1,32 @@
+{
+  "case_id": "synthetic-source-edit-eval",
+  "sources": [
+    {"source_id": "B1", "path": "base_diagram.svg", "version": "synthetic-base-v1"},
+    {"source_id": "E1", "path": "edit-request.md", "version": "synthetic-edit-request-v1"}
+  ],
+  "diagram_ir": {
+    "case_id": "synthetic-source-edit-eval",
+    "title": "Synthetic source-preserving SVG edit",
+    "diagram_type": "apparatus_edit",
+    "sources": [
+      {"source_id": "B1", "path": "base_diagram.svg", "version": "synthetic-base-v1"},
+      {"source_id": "E1", "path": "edit-request.md", "version": "synthetic-edit-request-v1"}
+    ],
+    "entities": [
+      {"id": "pump", "label": "泵", "kind": "apparatus", "source_refs": [{"source_id": "E1", "locator": "change instruction"}]},
+      {"id": "reactor", "label": "反应器", "kind": "apparatus", "source_refs": [{"source_id": "B1", "locator": "reactor-label"}]}
+    ],
+    "relations": [
+      {"id": "flow", "source": "pump", "target": "reactor", "kind": "material", "source_refs": [{"source_id": "B1", "locator": "flow-line"}]}
+    ],
+    "edit": {
+      "base_svg": "base_diagram.svg",
+      "operations": [
+        {"op": "replace_text", "target_id": "pump-label", "old_text": "泵浦", "new_text": "泵", "source_refs": [{"source_id": "E1", "locator": "change only pump label"}]},
+        {"op": "set_attribute", "target_id": "pump-label", "attribute": "fill", "value": "#123456", "source_refs": [{"source_id": "E1", "locator": "text color instruction"}]}
+      ]
+    },
+    "uncertainties": []
+  }
+}
+

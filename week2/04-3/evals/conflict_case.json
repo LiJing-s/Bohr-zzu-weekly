@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-conflict-eval",
+  "sources": [{"source_id": "C1", "locator": "inline synthetic conflict fixture"}],
+  "diagram_ir": {
+    "case_id": "synthetic-conflict-eval",
+    "title": "Expected failure — dangling endpoint",
+    "entities": [
+      {"id": "a", "label": "Documented inlet", "kind": "material", "source_refs": ["C1"]},
+      {"id": "b", "label": "Documented reactor", "kind": "apparatus", "source_refs": ["C1"]}
+    ],
+    "relations": [
+      {"id": "bad", "source": "a", "target": "not-in-input", "kind": "material", "source_refs": ["C1"]}
+    ],
+    "uncertainties": [{"code": "synthetic_dangling_endpoint", "severity": "error"}]
+  }
+}
+

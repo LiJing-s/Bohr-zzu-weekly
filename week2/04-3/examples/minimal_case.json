@@ -1,0 +1,132 @@
+{
+  "case_id": "synthetic-apparatus-demo",
+  "title": "合成示例｜恒温流通实验装置",
+  "sources": [
+    {
+      "source_id": "S1",
+      "path": "method.md",
+      "version": "synthetic-method-v1",
+      "locator": "paragraphs 2-3"
+    }
+  ],
+  "output_contract": {
+    "fields": [
+      "case_id",
+      "status",
+      "main_result",
+      "sources",
+      "uncertainties",
+      "change_records"
+    ]
+  },
+  "diagram_ir": {
+    "case_id": "synthetic-apparatus-demo",
+    "title": "合成示例｜恒温流通实验装置",
+    "subtitle": "仅用于软件调用演示；不是实验建议或官方案例答案",
+    "diagram_type": "apparatus",
+    "canvas": {
+      "width": 1440
+    },
+    "export": {
+      "dpi": 144
+    },
+    "entities": [
+      {
+        "id": "buffer",
+        "label": "缓冲液储液器",
+        "kind": "material",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 1"}]
+      },
+      {
+        "id": "pump",
+        "label": "泵",
+        "kind": "apparatus",
+        "attributes": {"flow": "2.0 mL min⁻¹"},
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentences 1-2 and 6"}]
+      },
+      {
+        "id": "reactor",
+        "label": "反应器",
+        "kind": "apparatus",
+        "attributes": {"temperature": "37 °C"},
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentences 2-4 and 7"}]
+      },
+      {
+        "id": "detector",
+        "label": "检测器",
+        "kind": "apparatus",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentences 4-5"}]
+      },
+      {
+        "id": "record",
+        "label": "数据记录 α",
+        "kind": "data",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 5; paragraph 3, step 4"}]
+      },
+      {
+        "id": "waste",
+        "label": "废液出口",
+        "kind": "output",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, last sentence"}]
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "source": "buffer",
+        "target": "pump",
+        "kind": "material",
+        "label": "进液",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 1"}]
+      },
+      {
+        "id": "r2",
+        "source": "pump",
+        "target": "reactor",
+        "kind": "material",
+        "label": "2.0 mL min⁻¹",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 2"}]
+      },
+      {
+        "id": "r3",
+        "source": "reactor",
+        "target": "detector",
+        "kind": "material",
+        "label": "出口",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 4"}]
+      },
+      {
+        "id": "r4",
+        "source": "detector",
+        "target": "record",
+        "kind": "information",
+        "label": "采集",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 5"}]
+      },
+      {
+        "id": "r5",
+        "source": "detector",
+        "target": "pump",
+        "kind": "information",
+        "label": "控制信号",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, sentence 6"}]
+      },
+      {
+        "id": "r6",
+        "source": "reactor",
+        "target": "waste",
+        "kind": "waste",
+        "label": "未分析流出液",
+        "source_refs": [{"source_id": "S1", "locator": "paragraph 2, last sentence"}]
+      }
+    ],
+    "steps": [
+      {"id": "st1", "order": 1, "entity_ids": ["pump"], "source_refs": [{"source_id": "S1", "locator": "paragraph 3, step 1"}]},
+      {"id": "st2", "order": 2, "entity_ids": ["reactor"], "source_refs": [{"source_id": "S1", "locator": "paragraph 3, step 2"}]},
+      {"id": "st3", "order": 3, "entity_ids": ["detector"], "source_refs": [{"source_id": "S1", "locator": "paragraph 3, step 3"}]},
+      {"id": "st4", "order": 4, "entity_ids": ["record"], "source_refs": [{"source_id": "S1", "locator": "paragraph 3, step 4"}]}
+    ],
+    "uncertainties": []
+  }
+}
+

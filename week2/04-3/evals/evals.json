@@ -1,0 +1,42 @@
+{
+  "schema_version": "synthetic-diagram-evals/v1",
+  "official_cases_used": false,
+  "purpose": "Local software regression fixtures only; not predictions of official scores.",
+  "cases": [
+    {
+      "id": "synthetic-apparatus-demo",
+      "input": "examples/minimal_case.json",
+      "expected": "Editable SVG, real PNG/PDF, all declared result fields, source IDs and no overlap"
+    },
+    {
+      "id": "synthetic-route-eval",
+      "input": "evals/route_case.json",
+      "expected": "Four ordered stages and a visible return branch without overlap"
+    },
+    {
+      "id": "synthetic-source-edit-eval",
+      "input": "evals/edit_case.json",
+      "expected": "Only requested text/color edits; original base SVG hash unchanged"
+    },
+    {
+      "id": "synthetic-chart-eval",
+      "input": "evals/chart_case.json",
+      "expected": "Four actual CSV points, no interpolation and auditable chart_data.csv"
+    },
+    {
+      "id": "synthetic-conflict-eval",
+      "input": "evals/conflict_case.json",
+      "expected": "Failed status for dangling endpoint and no formal SVG"
+    },
+    {
+      "id": "synthetic-grouped-bar-eval",
+      "input": "evals/bar_case.json",
+      "expected": "Grouped editable bars including a negative value and explicit zero baseline"
+    },
+    {
+      "id": "synthetic-missing-ir",
+      "input": "generated temporarily by self_test.py",
+      "expected": "input_required plus template; no source fabrication"
+    }
+  ]
+}

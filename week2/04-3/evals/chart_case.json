@@ -1,0 +1,23 @@
+{
+  "case_id": "synthetic-chart-eval",
+  "sources": [{"source_id": "D1", "path": "chart-data.csv", "version": "synthetic-data-v1"}],
+  "diagram_ir": {
+    "case_id": "synthetic-chart-eval",
+    "title": "Synthetic source-data line chart",
+    "diagram_type": "line_chart",
+    "canvas": {"width": 1200, "height": 720},
+    "axes": {"x_label": "Time (min)", "y_label": "Signal α (a.u.)"},
+    "series": [
+      {
+        "id": "alpha",
+        "label": "Observed signal α",
+        "data_csv": "chart-data.csv",
+        "x_column": "time_min",
+        "y_column": "signal_alpha",
+        "source_refs": [{"source_id": "D1", "locator": "all four data rows"}]
+      }
+    ],
+    "uncertainties": []
+  }
+}
+

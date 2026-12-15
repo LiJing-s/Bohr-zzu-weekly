@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">
+  <title>Synthetic editable base diagram</title>
+  <g id="apparatus-layer" font-family="Noto Sans CJK SC, sans-serif">
+    <rect id="pump-box" x="60" y="80" width="160" height="80" rx="10" fill="#E8F1FB" stroke="#245B8A"/>
+    <text id="pump-label" x="140" y="128" text-anchor="middle" font-size="20">泵浦</text>
+    <rect id="reactor-box" x="410" y="80" width="160" height="80" rx="10" fill="#E8F1FB" stroke="#245B8A"/>
+    <text id="reactor-label" x="490" y="128" text-anchor="middle" font-size="20">反应器</text>
+    <path id="flow-line" d="M 220 120 L 400 120" stroke="#237A57" stroke-width="3"/>
+    <text id="unrelated-label" x="320" y="50" text-anchor="middle" font-size="16">保留此标题</text>
+  </g>
+</svg>
+

@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-route-eval",
+  "sources": [{"source_id": "R1", "path": "route-source.md", "version": "synthetic-route-v1"}],
+  "diagram_ir": {
+    "case_id": "synthetic-route-eval",
+    "title": "Synthetic technical route — local regression test",
+    "diagram_type": "technical_route",
+    "entities": [
+      {"id": "question", "label": "Research question", "kind": "milestone", "source_refs": ["R1"]},
+      {"id": "extract", "label": "Structured extraction", "kind": "method", "source_refs": ["R1"]},
+      {"id": "draw", "label": "Editable diagram", "kind": "process", "source_refs": ["R1"]},
+      {"id": "verify", "label": "Independent rendering check", "kind": "process", "source_refs": ["R1"]}
+    ],
+    "relations": [
+      {"id": "e1", "source": "question", "target": "extract", "kind": "dependency", "source_refs": ["R1"]},
+      {"id": "e2", "source": "extract", "target": "draw", "kind": "sequence", "source_refs": ["R1"]},
+      {"id": "e3", "source": "draw", "target": "verify", "kind": "sequence", "source_refs": ["R1"]},
+      {"id": "e4", "source": "verify", "target": "extract", "kind": "return", "label": "repair if inconsistent", "source_refs": ["R1"]}
+    ],
+    "steps": [
+      {"id": "a", "order": 1, "entity_ids": ["question"], "source_refs": ["R1"]},
+      {"id": "b", "order": 2, "entity_ids": ["extract"], "source_refs": ["R1"]},
+      {"id": "c", "order": 3, "entity_ids": ["draw"], "source_refs": ["R1"]},
+      {"id": "d", "order": 4, "entity_ids": ["verify"], "source_refs": ["R1"]}
+    ],
+    "stages": [
+      {"id": "source", "label": "Source-bound preparation", "entity_ids": ["question", "extract"], "source_refs": ["R1"]},
+      {"id": "delivery", "label": "Drawing and verification", "entity_ids": ["draw", "verify"], "source_refs": ["R1"]}
+    ],
+    "uncertainties": []
+  }
+}
+
