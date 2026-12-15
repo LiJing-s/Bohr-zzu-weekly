@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "template_only": true,
+  "case_id": "REPLACE_WITH_ACTUAL_CASE_ID",
+  "source_documents": [],
+  "slides": [
+    {
+      "slide_id": "S01",
+      "output_slide_index": 1,
+      "claim": "REPLACE_WITH_SOURCE_SUPPORTED_CLAIM",
+      "evidence": [
+        {
+          "source_id": "REPLACE",
+          "pdf_page_index": null,
+          "printed_page": null,
+          "kind": "section",
+          "locator": "REPLACE_WITH_EXACT_SECTION_FIGURE_TABLE_OR_DATA_LOCATOR",
+          "source_label": "REPLACE",
+          "supports": "REPLACE",
+          "provenance": "current_study",
+          "excerpt": "REPLACE_WITH_SHORT_LITERAL_ANCHOR",
+          "uncertainty": null
+        }
+      ],
+      "visible_source_cue": "REPLACE",
+      "visual": {
+        "source_label": null,
+        "asset_path": null,
+        "crop_disclosure": null
+      },
+      "uncertainty": "Template only; remove this note when populated from actual sources."
+    }
+  ]
+}
+

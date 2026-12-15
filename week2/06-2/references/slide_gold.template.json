@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "template_only": true,
+  "derived_from_actual_input": false,
+  "organizer_whiteboard": false,
+  "case_id": "REPLACE_WITH_ACTUAL_CASE_ID",
+  "slides": [
+    {
+      "slide_id": "S01",
+      "intended_claim": "REPLACE_WITH_ACTUAL_SUPPORTED_CLAIM",
+      "required_key_points": [],
+      "required_numeric_and_unit_literals": [],
+      "required_source_locators": [],
+      "required_figure_or_table_identity": null,
+      "allowed_uncertainty": "REPLACE",
+      "notes_requirements": {
+        "transition": true,
+        "emphasis": true,
+        "backup": true,
+        "must_not_only_repeat_visible_text": true
+      }
+    }
+  ]
+}
+

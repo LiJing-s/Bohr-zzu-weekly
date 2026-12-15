@@ -1,0 +1,23 @@
+{
+  "example_only": true,
+  "case_id": "synthetic-minimal-example-only",
+  "status": "illustrative_schema_not_a_runtime_result",
+  "main_result": {
+    "editable_deck": "presentation.pptx",
+    "evidence_map": "evidence_map.json",
+    "rendered_pdf": "rendered/presentation.pdf",
+    "slide_previews": "rendered/previews/slide-*.png"
+  },
+  "sources": [
+    {
+      "source_id": "toy-paper",
+      "path": "examples/minimal_source.md",
+      "note": "Synthetic source supplied with this example."
+    }
+  ],
+  "uncertainties": [
+    "This schema illustration is not an organizer result and makes no benchmark claim."
+  ],
+  "note": "Paths show the expected interface only. Real outputs must be generated and verified at runtime."
+}
+

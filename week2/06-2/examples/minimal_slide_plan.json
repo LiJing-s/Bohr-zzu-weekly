@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-minimal-example-only",
+  "title": "结构化页级证据映射用于论文汇报",
+  "source_documents": [
+    {
+      "source_id": "toy-paper",
+      "path": "minimal_source.md",
+      "title": "合成示例论文：结构化页级证据映射用于论文汇报",
+      "kind": "paper",
+      "sha256": null
+    }
+  ],
+  "audience": "熟悉论文汇报但需要复核来源的听评人（示例）",
+  "duration_minutes": 5,
+  "slide_limit": 5,
+  "language": "zh-CN",
+  "rendering": {
+    "font_family": "Noto Sans CJK SC",
+    "minimum_body_font_pt": 16,
+    "minimum_source_font_pt": 10,
+    "master_name": null,
+    "footer": "合成示例｜非正式案例、非真实结果、非平台成绩"
+  },
+  "slides": [
+    {
+      "slide_id": "S01",
+      "purpose": "title",
+      "title": "结构化页级证据映射用于论文汇报",
+      "claim": "用页级主张—证据映射约束学术PPT生成",
+      "key_points": [
+        "仅演示接口，不代表比赛正式案例或性能证据"
+      ],
+      "evidence": [
+        {
+          "source_id": "toy-paper",
+          "kind": "section",
+          "locator": "Markdown第1页，摘要",
+          "source_label": "摘要",
+          "supports": "合成示例的目标和范围",
+          "provenance": "current_study",
+          "excerpt": "本合成示例研究如何在不改写事实的前提下，将连续论文叙述转换为页级主张清晰的学术汇报。"
+        }
+      ],
+      "visual": {
+        "kind": "none",
+        "path": null,
+        "source_label": "",
+        "caption": "",
+        "crop": "无"
+      },
+      "notes": {
+        "transition": "先声明这是合成接口示例，再进入真实科研转换所面临的问题。",
+        "emphasis": "强调目标是不改写事实并保持页级可追溯，而不是制造演示效果。",
+        "backup": "被问到数据真实性时，明确所有材料和数字均为人工构造，不能作为科学或评测证据。"
+      },
+      "verification": {
+        "claim_checked": true,
+        "numbers_units_checked": true,
+        "figure_identity_checked": true,
+        "checked_against": "minimal_source.md摘要及示例声明"
+      },
+      "uncertainty": "仅为合成示例。"
+    },
+    {
+      "slide_id": "S02",
+      "purpose": "problem",
+      "title": "为什么要在排版前固定证据",
+      "claim": "连续叙述被机械切页后，页级主张与原始证据容易错位",
+      "key_points": [
+        "研究问题、方法与结果的主线可能被段落顺序掩盖",
+        "图表编号、数字和单位可能失去对应来源"
+      ],
+      "evidence": [
+        {
+          "source_id": "toy-paper",
+          "kind": "section",
+          "locator": "Markdown第1页，第1节“问题”",
+          "source_label": "第1节",
+          "supports": "问题定义与证据错位风险",
+          "provenance": "current_study",
+          "excerpt": "图表编号、数字和单位在搬运中也可能失去对应来源。因此，页级主张和证据定位需要在排版前明确记录。"
+        }
+      ],
+      "visual": {
+        "kind": "text_only",
+        "path": null,
+        "source_label": "第1节",
+        "caption": "问题定义示意图",
+        "crop": "无"
+      },
+      "notes": {
+        "transition": "明确了转换目标后，先定位普通切页方法最容易破坏的两个环节。",
+        "emphasis": "这里讨论的是转换风险，不应被表述为已测量的真实失败率。",
+        "backup": "可回到第1节逐句指出来源：问题句、证据错位句和排版前记录句。"
+      },
+      "verification": {
+        "claim_checked": true,
+        "numbers_units_checked": true,
+        "figure_identity_checked": true,
+        "checked_against": "minimal_source.md第1节"
+      },
+      "uncertainty": "示例只定义问题，没有测量真实失败率。"
+    },
+    {
+      "slide_id": "S03",
+      "purpose": "method",
+      "title": "先冻结主张与证据，再进入模板",
+      "claim": "三步接口把事实登记、页级表达和可编辑生成显式连接起来",
+      "key_points": [
+        "每页指定一个主张与精确来源",
+        "数字和单位先逐字登记",
+        "备注分别记录过渡、强调和备询证据"
+      ],
+      "evidence": [
+        {
+          "source_id": "toy-paper",
+          "kind": "section",
+          "locator": "Markdown第1页，第2节“方法与图1”",
+          "source_label": "第2节",
+          "supports": "三步方法和备注结构",
+          "provenance": "current_study",
+          "excerpt": "示例接口包括三步：从合成材料登记证据；为每页指定一个主张、至多四个要点及其来源；在模板约束下生成可编辑页面。"
+        },
+        {
+          "source_id": "toy-paper",
+          "kind": "figure",
+          "locator": "Markdown第1页，第2节，图1",
+          "source_label": "图1",
+          "supports": "页面中的流程示意图",
+          "provenance": "schematic",
+          "excerpt": "图1是流程示意，不是实验数据。"
+        }
+      ],
+      "visual": {
+        "kind": "source_figure",
+        "path": "toy_workflow.svg",
+        "source_label": "图1",
+        "caption": "图1｜论文原文 → 页级主张与证据 → 可编辑PPT（流程示意，非实验数据）",
+        "crop": "无；使用完整SVG"
+      },
+      "notes": {
+        "transition": "问题定位之后，用图1说明三个阶段的先后依赖。",
+        "emphasis": "强调先核事实再排版；图1是方法示意，不是实验结果。",
+        "backup": "备询时说明验证分为计划结构检查、PPTX结构审计和真实渲染检查，三者不能互相替代。"
+      },
+      "verification": {
+        "claim_checked": true,
+        "numbers_units_checked": true,
+        "figure_identity_checked": true,
+        "checked_against": "minimal_source.md第2节及toy_workflow.svg"
+      },
+      "uncertainty": "流程图只说明接口，不表示效率或性能。"
+    },
+    {
+      "slide_id": "S04",
+      "purpose": "result",
+      "title": "数字可以复制，证据含义不能被夸大",
+      "claim": "在8个合成文档上，映射流程的描述性证据覆盖率为0.92 ± 0.05",
+      "key_points": [
+        "对照流程为0.64 ± 0.08；两个指标均无量纲",
+        "±表示标准差，n=8；不作统计推断或平台增益声明"
+      ],
+      "evidence": [
+        {
+          "source_id": "toy-paper",
+          "kind": "table",
+          "locator": "Markdown第2页，第3节，表1",
+          "source_label": "表1",
+          "supports": "两个合成覆盖率及其描述性不确定性与样本数",
+          "provenance": "current_study",
+          "excerpt": "在8个合成文档上，映射流程的证据覆盖率为0.92 ± 0.05，对照流程为0.64 ± 0.08；两个指标均无量纲，±表示标准差，n=8。"
+        }
+      ],
+      "visual": {
+        "kind": "text_only",
+        "path": null,
+        "source_label": "表1",
+        "caption": "表1数值的可编辑文字呈现",
+        "crop": "无"
+      },
+      "notes": {
+        "transition": "接口记录完成后，用表1演示数字、单位和限定条件如何同时进入页面。",
+        "emphasis": "先读出合成数据和标准差，再立即说明没有统计推断或平台增益含义。",
+        "backup": "被问到对照时，只说这是人工构造的对照流程数值；它没有对应真实基础Agent运行。"
+      },
+      "verification": {
+        "claim_checked": true,
+        "numbers_units_checked": true,
+        "figure_identity_checked": true,
+        "checked_against": "minimal_source.md第3节表1文字"
+      },
+      "uncertainty": "全部数字为合成数据，不代表实际效果。"
+    },
+    {
+      "slide_id": "S05",
+      "purpose": "conclusion",
+      "title": "可追溯接口连接生成与独立复核",
+      "claim": "页级计划适合作为共享接口，但真实效果仍须固定案例验证",
+      "key_points": [
+        "主张、来源、备注与渲染记录可以供他人逐页复核",
+        "最小示例未覆盖真实PDF解析、复杂模板和跨软件兼容性"
+      ],
+      "evidence": [
+        {
+          "source_id": "toy-paper",
+          "kind": "section",
+          "locator": "Markdown第2页，第4节“讨论与限制”",
+          "source_label": "第4节",
+          "supports": "结论边界和验证要求",
+          "provenance": "current_study",
+          "excerpt": "可追溯计划可以作为生成与复核之间的共享接口，但最小示例没有测试真实PDF解析、复杂模板、跨软件兼容性或组织方固定案例。"
+        }
+      ],
+      "visual": {
+        "kind": "text_only",
+        "path": null,
+        "source_label": "第4节",
+        "caption": "结论与限制",
+        "crop": "无"
+      },
+      "notes": {
+        "transition": "最后把接口价值与尚未验证的边界放在同一页，避免过度总结。",
+        "emphasis": "可说接口支持复核，不可说已经证明真实论文场景的质量或效率增益。",
+        "backup": "下一步应采用相同论文、模板、软件版本和页数上限进行真实对照。"
+      },
+      "verification": {
+        "claim_checked": true,
+        "numbers_units_checked": true,
+        "figure_identity_checked": true,
+        "checked_against": "minimal_source.md第4节"
+      },
+      "uncertainty": "真实固定案例表现尚未运行。"
+    }
+  ]
+}

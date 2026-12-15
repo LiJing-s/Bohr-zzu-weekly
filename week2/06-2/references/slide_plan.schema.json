@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/paper-to-evidenced-academic-ppt/slide_plan.schema.json",
+  "title": "Evidence-linked academic slide plan",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "case_id",
+    "title",
+    "source_documents",
+    "audience",
+    "duration_minutes",
+    "slide_limit",
+    "language",
+    "rendering",
+    "slides"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "source_documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "path", "title", "kind"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["paper", "supplement", "data", "material"]},
+          "sha256": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "audience": {"type": "string", "minLength": 1},
+    "duration_minutes": {"type": "number", "exclusiveMinimum": 0},
+    "slide_limit": {"type": "integer", "minimum": 1},
+    "language": {"type": "string", "minLength": 2},
+    "rendering": {
+      "type": "object",
+      "required": ["font_family", "minimum_body_font_pt", "minimum_source_font_pt"],
+      "properties": {
+        "font_family": {"type": "string", "minLength": 1},
+        "minimum_body_font_pt": {"type": "number", "minimum": 8},
+        "minimum_source_font_pt": {"type": "number", "minimum": 6},
+        "master_name": {"type": ["string", "null"]},
+        "footer": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/slide"}
+    }
+  },
+  "$defs": {
+    "slide": {
+      "type": "object",
+      "required": ["slide_id", "purpose", "title", "claim", "key_points", "evidence", "visual", "notes", "verification"],
+      "properties": {
+        "slide_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
+        "purpose": {"type": "string", "enum": ["title", "problem", "method", "result", "discussion", "limitation", "conclusion", "acknowledgement", "other"]},
+        "title": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "key_points": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "visual": {
+          "type": "object",
+          "required": ["kind", "path", "source_label", "caption", "crop"],
+          "properties": {
+            "kind": {"type": "string", "enum": ["none", "source_figure", "source_table", "editable_diagram", "text_only"]},
+            "path": {"type": ["string", "null"]},
+            "source_label": {"type": "string"},
+            "caption": {"type": "string"},
+            "crop": {"type": "string"}
+          },
+          "additionalProperties": true
+        },
+        "notes": {
+          "type": "object",
+          "required": ["transition", "emphasis", "backup"],
+          "properties": {
+            "transition": {"type": "string", "minLength": 1},
+            "emphasis": {"type": "string", "minLength": 1},
+            "backup": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": true
+        },
+        "verification": {
+          "type": "object",
+          "required": ["claim_checked", "numbers_units_checked", "figure_identity_checked"],
+          "properties": {
+            "claim_checked": {"const": true},
+            "numbers_units_checked": {"const": true},
+            "figure_identity_checked": {"const": true},
+            "checked_against": {"type": "string"}
+          },
+          "additionalProperties": true
+        },
+        "uncertainty": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "kind", "locator", "source_label", "supports", "provenance", "excerpt"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "enum": ["figure", "table", "equation", "section", "data", "supplement"]},
+        "locator": {"type": "string", "minLength": 3},
+        "source_label": {"type": "string", "minLength": 1},
+        "supports": {"type": "string", "minLength": 1},
+        "provenance": {"type": "string", "enum": ["current_study", "prior_work", "schematic", "unclear"]},
+        "excerpt": {"type": "string", "minLength": 1},
+        "uncertainty": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
+
