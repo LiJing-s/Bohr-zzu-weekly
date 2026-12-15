@@ -1,0 +1,27 @@
+{
+  "schema_version": "sourcebound-layout-templates/v1",
+  "version": "1.0.0",
+  "templates": {
+    "linear": {"description": "A short directed chain; one compartment or a few ordered bands.", "allow_feedback": false},
+    "branched": {"description": "Shared upstream node and multiple downstream branches; grid placement preserves all branches.", "allow_feedback": false},
+    "feedback": {"description": "Directed network with at least one relation marked feedback; feedback routes use the outer gutter.", "allow_feedback": true},
+    "multi_compartment": {"description": "Ordered extracellular/membrane/cytoplasm/nucleus bands; membrane nodes straddle double lines.", "allow_feedback": true},
+    "edit": {"description": "Source-preserving edit; do not regenerate unrelated geometry from this template.", "allow_feedback": true}
+  },
+  "default_compartments": [
+    {"id": "extracellular", "label": "Extracellular", "kind": "extracellular"},
+    {"id": "membrane", "label": "Plasma membrane", "kind": "membrane"},
+    {"id": "cytoplasm", "label": "Cytoplasm", "kind": "cytoplasm"},
+    {"id": "nucleus", "label": "Nucleus", "kind": "nucleus"}
+  ],
+  "constraints": {
+    "min_canvas_width": 800,
+    "min_canvas_height": 500,
+    "column_capacity": 3,
+    "horizontal_margin": 85,
+    "title_height": 94,
+    "legend_height": 170,
+    "node_width": 170,
+    "node_height": 62
+  }
+}

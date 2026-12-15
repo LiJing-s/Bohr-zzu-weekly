@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240">
+  <title>Reusable editable biological diagram glyph library 1.0.0</title>
+  <desc>Reference glyphs mirror the generated SVG grammar. Copy geometry, not scientific meaning.</desc>
+  <defs>
+    <marker id="glyph-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1672B4"/></marker>
+    <marker id="glyph-bar" markerWidth="10" markerHeight="12" refX="2" refY="6" orient="auto"><path d="M2,0 L2,12" stroke="#C23B3B" stroke-width="2.5"/></marker>
+  </defs>
+  <g id="glyph-protein"><rect x="20" y="25" width="150" height="56" rx="14" fill="#DCEEFF" stroke="#2166AC" stroke-width="2"/><text x="95" y="59" text-anchor="middle" font-family="Arial,sans-serif">Protein</text></g>
+  <g id="glyph-gene"><rect x="200" y="25" width="150" height="56" rx="4" fill="#E8DFF5" stroke="#6A51A3" stroke-width="2"/><text x="275" y="59" text-anchor="middle" font-style="italic" font-family="Arial,sans-serif">Gene</text></g>
+  <g id="glyph-complex"><polygon points="425,25 485,25 505,53 485,81 425,81 405,53" fill="#E0F2F1" stroke="#00796B" stroke-width="2"/><text x="455" y="59" text-anchor="middle" font-family="Arial,sans-serif">Complex</text></g>
+  <g id="glyph-ligand"><polygon points="620,22 660,53 620,84 580,53" fill="#FFE4E6" stroke="#BE3455" stroke-width="2"/><text x="620" y="59" text-anchor="middle" font-family="Arial,sans-serif">Ligand</text></g>
+  <g id="glyph-family"><rect x="700" y="25" width="150" height="56" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/><rect x="705" y="30" width="140" height="46" rx="11" fill="none" stroke="#2E7D32"/><text x="775" y="59" text-anchor="middle" font-family="Arial,sans-serif">Family</text></g>
+  <g id="glyph-activation"><line x1="20" y1="150" x2="170" y2="150" stroke="#1672B4" stroke-width="2.5" marker-end="url(#glyph-arrow)"/><text x="95" y="180" text-anchor="middle">activation</text></g>
+  <g id="glyph-inhibition"><line x1="220" y1="150" x2="370" y2="150" stroke="#C23B3B" stroke-width="2.5" marker-end="url(#glyph-bar)"/><text x="295" y="180" text-anchor="middle">inhibition</text></g>
+  <g id="glyph-binding"><line x1="420" y1="150" x2="570" y2="150" stroke="#455A64" stroke-width="2.5"/><circle cx="420" cy="150" r="4" fill="white" stroke="#455A64"/><circle cx="570" cy="150" r="4" fill="white" stroke="#455A64"/><text x="495" y="180" text-anchor="middle">binding</text></g>
+  <g id="glyph-membrane"><line x1="650" y1="140" x2="900" y2="140" stroke="#B08A2E" stroke-width="3"/><line x1="650" y1="160" x2="900" y2="160" stroke="#B08A2E" stroke-width="3"/><rect x="750" y="125" width="55" height="50" rx="12" fill="#DCEEFF" stroke="#2166AC" stroke-width="2"/><text x="775" y="200" text-anchor="middle">membrane protein</text></g>
+</svg>

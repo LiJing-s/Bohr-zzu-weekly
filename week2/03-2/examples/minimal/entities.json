@@ -1,0 +1,9 @@
+{
+  "schema_version": "sourcebound-entities/v1",
+  "case_id": "synthetic-minimal-001",
+  "entities": [
+    {"id": "LIGAND_DEMO", "name": "Ligand-DEMO", "source_name": "Ligand-DEMO", "entity_type": "ligand", "species": "synthetic", "compartment": "extracellular", "aliases": [], "external_ids": [], "membrane_spanning": false, "measurements": []},
+    {"id": "RECEPTOR_DEMO", "name": "Receptor-DEMO", "source_name": "Receptor-DEMO", "entity_type": "protein", "species": "synthetic", "compartment": "membrane", "aliases": [], "external_ids": [], "membrane_spanning": true, "measurements": []},
+    {"id": "EFFECTOR_DEMO", "name": "Effector-DEMO", "source_name": "Effector-DEMO", "entity_type": "protein", "species": "synthetic", "compartment": "cytoplasm", "aliases": [], "external_ids": [], "membrane_spanning": false, "measurements": []}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "sourcebound-relations/v1",
+  "case_id": "synthetic-minimal-001",
+  "relations": [
+    {"id": "R_DEMO_ACTIVATION", "source": "LIGAND_DEMO", "target": "RECEPTOR_DEMO", "type": "activation", "direction": "directed", "evidence": "direct", "confidence": "high", "feedback": false, "source_ids": ["DEMO_SOURCE"]},
+    {"id": "R_DEMO_PHOSPHORYLATION", "source": "RECEPTOR_DEMO", "target": "EFFECTOR_DEMO", "type": "phosphorylation", "direction": "directed", "evidence": "direct", "confidence": "high", "feedback": false, "source_ids": ["DEMO_SOURCE"]}
+  ]
+}

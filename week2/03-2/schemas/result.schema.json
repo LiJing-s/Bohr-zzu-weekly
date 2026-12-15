@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-result/v1",
+  "title": "Generic result envelope; original case output_contract fields are additionally required",
+  "type": "object",
+  "required": ["case_id", "status", "sources", "uncertainty", "change_log", "reproducibility"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"enum": ["complete", "partial"]},
+    "editable_source": {"type": "string"},
+    "exports": {"type": ["object", "array"]},
+    "sources": {"type": "array"},
+    "uncertainty": {"type": "array"},
+    "change_log": {"type": ["array", "string", "object"]},
+    "reproducibility": {"type": ["object", "string"]},
+    "audit_report": {"type": "string"},
+    "export_check": {"type": "string"}
+  },
+  "additionalProperties": true
+}
