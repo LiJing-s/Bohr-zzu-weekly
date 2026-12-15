@@ -1,0 +1,36 @@
+{
+  "case_id": "demo-evidence-linked-001",
+  "demo_only": true,
+  "materials": [
+    {
+      "source_id": "synthetic-note",
+      "path": "source-excerpt.md"
+    }
+  ],
+  "template": null,
+  "starting_deck": null,
+  "audience": "A methods-focused journal club",
+  "duration_seconds": 120,
+  "slide_count": 2,
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "presentation_path": {"type": "string"},
+      "evidence_map_path": {"type": "string"},
+      "sources": {"type": "array"},
+      "uncertainty": {"type": "array"},
+      "change_records": {"type": "array"}
+    },
+    "required": [
+      "case_id",
+      "status",
+      "presentation_path",
+      "evidence_map_path",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "demo-evidence-linked-001",
+  "demo_only": true,
+  "status": "illustrative_not_run",
+  "sources": [
+    {
+      "source_id": "synthetic-note",
+      "path": "examples/source-excerpt.md"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "title": "DemoFlow compares two toy process settings",
+      "purpose": "Orient a methods-focused audience",
+      "claim_type": "scientific",
+      "status": "supported",
+      "time_seconds": 45,
+      "layout": "illustrative title and process",
+      "uncertainty": "Synthetic process, not a scientific experiment.",
+      "notes_ref": "speaker_notes.md#slide-1",
+      "evidence": [
+        {
+          "source_id": "synthetic-note",
+          "section": "Toy Methods, paragraph 1",
+          "value": "Settings A and B are compared for interface demonstration.",
+          "support": "direct"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "title": "A simulated index changes from 10 to 12 without inferential evidence",
+      "purpose": "Separate descriptive content from unsupported conclusions",
+      "claim_type": "scientific",
+      "status": "supported",
+      "time_seconds": 75,
+      "layout": "illustrative comparison and limitation",
+      "uncertainty": "No inferential test or real-system validation exists.",
+      "notes_ref": "speaker_notes.md#slide-2",
+      "evidence": [
+        {
+          "source_id": "synthetic-note",
+          "section": "Toy Results, paragraph 1",
+          "value": "Three simulated repetitions: mean index 10 for A and 12 for B.",
+          "support": "direct"
+        },
+        {
+          "source_id": "synthetic-note",
+          "section": "Toy Limitations, paragraph 1",
+          "value": "No significance, mechanism or generalization claim is supported.",
+          "support": "author_interpretation"
+        }
+      ]
+    }
+  ]
+}

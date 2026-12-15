@@ -1,0 +1,19 @@
+{
+  "case_id": "demo-evidence-linked-001",
+  "status": "illustrative_not_run",
+  "presentation_path": "/app/output/presentation.pptx",
+  "evidence_map_path": "/app/output/evidence_map.json",
+  "sources": [
+    {
+      "source_id": "synthetic-note",
+      "path": "examples/source-excerpt.md"
+    }
+  ],
+  "uncertainty": [
+    "This is an illustrative JSON object, not an actual run result.",
+    "The synthetic source cannot support significance, mechanism or generalization."
+  ],
+  "change_records": [
+    "Illustrative interface authored; no presentation was generated or rendered."
+  ]
+}
