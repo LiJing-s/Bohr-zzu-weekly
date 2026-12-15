@@ -1,0 +1,60 @@
+{
+  "spec_version": "1.1.0",
+  "case_id": "synthetic-task-set",
+  "title": "合成示例：处理与指标变化",
+  "mode": "generate",
+  "canvas": {"preset": "a4_landscape"},
+  "panels": {
+    "problem": {"title": "问题", "summary": "合成模型中指标 Y 如何变化"},
+    "method": {"title": "方法", "summary": "对照与处理 X 后测量指标"},
+    "result": {"title": "结果", "summary": "原文转录数值、单位、误差与样本量"},
+    "conclusion": {"title": "结论", "summary": "仅报告关联，不作因果或真实体系外推"}
+  },
+  "display_notes": ["合成示意图；数值仅用于接口验证，不对应真实实验。"],
+  "entities": [
+    {
+      "id": "question", "label": "指标 Y 如何变化？", "panel": "problem", "kind": "measurement", "order": 1,
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:2", "quote": "问题：在合成模型中，处理 X 前后指标 Y 如何变化？", "confidence": 1.0, "evidence_kind": "schematic"}
+    },
+    {
+      "id": "control", "label": "对照", "panel": "method", "kind": "sample", "order": 1,
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:3", "quote": "设置对照与处理 X", "confidence": 1.0, "evidence_kind": "schematic"}
+    },
+    {
+      "id": "treatment-x", "label": "处理 X", "panel": "method", "kind": "sample", "order": 2,
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:3", "quote": "设置对照与处理 X", "confidence": 1.0, "evidence_kind": "schematic"}
+    },
+    {
+      "id": "measurement-y", "label": "指标 Y", "panel": "result", "kind": "measurement", "order": 1,
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:3", "quote": "随后测量指标 Y", "confidence": 1.0, "evidence_kind": "schematic"}
+    },
+    {
+      "id": "bounded-conclusion", "label": "相关，非因果", "panel": "conclusion", "kind": "process", "order": 1,
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:7", "quote": "处理 X 与指标 Y 的变化相关；不得外推到真实体系", "confidence": 1.0, "evidence_kind": "schematic"}
+    }
+  ],
+  "relations": [
+    {
+      "id": "r-process", "from": "treatment-x", "to": "measurement-y", "type": "process", "label": "测量",
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:3", "quote": "处理 X，随后测量指标 Y", "confidence": 1.0, "evidence_kind": "schematic"}
+    },
+    {
+      "id": "r-association", "from": "measurement-y", "to": "bounded-conclusion", "type": "association", "label": "相关",
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:6", "quote": "合成图 S1 与正文均仅报告处理与指标变化的关联，不证明因果", "confidence": 1.0, "evidence_kind": "schematic", "figure_ref": "合成图 S1", "text_ref": "source_notes.txt:6", "figure_text_consistent": true}
+    }
+  ],
+  "data": [
+    {
+      "id": "y-control", "label": "对照", "panel": "result", "group": "对照", "value": 1.25, "error": 0.10, "sample_size": 3, "unit": "a.u.",
+      "verbatim": {"value": "1.25", "error": "0.10", "sample_size": "3", "unit": "a.u."},
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:4", "quote": "对照指标 Y 为 1.25 ± 0.10 a.u.（n = 3）", "confidence": 1.0, "evidence_kind": "experimental_data", "figure_ref": "合成图 S1", "text_ref": "source_notes.txt:6", "figure_text_consistent": true}
+    },
+    {
+      "id": "y-treated", "label": "处理 X", "panel": "result", "group": "处理 X", "value": 2.50, "error": 0.20, "sample_size": 3, "unit": "a.u.",
+      "verbatim": {"value": "2.50", "error": "0.20", "sample_size": "3", "unit": "a.u."},
+      "evidence": {"source_file": "source_notes.txt", "line": "source_notes.txt:5", "quote": "处理 X 后指标 Y 为 2.50 ± 0.20 a.u.（n = 3）", "confidence": 1.0, "evidence_kind": "experimental_data", "figure_ref": "合成图 S1", "text_ref": "source_notes.txt:6", "figure_text_consistent": true}
+    }
+  ],
+  "scale": null,
+  "uncertainty": ["全部内容均为合成示例；关联不代表因果。"]
+}

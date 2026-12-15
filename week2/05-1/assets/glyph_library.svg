@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1600 1131" role="img" aria-labelledby="glyph-title glyph-desc">
+  <title id="glyph-title">Reusable scientific glyph library</title>
+  <desc id="glyph-desc">Neutral editable vector grammar only; no scientific entities, relationships, values, or answers.</desc>
+  <defs>
+    <marker id="glyph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/></marker>
+    <g id="glyph-node-rounded"><rect x="0" y="0" width="220" height="80" rx="24" fill="#FFFFFF" stroke="#0072B2" stroke-width="3"/></g>
+    <g id="glyph-node-process"><rect x="0" y="0" width="220" height="80" rx="8" fill="#FFFFFF" stroke="#E69F00" stroke-width="3"/></g>
+    <g id="glyph-cell"><ellipse cx="110" cy="40" rx="110" ry="40" fill="#FFFFFF" stroke="#009E73" stroke-width="3"/></g>
+    <g id="glyph-compartment"><rect x="0" y="0" width="300" height="190" rx="20" fill="#F5F5F5" stroke="#B3B3B3" stroke-width="2" stroke-dasharray="9 7"/></g>
+    <g id="glyph-arrow-directed"><line x1="0" y1="0" x2="150" y2="0" stroke="#333333" stroke-width="3" marker-end="url(#glyph-arrow)"/></g>
+    <g id="glyph-arrow-inhibition"><line x1="0" y1="0" x2="150" y2="0" stroke="#333333" stroke-width="3"/><line x1="150" y1="-10" x2="150" y2="10" stroke="#D55E00" stroke-width="4"/></g>
+    <g id="glyph-arrow-association"><line x1="0" y1="0" x2="150" y2="0" stroke="#333333" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#glyph-arrow)"/></g>
+    <g id="glyph-arrow-reversible"><line x1="0" y1="0" x2="150" y2="0" stroke="#333333" stroke-width="3" marker-start="url(#glyph-arrow)" marker-end="url(#glyph-arrow)"/></g>
+    <g id="glyph-data-swatch"><rect x="0" y="0" width="22" height="18" rx="3" fill="#0072B2"/></g>
+  </defs>
+  <g id="bg"><rect x="0" y="0" width="1600" height="1131" fill="#FFFFFF"/></g>
+  <g id="annotation"><text x="80" y="90" font-family="Noto Sans CJK SC, DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#1A1A1A">Reusable glyph definitions · copy semantics, then bind real evidence</text></g>
+</svg>

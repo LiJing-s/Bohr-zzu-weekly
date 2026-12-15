@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_map_schema.json",
+  "title": "Element-level evidence map",
+  "type": "object",
+  "required": ["schema_version", "case_id", "records", "coverage"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "case_id": {"type": "string"},
+    "generator_version": {"type": "string"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element_id", "role", "label", "source_file", "source_ref", "quote", "confidence", "check"],
+        "properties": {
+          "element_id": {"type": "string", "minLength": 1},
+          "role": {"enum": ["entity", "relation", "data", "legend", "scale"]},
+          "label": {"type": "string"},
+          "source_file": {"type": "string"},
+          "source_ref": {"type": "string", "minLength": 1},
+          "page": {"type": ["integer", "string", "null"]},
+          "line": {"type": ["integer", "string", "null"]},
+          "quote": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "check": {"enum": ["pass", "warn", "fail"]},
+          "evidence_status": {"enum": ["anchored", "low_confidence", "missing"]},
+          "source_version": {"type": ["string", "null"]},
+          "evidence_kind": {"type": ["string", "null"]},
+          "figure_ref": {"type": ["string", "null"]},
+          "text_ref": {"type": ["string", "null"]},
+          "figure_text_consistent": {"type": ["boolean", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["anchored", "low_confidence", "missing", "pass", "warn", "fail", "total", "unanchored_elements"],
+      "properties": {
+        "anchored": {"type": "integer", "minimum": 0},
+        "low_confidence": {"type": "integer", "minimum": 0},
+        "missing": {"type": "integer", "minimum": 0},
+        "pass": {"type": "integer", "minimum": 0},
+        "warn": {"type": "integer", "minimum": 0},
+        "fail": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 0},
+        "unanchored_elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["element_id", "evidence_status", "check", "confidence", "source_ref"],
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

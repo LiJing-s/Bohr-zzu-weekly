@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "efficiency_schema.json",
+  "title": "Observed workflow efficiency record",
+  "type": "object",
+  "required": ["generation_runs", "rework_rounds", "redraw_rounds", "export_runs"],
+  "properties": {
+    "generation_runs": {"type": "integer", "minimum": 2},
+    "rework_rounds": {"type": "integer", "minimum": 0},
+    "redraw_rounds": {"type": "integer", "minimum": 0},
+    "export_runs": {"type": "integer", "minimum": 1},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

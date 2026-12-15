@@ -1,0 +1,8 @@
+{
+  "case_id": "synthetic-task-set",
+  "output_contract": {
+    "editable_source": "editable SVG",
+    "render_png": "300 dpi PNG",
+    "render_pdf": "single-page PDF"
+  }
+}

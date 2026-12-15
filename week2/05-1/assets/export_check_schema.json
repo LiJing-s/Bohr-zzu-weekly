@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "export_check_schema.json",
+  "title": "Actual SVG export and inspection record",
+  "type": "object",
+  "required": ["schema_version", "source_svg", "status", "attempts", "artifacts", "checks", "uncertainty"],
+  "properties": {
+    "schema_version": {"enum": ["1.0.0", "1.1.0"]},
+    "source_svg": {"type": "string"},
+    "source_sha256": {"type": "string"},
+    "status": {"enum": ["success", "partial", "failed"]},
+    "renderer": {"type": ["string", "array", "null"], "items": {"type": "string"}},
+    "dpi_requested": {"type": "integer", "minimum": 72},
+    "attempts": {"type": "array", "items": {"type": "object"}},
+    "artifacts": {
+      "type": "object",
+      "required": ["png", "pdf"],
+      "properties": {
+        "png": {"$ref": "#/$defs/artifact"},
+        "pdf": {"$ref": "#/$defs/artifact"}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "png_dimensions": {"$ref": "#/$defs/check"},
+        "pdf_page": {"$ref": "#/$defs/check"},
+        "fonts": {"$ref": "#/$defs/check"},
+        "text_bbox": {"$ref": "#/$defs/check"},
+        "grayscale": {"$ref": "#/$defs/check"},
+        "legend_consistency": {"$ref": "#/$defs/check"},
+        "coverage_report": {"$ref": "#/$defs/check"},
+        "evidence_semantics": {"$ref": "#/$defs/check"}
+      },
+      "additionalProperties": true
+    },
+    "runtime": {"type": "object"},
+    "uncertainty": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["path", "exists", "bytes"],
+      "properties": {
+        "path": {"type": ["string", "null"]},
+        "exists": {"type": "boolean"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "width_px": {"type": ["integer", "null"]},
+        "height_px": {"type": ["integer", "null"]},
+        "sha256": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "check": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["pass", "warn", "fail", "not_checked"]},
+        "method": {"type": "string"},
+        "detail": {"type": ["string", "number", "boolean", "object", "array", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}
