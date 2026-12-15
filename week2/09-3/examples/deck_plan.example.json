@@ -1,0 +1,103 @@
+{
+  "_note": "示例 deck_plan：示意输出，不是平台正式案例结果。字段说明见 ../references/layout_rules.md。",
+  "deck": {"title": "示例研究汇报", "audience": "课题组组会", "minutes": 8},
+  "uncertainty": [
+    "示例材料未给出误差范围，结果页只报告点估计，未添加显著性判断。"
+  ],
+  "slides": [
+    {
+      "kind": "title",
+      "title": "示例研究：一种用于演示模板套用的方法",
+      "subtitle": "课题组组会 · 示例材料 · 8 分钟",
+      "notes": "开场 30 秒：说明汇报要回答的问题与材料来源。",
+      "evidence": [{"claim": "题目", "source": "example_material.md 第 1 节"}],
+      "source_pages": [1]
+    },
+    {
+      "kind": "bullet",
+      "title": "研究问题与主线",
+      "bullets": [
+        "研究问题：如何在模板约束下保持内容与证据一致",
+        "方法：版式映射 + 字号阶梯 + 渲染核对",
+        "结果：整册页面可复跑、可逐页核对",
+        "限制：示例材料不含真实数据"
+      ],
+      "notes": "用 1 分钟说明主线：问题、方法、结果、限制。",
+      "evidence": [
+        {"claim": "研究问题", "source": "example_material.md 第 1 节"},
+        {"claim": "方法概述", "source": "example_material.md 第 2 节"}
+      ],
+      "source_pages": [1, 2]
+    },
+    {
+      "kind": "figure",
+      "title": "主要结果图",
+      "figures": [
+        {"path": "figs/fig1.png", "caption": "图 1 示例曲线", "source": "example_material.md 图 1"}
+      ],
+      "notes": "解释横纵坐标，并说明该图是示例。",
+      "evidence": [{"claim": "示例曲线走势", "source": "example_material.md 图 1"}],
+      "source_pages": [3]
+    },
+    {
+      "kind": "two_figure",
+      "title": "两图并排（比例保持）",
+      "figures": [
+        {"path": "figs/fig1.png", "caption": "图 1 示例曲线", "source": "example_material.md 图 1"},
+        {"path": "figs/fig2_tall.png", "caption": "图 2 竖版示例", "source": "example_material.md 图 2"}
+      ],
+      "notes": "强调竖图按高度适配，不拉伸。",
+      "evidence": [
+        {"claim": "两图对应", "source": "example_material.md 图 1、图 2"}
+      ],
+      "source_pages": [3]
+    },
+    {
+      "kind": "table",
+      "title": "结果汇总表",
+      "table": {
+        "header": ["项目", "示例值", "来源"],
+        "rows": [
+          ["样本数", "12", "示例材料 §3"],
+          ["准确率", "0.91", "示例材料 表 1"]
+        ]
+      },
+      "notes": "数字直接取自材料，不做改写。",
+      "evidence": [{"claim": "样本数与准确率", "source": "example_material.md 表 1"}],
+      "source_pages": [4]
+    },
+    {
+      "kind": "bullet",
+      "title": "文字过多的页面（触发续页而非缩小字号）",
+      "bullets": [
+        "第一条较长的要点，用来说明当正文超过版心时，Skill 会把要点整条移到续页，而不是把字号压到最小值以下。" ,
+        "第二条较长的要点，用来说明当正文超过版心时，Skill 会把要点整条移到续页，而不是把字号压到最小值以下。" ,
+        "第三条较长的要点，用来说明当正文超过版心时，Skill 会把要点整条移到续页，而不是把字号压到最小值以下。" ,
+        "第四条较长的要点，用来说明当正文超过版心时，Skill 会把要点整条移到续页，而不是把字号压到最小值以下。" ,
+        "第五条较长的要点，用来说明当正文超过版心时，Skill 会把要点整条移到续页，而不是把字号压到最小值以下。" ,
+        "第六条较长的要点，用来说明当正文超过版心时，Skill 会把要点整条移到续页，而不是把字号压到最小值以下。"
+      ],
+      "notes": "这一页在 12 pt 仍放不下，预期生成一张续页。",
+      "evidence": [{"claim": "示例要点", "source": "example_material.md 第 3 节"}],
+      "source_pages": [3]
+    },
+    {
+      "kind": "section",
+      "title": "结论与限制",
+      "notes": "进入结论部分。",
+      "evidence": [{"claim": "章节过渡", "source": "example_material.md 第 4 节"}],
+      "source_pages": [5]
+    },
+    {
+      "kind": "references",
+      "title": "参考与限制",
+      "bullets": [
+        "来源：example_material.md（示例材料）",
+        "限制：示例不含真实数据，不作任何科学结论"
+      ],
+      "notes": "说明限制。",
+      "evidence": [{"claim": "限制说明", "source": "example_material.md 第 4 节"}],
+      "source_pages": [5]
+    }
+  ]
+}

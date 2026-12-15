@@ -1,0 +1,12 @@
+{
+  "case_id": "example-case-001",
+  "_note": "示例输入：仅用于说明接口形状（字段名以平台实际 case.json 为准），不是平台正式案例，也不含真实科研数据。",
+  "task": "把给定材料整理成 6–10 页学术汇报，套用随附模板，汇报时长 8 分钟；每页须保留材料定位。",
+  "materials": [
+    {"name": "example_material.md", "path": "example_material.md"}
+  ],
+  "template": "template.pptx",
+  "output_contract": {
+    "fields": ["pptx", "pdf", "page_evidence_mapping", "rendering_check", "status", "uncertainty"]
+  }
+}
