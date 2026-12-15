@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "default_max_slides": 16,
+  "safe_margin_inches": 0.55,
+  "title_band_inches": 1.25,
+  "footer_band_inches": 0.38,
+  "minimum_gap_inches": 0.24,
+  "title_ladder_pt": [32, 30, 28, 26, 24],
+  "body_ladder_pt": [20, 19, 18, 17, 16],
+  "caption_ladder_pt": [11, 10, 9],
+  "line_spacing": 1.12,
+  "paragraph_space_factor": 0.28,
+  "minimum_body_pt": 16,
+  "minimum_title_pt": 24,
+  "minimum_caption_pt": 9,
+  "maximum_columns": 2,
+  "default_figure_fit": "contain",
+  "permitted_figure_fits": ["contain", "crop"],
+  "layout_preferences": {
+    "cover": ["Title Slide", "Title", "Cover"],
+    "section": ["Section Header", "Title Only"],
+    "content": ["Title and Content", "Two Content", "Title Only"],
+    "mixed": ["Two Content", "Title and Content", "Title Only"],
+    "figure": ["Picture with Caption", "Title Only", "Title and Content"],
+    "comparison": ["Comparison", "Two Content", "Title and Content"],
+    "closing": ["Title Slide", "Section Header", "Title Only"]
+  },
+  "overflow_policy": "choose_fit_then_fail_for_plan_revision",
+  "empty_placeholder_policy": "remove_unused_non_latent_placeholders"
+}

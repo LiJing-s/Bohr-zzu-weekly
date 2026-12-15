@@ -1,0 +1,7 @@
+# Runtime contract: install nothing automatically inside a grading run.
+# Use the packages and renderers declared by environment/resources.yaml.
+python-pptx>=0.6.23
+Pillow>=9.1
+lxml>=4.9
+# External executables: LibreOffice/soffice, pdftotext, pdftoppm.
+# Font discovery uses fontconfig (fc-match) when available.

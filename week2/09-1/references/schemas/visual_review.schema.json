@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visual_review.schema.json",
+  "title": "Human or agent visual render review",
+  "type": "object",
+  "required": ["pages"],
+  "additionalProperties": true,
+  "properties": {
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "checked", "pptx_pdf_match", "issues"],
+        "additionalProperties": false,
+        "properties": {
+          "page": {"type": "integer", "minimum": 1},
+          "checked": {"const": true},
+          "pptx_pdf_match": {"const": true},
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["description", "resolved"],
+              "properties": {
+                "description": {"type": "string"},
+                "resolved": {"const": true}
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

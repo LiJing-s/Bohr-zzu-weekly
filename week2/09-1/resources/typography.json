@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "latin_fallbacks": ["Arial", "Liberation Sans", "DejaVu Sans"],
+  "east_asian_fallbacks": ["Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Zen Hei", "Microsoft YaHei", "SimHei", "sans-serif"],
+  "monospace_fallbacks": ["Consolas", "Liberation Mono", "DejaVu Sans Mono"],
+  "roles": {
+    "title": "major",
+    "body": "minor",
+    "caption": "minor",
+    "footer": "minor"
+  },
+  "font_embedding": {
+    "inspect_template_parts": true,
+    "inspect_sfnt_fstype": true,
+    "never_claim_preference_flag_is_embedding": true,
+    "require_explicit_opt_in": true
+  },
+  "contrast": {
+    "normal_text_minimum": 4.5,
+    "large_text_minimum": 3.0
+  }
+}
