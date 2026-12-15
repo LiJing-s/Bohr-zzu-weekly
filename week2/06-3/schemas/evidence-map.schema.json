@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper-to-academic-slides/evidence-map/v1",
+  "title": "Page-level evidence map",
+  "description": "One record per planned slide. Every claim is tied to a figure, table, equation, section or page of the paper. Written before slide text and checked against paper_index.json.",
+  "type": "object",
+  "required": ["paper", "slides"],
+  "additionalProperties": true,
+  "properties": {
+    "paper": {
+      "type": "object",
+      "required": ["file"],
+      "properties": {
+        "file": {"type": "string", "description": "Path or name of the source paper as given in the case"},
+        "title": {"type": "string"},
+        "pages": {"type": "integer", "minimum": 1}
+      }
+    },
+    "extracted_assets": {
+      "type": "array",
+      "description": "Files extracted from the paper (figure crops), with the page they came from",
+      "items": {
+        "type": "object",
+        "required": ["file", "page"],
+        "properties": {
+          "file": {"type": "string"},
+          "page": {"type": "integer", "minimum": 1},
+          "kind": {"enum": ["figure", "table", "equation"]},
+          "method": {"type": "string", "description": "How it was extracted, e.g. pdfimages, pdftoppm crop, ocr"}
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "role", "claim", "source_refs", "key_facts"],
+        "additionalProperties": true,
+        "properties": {
+          "slide_id": {"type": "string", "description": "Stable id shared with deck_spec.json, e.g. S03"},
+          "role": {"enum": ["title", "problem", "gap", "method", "result", "discussion", "limitation", "conclusion", "backup"]},
+          "claim": {"type": "string", "description": "The single statement this slide makes, in the deck language"},
+          "main_or_support": {"enum": ["main", "support"]},
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type", "id", "page"],
+              "properties": {
+                "type": {"enum": ["figure", "table", "equation", "section", "page", "quote", "other"]},
+                "id": {"type": "string", "description": "Label as printed in the paper, e.g. Figure 3, Table 2, §4.1"},
+                "page": {"type": "integer", "minimum": 1, "description": "PDF page number (1-based)"},
+                "quote": {"type": "string", "description": "Verbatim sentence or caption fragment that supports the claim"}
+              }
+            }
+          },
+          "key_facts": {
+            "type": "array",
+            "description": "Values that appear on the slide. Each is copied verbatim from the paper unless flagged.",
+            "items": {
+              "type": "object",
+              "required": ["value", "verbatim"],
+              "properties": {
+                "value": {"type": "string", "description": "Value with unit exactly as printed, e.g. 83.4%, 12.6 meV, ImageNet-1K"},
+                "verbatim": {"type": "boolean"},
+                "note": {"type": "string", "description": "If not verbatim: what was changed and why (e.g. rounded, unit converted)"}
+              }
+            }
+          },
+          "figures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ref_id", "mode"],
+              "properties": {
+                "ref_id": {"type": "string", "description": "Must match a source_refs id of type figure/table"},
+                "mode": {"enum": ["image", "reference_only", "none"], "description": "image: picture file placed on slide; reference_only: cited in text only; none: not used"},
+                "file": {"type": "string"},
+                "caption": {"type": "string", "description": "Caption printed on the slide; keep the paper's label, e.g. 'Fig. 3 (p. 5): ...'"},
+                "is_schematic": {"type": "boolean", "description": "True if the paper labels it as schematic/illustrative rather than measured data"}
+              }
+            }
+          },
+          "notes_plan": {"type": "string", "description": "What the speaker should add: transition, emphasis, conditions, follow-up evidence"}
+        }
+      }
+    }
+  }
+}

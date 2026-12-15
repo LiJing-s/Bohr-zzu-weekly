@@ -1,0 +1,52 @@
+{
+  "paper": {"file": "<paper.pdf as named in the case>", "title": "<title>", "pages": 0},
+  "extracted_assets": [
+    {"file": "/app/work/figures/fig3.png", "page": 5, "kind": "figure", "method": "pdfimages -png -f 5 -l 5"}
+  ],
+  "slides": [
+    {
+      "slide_id": "S01",
+      "role": "title",
+      "main_or_support": "main",
+      "claim": "<one-sentence takeaway of the paper>",
+      "source_refs": [
+        {"type": "page", "id": "p. 1", "page": 1, "quote": "<verbatim sentence from the abstract that states the contribution>"}
+      ],
+      "key_facts": [
+        {"value": "<headline value with unit, verbatim>", "verbatim": true}
+      ],
+      "figures": [],
+      "notes_plan": "<why the audience cares; what will be shown>"
+    },
+    {
+      "slide_id": "S02",
+      "role": "problem",
+      "main_or_support": "main",
+      "claim": "<the problem in one sentence>",
+      "source_refs": [
+        {"type": "section", "id": "1", "page": 1},
+        {"type": "quote", "id": "intro", "page": 1, "quote": "<verbatim sentence>"}
+      ],
+      "key_facts": [],
+      "figures": [],
+      "notes_plan": "<transition; emphasis; condition>"
+    },
+    {
+      "slide_id": "S05",
+      "role": "result",
+      "main_or_support": "main",
+      "claim": "<result with direction and magnitude>",
+      "source_refs": [
+        {"type": "figure", "id": "Figure 3", "page": 5, "quote": "<caption or sentence>"}
+      ],
+      "key_facts": [
+        {"value": "83.4%", "verbatim": true},
+        {"value": "31%", "verbatim": false, "note": "relative reduction computed from Table 2 values 83.4 vs 66.1; not stated as a percentage in the paper"}
+      ],
+      "figures": [
+        {"ref_id": "Figure 3", "mode": "image", "file": "/app/work/figures/fig3.png", "caption": "Fig. 3 (p. 5): <short caption>", "is_schematic": false}
+      ],
+      "notes_plan": "<what to look at in the figure; condition; follow-up Table 2>"
+    }
+  ]
+}

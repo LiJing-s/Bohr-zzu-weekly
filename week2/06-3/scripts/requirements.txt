@@ -1,0 +1,5 @@
+# Python packages used by scripts/. System tools are listed in README.md.
+# Install: python3 -m pip install -r scripts/requirements.txt
+python-pptx==1.0.2   # MIT licence, https://pypi.org/project/python-pptx/ ; builds/reads .pptx (pulls lxml, Pillow)
+pypdf>=5,<7          # BSD licence, https://pypi.org/project/pypdf/ ; fallback text extraction when pdftotext is absent
+jsonschema>=4,<5     # MIT licence, https://pypi.org/project/jsonschema/ ; optional, validates schemas/*.json

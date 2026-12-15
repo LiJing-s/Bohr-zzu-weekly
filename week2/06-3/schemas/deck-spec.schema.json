@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper-to-academic-slides/deck-spec/v1",
+  "title": "Deck spec consumed by scripts/build_deck.py",
+  "description": "Slide-level content derived from evidence_map.json. build_deck.py fills template placeholders only; it never edits the master, layouts or theme.",
+  "type": "object",
+  "required": ["template", "slides"],
+  "additionalProperties": true,
+  "properties": {
+    "template": {"type": "string", "description": "Path to the organiser's .pptx template"},
+    "starting_deck": {"type": "string", "description": "Optional path to a deck that must be edited instead of created from the template"},
+    "language": {"type": "string", "description": "BCP-47 tag, e.g. zh-CN, en"},
+    "slide_limit": {"type": "integer", "minimum": 1},
+    "layouts": {
+      "type": "object",
+      "description": "Map from layout hints to the layout names found by inspect_template.py",
+      "additionalProperties": {"type": "string"}
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "layout_hint", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "slide_id": {"type": "string", "description": "Must match a slide_id in evidence_map.json"},
+          "layout_hint": {"enum": ["title", "section", "content", "two_content", "picture", "table", "blank"]},
+          "layout_name": {"type": "string", "description": "Exact layout name to use; overrides layout_hint"},
+          "title": {"type": "string", "maxLength": 160},
+          "subtitle": {"type": "string", "description": "Used only by the title layout's subtitle placeholder"},
+          "bullets": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {"type": "string", "maxLength": 120},
+            "description": "Short speakable phrases, one claim's support, no paragraphs"
+          },
+          "picture": {
+            "type": "object",
+            "required": ["file"],
+            "properties": {
+              "file": {"type": "string"},
+              "caption": {"type": "string", "description": "Caption printed under the picture, keeping the paper's label and page"},
+              "ref_id": {"type": "string"}
+            }
+          },
+          "table": {
+            "type": "object",
+            "required": ["header", "rows"],
+            "properties": {
+              "header": {"type": "array", "items": {"type": "string"}, "maxItems": 6},
+              "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "maxItems": 6}, "maxItems": 8},
+              "caption": {"type": "string"},
+              "ref_id": {"type": "string"}
+            }
+          },
+          "source_line": {"type": "string", "description": "Short source footer printed in the footer placeholder if the template has one, e.g. 'Fig. 3, p. 5'"},
+          "notes": {"type": "string", "description": "Speaker notes: transition, emphasis, conditions, follow-up evidence; must not restate the bullets"},
+          "backup": {"type": "boolean", "description": "Backup slide; does not count against the main slide limit if the task allows backups"}
+        }
+      }
+    }
+  }
+}
