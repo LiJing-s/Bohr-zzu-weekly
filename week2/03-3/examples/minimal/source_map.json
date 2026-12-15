@@ -1,0 +1,14 @@
+{
+  "schema_version": "sourcebound-source-map/v1",
+  "case_id": "synthetic-minimal-001",
+  "sources": [
+    {"source_id": "DEMO_SOURCE", "file": "source.txt", "kind": "synthetic_contract_fixture", "version": "1", "locator": {"line": 2}, "quote": "Extracellular Ligand-DEMO activates transmembrane Receptor-DEMO; Receptor-DEMO phosphorylates cytoplasmic Effector-DEMO.", "sha256": "2a1e55b56255a616a989eda808a80860b9f947d98694f6aa1343130c2ac7abb6", "bytes": 185}
+  ],
+  "elements": [
+    {"element_id": "LIGAND_DEMO", "kind": "entity", "source_ids": ["DEMO_SOURCE"], "check": "pass", "confidence": "high", "note": "Synthetic interface fixture only."},
+    {"element_id": "RECEPTOR_DEMO", "kind": "entity", "source_ids": ["DEMO_SOURCE"], "check": "pass", "confidence": "high", "note": "Synthetic interface fixture only."},
+    {"element_id": "EFFECTOR_DEMO", "kind": "entity", "source_ids": ["DEMO_SOURCE"], "check": "pass", "confidence": "high", "note": "Synthetic interface fixture only."},
+    {"element_id": "R_DEMO_ACTIVATION", "kind": "relation", "source_ids": ["DEMO_SOURCE"], "check": "pass", "confidence": "high", "note": "Synthetic interface fixture only."},
+    {"element_id": "R_DEMO_PHOSPHORYLATION", "kind": "relation", "source_ids": ["DEMO_SOURCE"], "check": "pass", "confidence": "high", "note": "Synthetic interface fixture only."}
+  ]
+}

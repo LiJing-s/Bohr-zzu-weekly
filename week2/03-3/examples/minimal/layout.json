@@ -1,0 +1,15 @@
+{
+  "schema_version": "sourcebound-layout/v1",
+  "case_id": "synthetic-minimal-001",
+  "title": "Synthetic interface fixture — not a biological mechanism",
+  "template": "multi_compartment",
+  "canvas": {"width": 1200, "height": 800, "font_family": "Arial,Liberation Sans,Noto Sans CJK SC,DejaVu Sans,sans-serif", "font_size": 16},
+  "compartments": [
+    {"id": "extracellular", "label": "Extracellular", "kind": "extracellular"},
+    {"id": "membrane", "label": "Membrane", "kind": "membrane"},
+    {"id": "cytoplasm", "label": "Cytoplasm", "kind": "cytoplasm"}
+  ],
+  "nodes": [],
+  "visual_encodings": [],
+  "notes": ["DEMO ONLY: fictional names for interface testing."]
+}

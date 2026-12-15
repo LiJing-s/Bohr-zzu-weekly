@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-entities/v1",
+  "title": "Source-bound biological entity list",
+  "type": "object",
+  "required": ["schema_version", "case_id", "entities"],
+  "properties": {
+    "schema_version": {"const": "sourcebound-entities/v1"},
+    "case_id": {"type": "string", "minLength": 1},
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "source_name", "entity_type", "species", "compartment", "aliases", "external_ids", "membrane_spanning", "measurements"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+          "name": {"type": "string", "minLength": 1},
+          "source_name": {"type": "string", "minLength": 1},
+          "entity_type": {"enum": ["gene", "protein", "complex", "family", "cell_type", "compartment", "process", "ligand", "rna", "other"]},
+          "species": {"type": "string", "minLength": 1},
+          "compartment": {"type": "string", "minLength": 1},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "external_ids": {"type": "array", "items": {"type": "object", "required": ["authority", "id"], "properties": {"authority": {"type": "string"}, "id": {"type": "string"}, "version": {"type": "string"}}, "additionalProperties": true}},
+          "membrane_spanning": {"type": "boolean"},
+          "state_of": {"type": "string"},
+          "state": {"type": "string"},
+          "measurements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["field", "value", "source_ids"],
+              "properties": {
+                "field": {"type": "string", "minLength": 1},
+                "value": {"type": ["number", "string", "boolean"]},
+                "unit": {"type": "string"},
+                "source_ids": {"type": "array", "items": {"type": "string"}}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

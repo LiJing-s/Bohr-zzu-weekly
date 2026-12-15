@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-relations/v1",
+  "title": "Source-bound biological relation list",
+  "type": "object",
+  "required": ["schema_version", "case_id", "relations"],
+  "properties": {
+    "schema_version": {"const": "sourcebound-relations/v1"},
+    "case_id": {"type": "string", "minLength": 1},
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "type", "direction", "evidence", "confidence", "feedback", "source_ids"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "type": {"enum": ["activation", "inhibition", "binding", "association", "phosphorylation", "ubiquitination", "recruitment", "transport", "translocation", "expression", "modification", "unknown"]},
+          "direction": {"enum": ["directed", "undirected", "uncertain"]},
+          "evidence": {"enum": ["direct", "indirect", "inferred", "unknown"]},
+          "confidence": {"enum": ["low", "medium", "high"]},
+          "feedback": {"type": "boolean"},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "from_compartment": {"type": "string"},
+          "to_compartment": {"type": "string"},
+          "label": {"type": "string"},
+          "site": {"type": "string"},
+          "self_interaction": {"type": "boolean"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

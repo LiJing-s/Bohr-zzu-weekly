@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-source-map/v1",
+  "title": "Evidence map for every scientific and visual element",
+  "type": "object",
+  "required": ["schema_version", "case_id", "sources", "elements"],
+  "properties": {
+    "schema_version": {"const": "sourcebound-source-map/v1"},
+    "case_id": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "file", "kind", "version", "locator"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "file": {"type": "string"},
+          "kind": {"type": "string"},
+          "version": {"type": ["string", "number"]},
+          "locator": {"type": ["object", "string"], "minProperties": 1},
+          "quote": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "authority_version": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element_id", "kind", "source_ids", "check", "confidence", "note"],
+        "properties": {
+          "element_id": {"type": "string"},
+          "kind": {"enum": ["entity", "relation", "legend"]},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "check": {"enum": ["pass", "warn", "fail"]},
+          "confidence": {"enum": ["low", "medium", "high"]},
+          "note": {"type": "string"},
+          "authority": {"type": "object", "properties": {"name": {"type": "string"}, "id": {"type": "string"}, "version": {"type": "string"}}, "additionalProperties": true}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-input-manifest/v1",
+  "title": "Actual declared input file integrity manifest",
+  "type": "object",
+  "required": ["schema_version", "case_id", "base_dir", "files", "summary"],
+  "properties": {
+    "schema_version": {"const": "sourcebound-input-manifest/v1"},
+    "case_id": {"type": "string"},
+    "base_dir": {"type": "string"},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["requested_path", "role", "status"],
+        "properties": {
+          "requested_path": {"type": "string"},
+          "role": {"type": "string"},
+          "path": {"type": "string"},
+          "status": {"enum": ["present", "missing", "outside_base", "error"]},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "error": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {"type": "object"}
+  },
+  "additionalProperties": false
+}

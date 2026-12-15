@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-svg-edit/v1-input",
+  "title": "Source-preserving SVG text edit work order",
+  "type": "object",
+  "required": ["case_id", "operations"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "operations": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["operation_id", "match_text", "new_text", "reason", "source_ids"],
+        "properties": {
+          "operation_id": {"type": "string"},
+          "target_id": {"type": "string"},
+          "match_text": {"type": "string", "minLength": 1},
+          "new_text": {"type": "string"},
+          "allow_empty": {"type": "boolean"},
+          "reason": {"type": "string"},
+          "source_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

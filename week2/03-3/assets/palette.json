@@ -1,0 +1,46 @@
+{
+  "schema_version": "sourcebound-palette/v1",
+  "version": "1.0.0",
+  "authority": "project-defined categorical scientific visual grammar; not expression data",
+  "canvas": {"background": "#FFFFFF", "text": "#172033", "muted": "#5B6575", "border": "#586579"},
+  "entity_types": {
+    "gene": {"fill": "#E8DFF5", "stroke": "#6A51A3", "shape": "gene", "label": "Gene (italic)"},
+    "protein": {"fill": "#DCEEFF", "stroke": "#2166AC", "shape": "rounded", "label": "Protein"},
+    "complex": {"fill": "#E0F2F1", "stroke": "#00796B", "shape": "hexagon", "label": "Protein complex"},
+    "family": {"fill": "#E8F5E9", "stroke": "#2E7D32", "shape": "double", "label": "Protein family"},
+    "cell_type": {"fill": "#FFF1CC", "stroke": "#A66A00", "shape": "ellipse", "label": "Cell type"},
+    "compartment": {"fill": "#F2F4F7", "stroke": "#667085", "shape": "compartment", "label": "Compartment"},
+    "process": {"fill": "#F3E5F5", "stroke": "#7B1FA2", "shape": "rectangle", "label": "Process/phenotype"},
+    "ligand": {"fill": "#FFE4E6", "stroke": "#BE3455", "shape": "diamond", "label": "Ligand/metabolite/drug"},
+    "rna": {"fill": "#FFF3E0", "stroke": "#C25E00", "shape": "wave", "label": "RNA"},
+    "other": {"fill": "#F0F2F5", "stroke": "#596579", "shape": "rounded", "label": "Other typed entity"}
+  },
+  "relation_types": {
+    "activation": {"color": "#1672B4", "dash": "", "marker": "arrow", "label": "activation"},
+    "inhibition": {"color": "#C23B3B", "dash": "", "marker": "bar", "label": "inhibition"},
+    "binding": {"color": "#455A64", "dash": "", "marker": "circles", "label": "binding (undirected)"},
+    "association": {"color": "#455A64", "dash": "", "marker": "circles", "label": "association (undirected)"},
+    "phosphorylation": {"color": "#8C5AA8", "dash": "", "marker": "arrow", "label": "phosphorylation (P)"},
+    "ubiquitination": {"color": "#B26A00", "dash": "", "marker": "arrow", "label": "ubiquitination (Ub)"},
+    "recruitment": {"color": "#00796B", "dash": "7 4", "marker": "arrow", "label": "recruitment"},
+    "transport": {"color": "#00695C", "dash": "9 3 2 3", "marker": "arrow", "label": "transport"},
+    "translocation": {"color": "#00695C", "dash": "9 3 2 3", "marker": "arrow", "label": "translocation"},
+    "expression": {"color": "#2E7D32", "dash": "", "marker": "arrow", "label": "expression"},
+    "modification": {"color": "#795548", "dash": "", "marker": "arrow", "label": "modification"},
+    "unknown": {"color": "#7A8290", "dash": "4 4", "marker": "unknown", "label": "unknown / uncertain"}
+  },
+  "evidence": {
+    "direct": {"dash_scale": 1.0, "label": "direct evidence"},
+    "indirect": {"dash_override": "8 4", "label": "indirect evidence"},
+    "inferred": {"dash_override": "3 4", "label": "inferred"},
+    "unknown": {"dash_override": "2 5", "label": "unknown evidence"}
+  },
+  "compartments": {
+    "extracellular": {"fill": "#F6FAFF", "stroke": "#93B4D4"},
+    "membrane": {"fill": "#FFF6D9", "stroke": "#B08A2E"},
+    "cytoplasm": {"fill": "#FAFCF8", "stroke": "#A1B89A"},
+    "nucleus": {"fill": "#FCF7FF", "stroke": "#B69AC8"},
+    "other": {"fill": "#FAFAFA", "stroke": "#AAB0BA"}
+  },
+  "font_fallbacks": ["Arial", "Liberation Sans", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "SimHei", "DejaVu Sans", "sans-serif"]
+}

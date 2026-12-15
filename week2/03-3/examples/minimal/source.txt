@@ -1,0 +1,2 @@
+Synthetic contract fixture, version 1. Not biological evidence.
+Extracellular Ligand-DEMO activates transmembrane Receptor-DEMO; Receptor-DEMO phosphorylates cytoplasmic Effector-DEMO.

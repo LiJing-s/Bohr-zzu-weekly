@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sourcebound-export-check/v1",
+  "title": "Actual SVG/PNG/PDF export and inspection record",
+  "type": "object",
+  "required": ["schema_version", "status", "checks", "files", "issues"],
+  "properties": {
+    "schema_version": {"const": "sourcebound-export-check/v1"},
+    "case_id": {"type": ["string", "null"]},
+    "status": {"enum": ["pass", "warn", "fail"]},
+    "renderer": {"type": ["string", "null"]},
+    "renderer_version": {"type": ["string", "null"]},
+    "requested_dpi": {"type": "number", "exclusiveMinimum": 0},
+    "checks": {"type": "object"},
+    "files": {"type": "object"},
+    "issues": {"type": "array", "items": {"type": "object", "required": ["severity", "code", "message"], "properties": {"severity": {"enum": ["pass", "warn", "fail"]}, "code": {"type": "string"}, "message": {"type": "string"}}, "additionalProperties": true}}
+  },
+  "additionalProperties": true
+}
