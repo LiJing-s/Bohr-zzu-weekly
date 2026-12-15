@@ -1,0 +1,27 @@
+{
+  "_template": "results-focused figure: one chart spanning two slots plus a mechanism sketch. Replace every <...>. EXAMPLE ONLY.",
+  "case_id": "<case_id>",
+  "figure": {"width": 1800, "height": 1000, "language": "en", "title": {"claim": "<conclusion claim id>"}, "subtitle": {"text": "<system · condition · n>"}},
+  "layout": "2x2",
+  "panels": [
+    {"id": "problem", "stage": "problem", "slot": [0, 0], "title": {"text": "Research question"}, "items": [
+      {"item": "text", "id": "q", "role": "headline", "claim": "<claim id>", "at": [0, 0, 1, 0.5]}
+    ]},
+    {"id": "method", "stage": "method", "slot": [1, 0], "title": {"text": "Method"}, "items": [
+      {"item": "entity", "id": "m1", "claim": "<claim id>", "label": "<step 1>", "at": [0.0, 0.3, 0.27, 0.3]},
+      {"item": "entity", "id": "m2", "claim": "<claim id>", "label": "<step 2>", "at": [0.365, 0.3, 0.27, 0.3]},
+      {"item": "entity", "id": "m3", "claim": "<claim id>", "label": "<readout>", "shape": "device", "at": [0.73, 0.3, 0.27, 0.3]},
+      {"item": "arrow", "id": "a1", "from": "m1", "to": "m2", "claim": "<claim id>", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a2", "from": "m2", "to": "m3", "claim": "<claim id>", "at": [0, 0, 0, 0]}
+    ]},
+    {"id": "result", "stage": "result", "slot": [0, 1], "span": [2, 1], "title": {"text": "Key result"}, "items": [
+      {"item": "chart", "id": "chart", "claim": "<quantity claim id>", "unit": "<unit>", "at": [0, 0.04, 0.42, 0.78],
+       "bars": [{"claim": "<quantity claim id>", "series": "S1", "label": "<A>"}, {"claim": "<quantity claim id>", "series": "S2", "label": "<B>"}, {"claim": "<quantity claim id>", "series": "S3", "label": "<C>"}], "caption": "<n, condition>"},
+      {"item": "legend", "id": "lg", "at": [0.02, 0.86, 0.4, 0.1], "entries": [{"label": "<A>", "series": "S1"}, {"label": "<B>", "series": "S2"}, {"label": "<C>", "series": "S3"}]},
+      {"item": "entity", "id": "s1", "claim": "<claim id>", "label": "<entity>", "shape": "cell", "fill": "neutral", "stroke": "S1", "at": [0.5, 0.2, 0.14, 0.4]},
+      {"item": "entity", "id": "s2", "claim": "<claim id>", "label": "<entity>", "shape": "box", "fill": "neutral", "stroke": "S3", "at": [0.78, 0.25, 0.18, 0.3]},
+      {"item": "arrow", "id": "sa", "from": "s1", "to": "s2", "claim": "<relation claim id>", "head": "inhibit", "label": "<effect>", "at": [0, 0, 0, 0]},
+      {"item": "text", "id": "con", "role": "headline", "claim": "<conclusion claim id>", "at": [0.5, 0.7, 0.48, 0.25]}
+    ]}
+  ]
+}

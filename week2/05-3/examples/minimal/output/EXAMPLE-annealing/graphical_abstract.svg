@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" font-family="Noto Sans CJK SC">
+<defs>
+<marker id="head-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="head-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker>
+<marker id="head-inhibit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><rect x="7" y="0" width="3" height="10" fill="context-stroke"/></marker>
+<marker id="head-diamond" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,5 L5,0 L10,5 L5,10 z" fill="context-stroke"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="1000.0" fill="#FFFFFF" stroke="none" stroke-width="1" rx="0" class="background"/>
+<g id="layer_title">
+<text x="40.0" y="50.0" font-size="28" fill="#323F4B" text-anchor="start" font-weight="bold" class="ga-title" xml:space="preserve">Annealing at 150 °C improves the crystallinity of MAPbI3 films under these conditions.</text>
+<text x="40.0" y="71.9" font-size="15" fill="#52606D" text-anchor="start" class="ga-subtitle" xml:space="preserve">MAPbI3 films · spin-coating · annealing 100 °C vs 150 °C · XRD (110) peak</text>
+<rect x="1670.2" y="24.0" width="89.8" height="24.0" fill="#CC79A7" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="stage-chip"/>
+<text x="1715.1" y="41.0" font-size="13" fill="#CC79A7" text-anchor="middle" font-weight="bold" class="stage-chip" xml:space="preserve">Conclusion</text>
+<rect x="1574.4" y="24.0" width="87.8" height="24.0" fill="#D55E00" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="stage-chip"/>
+<text x="1618.3" y="41.0" font-size="13" fill="#D55E00" text-anchor="middle" font-weight="bold" class="stage-chip" xml:space="preserve">Key results</text>
+<rect x="1492.0" y="24.0" width="74.4" height="24.0" fill="#009E73" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="stage-chip"/>
+<text x="1529.2" y="41.0" font-size="13" fill="#009E73" text-anchor="middle" font-weight="bold" class="stage-chip" xml:space="preserve">Methods</text>
+<rect x="1350.7" y="24.0" width="133.3" height="24.0" fill="#0072B2" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="stage-chip"/>
+<text x="1417.3" y="41.0" font-size="13" fill="#0072B2" text-anchor="middle" font-weight="bold" class="stage-chip" xml:space="preserve">Research question</text>
+</g>
+<g id="layer_footer">
+<text x="40.0" y="978.0" font-size="11" fill="#52606D" text-anchor="start" class="ga-footer" xml:space="preserve">SYNTHETIC EXAMPLE — composed from examples/minimal/input/blueprint.json</text>
+<text x="1760.0" y="978.0" font-size="11" fill="#52606D" text-anchor="end" class="ga-footer" xml:space="preserve">1800×1000 px · 476×265 mm</text>
+</g>
+<g id="layer_panels">
+<g id="panel_problem" data-stage="problem">
+<rect x="40.0" y="102.0" width="849.0" height="408.0" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="40.0" y="102.0" width="6.0" height="408.0" fill="#0072B2" stroke="none" stroke-width="1" rx="3" class="stage-bar"/>
+<text x="58.0" y="129.2" font-size="18" fill="#323F4B" text-anchor="start" font-weight="bold" class="panel-title" xml:space="preserve">Research question</text>
+<text x="875.0" y="129.2" font-size="12" fill="#0072B2" text-anchor="end" font-weight="bold" class="panel-stage" xml:space="preserve">1 · Research question</text>
+<path d="M52.0,142.0 L877.0,142.0" fill="none" stroke="#D9E2EC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_problem_body">
+<g id="item_q" data-claim="c001" data-kind="text">
+<text x="58.0" y="164.0" font-size="16" fill="#323F4B" text-anchor="start" font-weight="bold" class="text-headline" xml:space="preserve">Does annealing at 150 °C instead of 100 °C improve the crystallinity of MAPbI3 films?</text>
+</g>
+<g id="item_e_film" data-claim="c006" data-kind="entity">
+<polygon points="139.3,302.8 236.9,302.8 285.6,354.4 236.9,406.0 139.3,406.0 90.5,354.4" fill="#F5F7FA" stroke="#0072B2" stroke-width="1.4" class="entity"/>
+<text x="188.1" y="359.3" font-size="14" fill="#323F4B" text-anchor="middle" class="entity-label" xml:space="preserve">MAPbI3 film</text>
+</g>
+<g id="item_e_temp" data-claim="c006b" data-kind="entity">
+<rect x="358.8" y="309.7" width="211.4" height="89.4" fill="#F5F7FA" stroke="#323F4B" stroke-width="1.4" rx="4" class="entity"/>
+<rect x="384.2" y="379.4" width="160.6" height="10.7" fill="#323F4B" stroke="none" stroke-width="0" rx="0" opacity="0.25" class="inner"/>
+<text x="464.5" y="359.3" font-size="14" fill="#323F4B" text-anchor="middle" class="entity-label" xml:space="preserve">Annealing 100 °C → 150 °C</text>
+</g>
+<g id="item_e_cryst" data-claim="c007" data-kind="entity">
+<rect x="643.4" y="302.8" width="195.1" height="103.2" fill="#F5F7FA" stroke="#009E73" stroke-width="1.4" rx="8" class="entity"/>
+<text x="740.9" y="359.3" font-size="14" fill="#323F4B" text-anchor="middle" class="entity-label" xml:space="preserve">Crystallinity (XRD)</text>
+</g>
+<g id="item_a_q" data-claim="c001" data-kind="arrow">
+<path d="M570.2,354.4 L643.4,354.4" fill="none" stroke="#323F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-open)" class="arrow"/>
+<rect x="573.0" y="343.0" width="67.6" height="15.0" fill="#fff" stroke="none" stroke-width="1" rx="4" opacity="0.92" class="arrow-label-bg"/>
+<text x="606.8" y="354.4" font-size="12" fill="#323F4B" text-anchor="middle" class="arrow-label" xml:space="preserve">improves?</text>
+</g>
+</g>
+</g>
+<g id="panel_method" data-stage="method">
+<rect x="911.0" y="102.0" width="849.0" height="408.0" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="911.0" y="102.0" width="6.0" height="408.0" fill="#009E73" stroke="none" stroke-width="1" rx="3" class="stage-bar"/>
+<text x="929.0" y="129.2" font-size="18" fill="#323F4B" text-anchor="start" font-weight="bold" class="panel-title" xml:space="preserve">Method</text>
+<text x="1746.0" y="129.2" font-size="12" fill="#009E73" text-anchor="end" font-weight="bold" class="panel-stage" xml:space="preserve">2 · Methods</text>
+<path d="M923.0,142.0 L1748.0,142.0" fill="none" stroke="#D9E2EC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_method_body">
+<g id="item_m1" data-claim="c006" data-kind="entity">
+<rect x="929.0" y="244.3" width="219.5" height="103.2" fill="#F5F7FA" stroke="#323F4B" stroke-width="1.4" rx="8" class="entity"/>
+<text x="1038.8" y="300.8" font-size="14" fill="#323F4B" text-anchor="middle" class="entity-label" xml:space="preserve">Spin-coat MAPbI3 on glass</text>
+</g>
+<g id="item_m2" data-claim="c006b" data-kind="entity">
+<rect x="1225.7" y="244.3" width="219.5" height="103.2" fill="#F5F7FA" stroke="#323F4B" stroke-width="1.4" rx="8" class="entity"/>
+<text x="1335.5" y="300.8" font-size="14" fill="#323F4B" text-anchor="middle" class="entity-label" xml:space="preserve">Anneal 100 °C or 150 °C, 10 min</text>
+</g>
+<g id="item_m3" data-claim="c007" data-kind="entity">
+<rect x="1522.5" y="244.3" width="219.5" height="103.2" fill="#F5F7FA" stroke="#323F4B" stroke-width="1.4" rx="4" class="entity"/>
+<rect x="1548.8" y="324.8" width="166.8" height="12.4" fill="#323F4B" stroke="none" stroke-width="0" rx="0" opacity="0.25" class="inner"/>
+<text x="1632.2" y="300.8" font-size="14" fill="#323F4B" text-anchor="middle" class="entity-label" xml:space="preserve">XRD (110) peak, 14.1°</text>
+</g>
+<g id="item_a1" data-claim="c006b" data-kind="arrow">
+<path d="M1148.5,295.9 L1225.7,295.9" fill="none" stroke="#323F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-arrow)" class="arrow"/>
+</g>
+<g id="item_a2" data-claim="c007" data-kind="arrow">
+<path d="M1445.3,295.9 L1522.5,295.9" fill="none" stroke="#323F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-arrow)" class="arrow"/>
+</g>
+<g id="item_mn" data-claim="c007" data-kind="text">
+<text x="929.0" y="429.3" font-size="13" fill="#323F4B" text-anchor="start" class="text-note" xml:space="preserve">XRD: (110) peak intensity at 14.1°</text>
+</g>
+</g>
+</g>
+<g id="panel_result" data-stage="result">
+<rect x="40.0" y="532.0" width="849.0" height="408.0" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="40.0" y="532.0" width="6.0" height="408.0" fill="#D55E00" stroke="none" stroke-width="1" rx="3" class="stage-bar"/>
+<text x="58.0" y="559.2" font-size="18" fill="#323F4B" text-anchor="start" font-weight="bold" class="panel-title" xml:space="preserve">Key result</text>
+<text x="875.0" y="559.2" font-size="12" fill="#D55E00" text-anchor="end" font-weight="bold" class="panel-stage" xml:space="preserve">3 · Key results</text>
+<path d="M52.0,572.0 L877.0,572.0" fill="none" stroke="#D9E2EC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_result_body">
+<g id="item_chart" data-claim="c100" data-kind="chart">
+<path d="M106.0,615.8 L106.0,820.1 L535.8,820.1" fill="none" stroke="#52606D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="axis"/>
+<path d="M102.0,820.1 L106.0,820.1" fill="none" stroke="#52606D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tick"/>
+<text x="100.0" y="824.1" font-size="10" fill="#52606D" text-anchor="end" class="tick-label" xml:space="preserve">0</text>
+<path d="M102.0,769.0 L106.0,769.0" fill="none" stroke="#52606D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tick"/>
+<text x="100.0" y="773.0" font-size="10" fill="#52606D" text-anchor="end" class="tick-label" xml:space="preserve">775</text>
+<path d="M102.0,717.9 L106.0,717.9" fill="none" stroke="#52606D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tick"/>
+<text x="100.0" y="721.9" font-size="10" fill="#52606D" text-anchor="end" class="tick-label" xml:space="preserve">1,550</text>
+<path d="M102.0,666.8 L106.0,666.8" fill="none" stroke="#52606D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tick"/>
+<text x="100.0" y="670.8" font-size="10" fill="#52606D" text-anchor="end" class="tick-label" xml:space="preserve">2,325</text>
+<path d="M102.0,615.8 L106.0,615.8" fill="none" stroke="#52606D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tick"/>
+<text x="100.0" y="619.8" font-size="10" fill="#52606D" text-anchor="end" class="tick-label" xml:space="preserve">3,100</text>
+<text x="106.0" y="607.8" font-size="10" fill="#52606D" text-anchor="start" class="axis-unit" xml:space="preserve">(110) peak intensity (counts)</text>
+<g id="item_chart_bar0" data-claim="c100">
+<rect x="178.4" y="737.7" width="70.0" height="82.4" fill="#56B4E9" stroke="#323F4B" stroke-width="0.6" rx="2" class="bar"/>
+<text x="213.4" y="733.7" font-size="10" fill="#323F4B" text-anchor="middle" class="value-label" xml:space="preserve">1,250</text>
+<text x="213.4" y="836.1" font-size="11" fill="#323F4B" text-anchor="middle" class="bar-label" xml:space="preserve">100 °C</text>
+</g>
+<g id="item_chart_bar1" data-claim="c150">
+<rect x="393.3" y="615.8" width="70.0" height="204.3" fill="#D55E00" stroke="#323F4B" stroke-width="0.6" rx="2" class="bar"/>
+<text x="428.3" y="611.8" font-size="10" fill="#323F4B" text-anchor="middle" class="value-label" xml:space="preserve">3,100</text>
+<text x="428.3" y="836.1" font-size="11" fill="#323F4B" text-anchor="middle" class="bar-label" xml:space="preserve">150 °C</text>
+</g>
+<text x="106.0" y="864.1" font-size="10" fill="#52606D" text-anchor="start" class="chart-caption" xml:space="preserve">n = 3 films per temperature (synthetic data)</text>
+</g>
+<g id="item_lg" data-kind="legend">
+<rect x="74.3" y="873.8" width="11.0" height="11.0" fill="#56B4E9" stroke="#323F4B" stroke-width="0.6" rx="0" class="legend-swatch"/>
+<text x="89.3" y="883.8" font-size="10" fill="#323F4B" text-anchor="start" class="legend-label" xml:space="preserve">100 °C</text>
+<rect x="139.2" y="873.8" width="11.0" height="11.0" fill="#D55E00" stroke="#323F4B" stroke-width="0.6" rx="0" class="legend-swatch"/>
+<text x="154.2" y="883.8" font-size="10" fill="#323F4B" text-anchor="start" class="legend-label" xml:space="preserve">150 °C</text>
+</g>
+<g id="item_grain" data-claim="c002" data-kind="text">
+<text x="578.3" y="659.8" font-size="13" fill="#323F4B" text-anchor="start" class="text-note" xml:space="preserve">Grain size 210 nm → 480 nm</text>
+</g>
+</g>
+</g>
+<g id="panel_conclusion" data-stage="conclusion">
+<rect x="911.0" y="532.0" width="849.0" height="408.0" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="911.0" y="532.0" width="6.0" height="408.0" fill="#CC79A7" stroke="none" stroke-width="1" rx="3" class="stage-bar"/>
+<text x="929.0" y="559.2" font-size="18" fill="#323F4B" text-anchor="start" font-weight="bold" class="panel-title" xml:space="preserve">Conclusion</text>
+<text x="1746.0" y="559.2" font-size="12" fill="#CC79A7" text-anchor="end" font-weight="bold" class="panel-stage" xml:space="preserve">4 · Conclusion</text>
+<path d="M923.0,572.0 L1748.0,572.0" fill="none" stroke="#D9E2EC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_conclusion_body">
+<g id="item_con" data-claim="c011" data-kind="text">
+<text x="929.0" y="600.9" font-size="16" fill="#323F4B" text-anchor="start" font-weight="bold" class="text-headline" xml:space="preserve">Annealing at 150 °C improves the crystallinity of MAPbI3 films under these conditions.</text>
+</g>
+<g id="item_lim" data-claim="c012" data-kind="text">
+<text x="929.0" y="763.0" font-size="13" fill="#323F4B" text-anchor="start" class="text-note" xml:space="preserve">Limit: annealing time fixed at 10 min; the optimal time has not been determined.</text>
+</g>
+</g>
+</g>
+</g>
+</svg>

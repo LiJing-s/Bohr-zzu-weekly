@@ -1,0 +1,229 @@
+{
+  "case_id": "EXAMPLE-annealing",
+  "items": [
+    {
+      "claim": "c001",
+      "item": "item_q",
+      "kind": "text",
+      "panel": "problem",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Question",
+        "quote": "We asked whether raising the annealing temperature from 100 °C to 150 °C improves the crystallinity of the spin-coated MAPbI3 films."
+      },
+      "text": "Does annealing at 150 °C instead of 100 °C improve the crystallinity of MAPbI3 films?"
+    },
+    {
+      "claim": "c006",
+      "item": "item_e_film",
+      "kind": "entity",
+      "panel": "problem",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "MAPbI3 precursor was spin-coated on glass and annealed on a hotplate at 100 °C or 150 °C for 10 min."
+      },
+      "text": "MAPbI3 film"
+    },
+    {
+      "claim": "c006b",
+      "item": "item_e_temp",
+      "kind": "entity",
+      "panel": "problem",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "annealed on a hotplate at 100 °C or 150 °C for 10 min"
+      },
+      "text": "Annealing 100 °C → 150 °C"
+    },
+    {
+      "claim": "c007",
+      "item": "item_e_cryst",
+      "kind": "entity",
+      "panel": "problem",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "Crystallinity was assessed by X-ray diffraction; the (110) peak intensity at 14.1° was used as the figure of merit."
+      },
+      "text": "Crystallinity (XRD)"
+    },
+    {
+      "claim": "c001",
+      "dashed": false,
+      "from": "e_temp",
+      "head": "open",
+      "item": "item_a_q",
+      "kind": "arrow",
+      "panel": "problem",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Question",
+        "quote": "We asked whether raising the annealing temperature from 100 °C to 150 °C improves the crystallinity of the spin-coated MAPbI3 films."
+      },
+      "text": "improves?",
+      "to": "e_cryst"
+    },
+    {
+      "claim": "c006",
+      "item": "item_m1",
+      "kind": "entity",
+      "panel": "method",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "MAPbI3 precursor was spin-coated on glass and annealed on a hotplate at 100 °C or 150 °C for 10 min."
+      },
+      "text": "Spin-coat MAPbI3 on glass"
+    },
+    {
+      "claim": "c006b",
+      "item": "item_m2",
+      "kind": "entity",
+      "panel": "method",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "annealed on a hotplate at 100 °C or 150 °C for 10 min"
+      },
+      "text": "Anneal 100 °C or 150 °C, 10 min"
+    },
+    {
+      "claim": "c007",
+      "item": "item_m3",
+      "kind": "entity",
+      "panel": "method",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "Crystallinity was assessed by X-ray diffraction; the (110) peak intensity at 14.1° was used as the figure of merit."
+      },
+      "text": "XRD (110) peak, 14.1°"
+    },
+    {
+      "claim": "c006b",
+      "dashed": false,
+      "from": "m1",
+      "head": "arrow",
+      "item": "item_a1",
+      "kind": "arrow",
+      "panel": "method",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "annealed on a hotplate at 100 °C or 150 °C for 10 min"
+      },
+      "text": "",
+      "to": "m2"
+    },
+    {
+      "claim": "c007",
+      "dashed": false,
+      "from": "m2",
+      "head": "arrow",
+      "item": "item_a2",
+      "kind": "arrow",
+      "panel": "method",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "Crystallinity was assessed by X-ray diffraction; the (110) peak intensity at 14.1° was used as the figure of merit."
+      },
+      "text": "",
+      "to": "m3"
+    },
+    {
+      "claim": "c007",
+      "item": "item_mn",
+      "kind": "text",
+      "panel": "method",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Method",
+        "quote": "Crystallinity was assessed by X-ray diffraction; the (110) peak intensity at 14.1° was used as the figure of merit."
+      },
+      "text": "XRD: (110) peak intensity at 14.1°"
+    },
+    {
+      "claim": "c100",
+      "item": "item_chart_bar0",
+      "kind": "value",
+      "panel": "result",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Results",
+        "quote": "The (110) peak intensity was 1250 counts for films annealed at 100 °C"
+      },
+      "text": "1250 counts at 100 °C",
+      "unit": "(110) peak intensity (counts)",
+      "value": 1250.0
+    },
+    {
+      "claim": "c150",
+      "item": "item_chart_bar1",
+      "kind": "value",
+      "panel": "result",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Results",
+        "quote": "and 3100 counts for films annealed at 150 °C (n = 3 films each)"
+      },
+      "text": "3100 counts at 150 °C",
+      "unit": "(110) peak intensity (counts)",
+      "value": 3100.0
+    },
+    {
+      "claim": "c002",
+      "item": "item_grain",
+      "kind": "text",
+      "panel": "result",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Results",
+        "quote": "Raising the temperature increased grain size from 210 nm to 480 nm."
+      },
+      "text": "Grain size 210 nm → 480 nm"
+    },
+    {
+      "claim": "c011",
+      "item": "item_con",
+      "kind": "text",
+      "panel": "conclusion",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Conclusion",
+        "quote": "Annealing at 150 °C improves the crystallinity of MAPbI3 films under these conditions."
+      },
+      "text": "Annealing at 150 °C improves the crystallinity of MAPbI3 films under these conditions."
+    },
+    {
+      "claim": "c012",
+      "item": "item_lim",
+      "kind": "text",
+      "panel": "conclusion",
+      "source": {
+        "confidence": "established",
+        "file": "notes.md",
+        "locator": "Conclusion",
+        "quote": "The optimal time has not been determined; all films were annealed for 10 min."
+      },
+      "text": "Limit: annealing time fixed at 10 min; the optimal time has not been determined."
+    }
+  ]
+}

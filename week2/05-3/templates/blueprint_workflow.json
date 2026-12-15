@@ -1,0 +1,32 @@
+{
+  "_template": "workflow figure: process steps with conditions. Replace every <...>. EXAMPLE ONLY.",
+  "case_id": "<case_id>",
+  "figure": {"width": 1800, "height": 1000, "language": "en", "title": {"text": "<process name and purpose>"}, "subtitle": {"text": "<materials · instruments · software versions>"}},
+  "layout": "2x2",
+  "panels": [
+    {"id": "problem", "stage": "problem", "title": {"text": "Research question"}, "items": [
+      {"item": "text", "id": "q", "role": "headline", "claim": "<claim id>", "at": [0, 0, 1, 0.5]}
+    ]},
+    {"id": "method", "stage": "method", "title": {"text": "Workflow"}, "items": [
+      {"item": "entity", "id": "w1", "claim": "<claim id>", "label": "<starting material>", "shape": "material", "at": [0.0, 0.2, 0.22, 0.3]},
+      {"item": "entity", "id": "w2", "claim": "<claim id>", "label": "<treatment>", "at": [0.28, 0.2, 0.22, 0.3]},
+      {"item": "entity", "id": "w3", "claim": "<claim id>", "label": "<measurement>", "shape": "device", "at": [0.56, 0.2, 0.22, 0.3]},
+      {"item": "entity", "id": "w4", "claim": "<claim id>", "label": "<analysis>", "at": [0.56, 0.62, 0.22, 0.3]},
+      {"item": "entity", "id": "w5", "claim": "<claim id>", "label": "<validation>", "at": [0.28, 0.62, 0.22, 0.3]},
+      {"item": "arrow", "id": "a1", "from": "w1", "to": "w2", "claim": "<claim id>", "label": "<condition>", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a2", "from": "w2", "to": "w3", "claim": "<claim id>", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a3", "from": "w3", "to": "w4", "claim": "<claim id>", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a4", "from": "w4", "to": "w5", "claim": "<claim id>", "head": "hypothetical", "at": [0, 0, 0, 0]}
+    ]},
+    {"id": "result", "stage": "result", "title": {"text": "Key result"}, "items": [
+      {"item": "chart", "id": "chart", "claim": "<quantity claim id>", "unit": "<unit>", "at": [0, 0.04, 0.6, 0.78],
+       "bars": [{"claim": "<quantity claim id>", "series": "S1", "label": "<A>"}, {"claim": "<quantity claim id>", "series": "S2", "label": "<B>"}, {"claim": "<quantity claim id>", "series": "S3", "label": "<C>"}], "caption": "<n, condition>"},
+      {"item": "legend", "id": "lg", "at": [0.02, 0.86, 0.6, 0.1], "entries": [{"label": "<A>", "series": "S1"}, {"label": "<B>", "series": "S2"}, {"label": "<C>", "series": "S3"}]},
+      {"item": "text", "id": "obs", "role": "note", "claim": "<observation claim id>", "at": [0.64, 0.2, 0.35, 0.5]}
+    ]},
+    {"id": "conclusion", "stage": "conclusion", "title": {"text": "Conclusion"}, "items": [
+      {"item": "text", "id": "con", "role": "headline", "claim": "<conclusion claim id>", "at": [0, 0.02, 1, 0.4]},
+      {"item": "text", "id": "lim", "role": "note", "claim": "<limit claim id>", "at": [0, 0.5, 1, 0.35]}
+    ]}
+  ]
+}

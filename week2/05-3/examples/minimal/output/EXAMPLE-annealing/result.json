@@ -1,0 +1,134 @@
+{
+  "case_id": "EXAMPLE-annealing",
+  "change_log": [
+    {
+      "detail": "16 items from 9 claims",
+      "step": "compose"
+    }
+  ],
+  "export": {
+    "canvas_mm": [
+      476,
+      265
+    ],
+    "canvas_px": [
+      1800,
+      1000
+    ],
+    "colour_mode": "RGB",
+    "dpi": 300,
+    "font_family": "Noto Sans CJK SC",
+    "font_files": {
+      "regular": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    },
+    "renderer": "cairosvg 2.9.1"
+  },
+  "generated_at": "2026-12-15T14:52:39+00:00",
+  "output_contract": {
+    "editable_source": "path",
+    "exports": [
+      "png",
+      "pdf"
+    ],
+    "provenance": "file",
+    "status": "success|partial|failed",
+    "uncertainty": []
+  },
+  "outputs": {
+    "checks": "checks.json",
+    "editable_source": "graphical_abstract.svg",
+    "pdf": "graphical_abstract.pdf",
+    "png": "graphical_abstract.png",
+    "provenance": "provenance.json"
+  },
+  "sources": [
+    {
+      "file": "notes.md",
+      "item": "item_q",
+      "locator": "Question"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_e_film",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_e_temp",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_e_cryst",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_a_q",
+      "locator": "Question"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_m1",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_m2",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_m3",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_a1",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_a2",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_mn",
+      "locator": "Method"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_chart_bar0",
+      "locator": "Results"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_chart_bar1",
+      "locator": "Results"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_grain",
+      "locator": "Results"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_con",
+      "locator": "Conclusion"
+    },
+    {
+      "file": "notes.md",
+      "item": "item_lim",
+      "locator": "Conclusion"
+    }
+  ],
+  "status": "success",
+  "status_reason": "all checks passed",
+  "tool": {
+    "blueprint_sha256": "b47aa903015b2e14be975575b3c36dc42c1d860fde5b2a4e1cacb606c207d3a6",
+    "name": "ga_compose.py",
+    "version": "1.0.0"
+  },
+  "uncertainty": []
+}

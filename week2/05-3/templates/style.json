@@ -1,0 +1,21 @@
+{
+  "_comment": "Style tokens for graphical abstracts. Colours: Okabe-Ito colour-blind-safe set + neutral tones. All sizes in px at 96 dpi.",
+  "canvas": {"width": 1800, "height": 1000, "margin": 40, "title_band": 86, "footer_band": 28, "panel_gap": 22, "panel_pad": 18, "panel_header": 40},
+  "type_scale": {"title": 28, "subtitle": 15, "panel_title": 18, "headline": 16, "label": 14, "note": 13, "arrow": 12, "axis": 10, "min": 9, "line_height": 1.3},
+  "fonts": {
+    "preferred": ["Noto Sans CJK SC", "Noto Sans", "Source Han Sans SC", "WenQuanYi Micro Hei", "DejaVu Sans", "Arial"],
+    "weights": {"regular": ["Regular", "Book", "Normal"], "bold": ["Bold", "SemiBold", "Medium"]}
+  },
+  "colours": {
+    "series": {"S1": "#0072B2", "S2": "#D55E00", "S3": "#009E73", "S4": "#CC79A7", "S5": "#E69F00", "S6": "#56B4E9"},
+    "neutral": {"fill": "#F5F7FA", "border": "#323F4B", "muted": "#52606D", "rule": "#D9E2EC", "bg": "#FFFFFF"},
+    "stages": {"problem": "#0072B2", "method": "#009E73", "result": "#D55E00", "conclusion": "#CC79A7"}
+  },
+  "stages": ["problem", "method", "result", "conclusion"],
+  "stage_labels": {
+    "zh": {"problem": "研究问题", "method": "方法路线", "result": "核心结果", "conclusion": "结论"},
+    "en": {"problem": "Research question", "method": "Methods", "result": "Key results", "conclusion": "Conclusion"}
+  },
+  "arrow_heads": {"activate": "arrow", "inhibit": "inhibit", "bind": "diamond", "hypothetical": "open"},
+  "export": {"dpi": 300, "formats": ["svg", "png", "pdf"]}
+}
