@@ -1,0 +1,25 @@
+{
+  "_comment": "Layout rules for graphical abstracts. Units are CSS px at 96 dpi (1800 px = 476 mm wide; scale at export).",
+  "canvas_default": {"width": 1800, "height": 1000},
+  "margin": 40,
+  "title_band_height": 84,
+  "panel_header_height": 40,
+  "panel_gap": 22,
+  "panel_padding": 18,
+  "font": {
+    "title": 28,
+    "subtitle": 15,
+    "panel_title": 18,
+    "headline": 16,
+    "label": 14,
+    "note": 13,
+    "relation": 12,
+    "caption": 12,
+    "axis": 10
+  },
+  "min_font_size": 9,
+  "reading_order": ["problem", "method", "result", "conclusion"],
+  "reading_order_rule": "Panels are numbered 1-4 in reading order; place them left-to-right, top-to-bottom. Keep >= 18 px inner padding and >= 22 px between panels.",
+  "fonts": ["Noto Sans CJK SC", "Noto Sans", "Source Han Sans SC", "WenQuanYi Micro Hei", "DejaVu Sans", "Arial"],
+  "export": {"dpi": 300, "formats": ["svg", "png", "pdf"], "color_mode": "RGB", "png_background": "#ffffff"}
+}

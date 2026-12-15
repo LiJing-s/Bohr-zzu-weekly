@@ -1,0 +1,12 @@
+{
+  "case_id": "EXAMPLE-synthetic-case",
+  "_notice": "SYNTHETIC EXAMPLE for interface demonstration only. Not an official test case and not a prepared answer.",
+  "task": "Draw a one-page graphical abstract (problem -> method -> result -> conclusion) from materials/notes.md; export an editable SVG plus PNG/PDF; every element must cite its source sentence.",
+  "output_contract": {
+    "editable_source": "path to layered SVG",
+    "exports": ["png", "pdf"],
+    "provenance": "element -> source mapping",
+    "status": "success | partial | failed",
+    "uncertainty": "list"
+  }
+}

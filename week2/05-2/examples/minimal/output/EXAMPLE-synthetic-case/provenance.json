@@ -1,0 +1,324 @@
+{
+  "case_id": "EXAMPLE-synthetic-case",
+  "elements": [
+    {
+      "element_id": "t_q",
+      "evidence_status": "established",
+      "geometry": {
+        "lines": 1,
+        "w": 780,
+        "x": 58.0,
+        "y": 148.0
+      },
+      "kind": "text",
+      "label": "Does compound A reduce proliferation of X-1 cells compared with vehicle?",
+      "locator": "Question",
+      "panel": "p_problem",
+      "quote": "We asked whether compound A reduces proliferation of the model cell line X-1 compared with vehicle.",
+      "source_file": "materials/notes.md",
+      "stage": "problem"
+    },
+    {
+      "element_id": "e_cells",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 120,
+        "shape": "cell",
+        "w": 150,
+        "x": 118.0,
+        "y": 258.0
+      },
+      "kind": "entity",
+      "label": "X-1 cells",
+      "locator": "Question",
+      "panel": "p_problem",
+      "quote": "the model cell line X-1",
+      "source_file": "materials/notes.md",
+      "stage": "problem"
+    },
+    {
+      "element_id": "e_comp",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 80,
+        "shape": "material",
+        "w": 140,
+        "x": 388.0,
+        "y": 278.0
+      },
+      "kind": "entity",
+      "label": "Compound A",
+      "locator": "Method",
+      "panel": "p_problem",
+      "quote": "treated for 48 h with compound A (10 uM)",
+      "source_file": "materials/notes.md",
+      "stage": "problem"
+    },
+    {
+      "element_id": "e_via",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 80,
+        "shape": "rounded_box",
+        "w": 160,
+        "x": 658.0,
+        "y": 278.0
+      },
+      "kind": "entity",
+      "label": "Viability",
+      "locator": "Method",
+      "panel": "p_problem",
+      "quote": "viability was read by an MTT assay",
+      "source_file": "materials/notes.md",
+      "stage": "problem"
+    },
+    {
+      "element_id": "r_act",
+      "evidence_status": "established",
+      "geometry": {
+        "dashed": false,
+        "from": "e_comp",
+        "head": "inhibit",
+        "to": "e_cells"
+      },
+      "kind": "relation",
+      "label": "48 h",
+      "locator": "Method",
+      "panel": "p_problem",
+      "quote": "treated for 48 h with compound A",
+      "source_file": "materials/notes.md",
+      "stage": "problem"
+    },
+    {
+      "element_id": "r_read",
+      "evidence_status": "established",
+      "geometry": {
+        "dashed": false,
+        "from": "e_cells",
+        "head": "arrow",
+        "to": "e_via"
+      },
+      "kind": "relation",
+      "label": "MTT",
+      "locator": "Method",
+      "panel": "p_problem",
+      "quote": "viability was read by an MTT assay",
+      "source_file": "materials/notes.md",
+      "stage": "problem"
+    },
+    {
+      "element_id": "e_s1",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 70,
+        "shape": "rounded_box",
+        "w": 170,
+        "x": 949.0,
+        "y": 218.0
+      },
+      "kind": "entity",
+      "label": "Seed X-1 cells",
+      "locator": "Method",
+      "panel": "p_method",
+      "quote": "X-1 cells were treated",
+      "source_file": "materials/notes.md",
+      "stage": "method"
+    },
+    {
+      "element_id": "e_s2",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 70,
+        "shape": "rounded_box",
+        "w": 200,
+        "x": 1229.0,
+        "y": 218.0
+      },
+      "kind": "entity",
+      "label": "Compound A 10 uM or vehicle, 48 h",
+      "locator": "Method",
+      "panel": "p_method",
+      "quote": "treated for 48 h with compound A (10 uM) or vehicle",
+      "source_file": "materials/notes.md",
+      "stage": "method"
+    },
+    {
+      "element_id": "e_s3",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 70,
+        "shape": "device",
+        "w": 170,
+        "x": 1539.0,
+        "y": 218.0
+      },
+      "kind": "entity",
+      "label": "MTT readout",
+      "locator": "Method",
+      "panel": "p_method",
+      "quote": "viability was read by an MTT assay",
+      "source_file": "materials/notes.md",
+      "stage": "method"
+    },
+    {
+      "element_id": "r_1",
+      "evidence_status": "established",
+      "geometry": {
+        "dashed": false,
+        "from": "e_s1",
+        "head": "arrow",
+        "to": "e_s2"
+      },
+      "kind": "relation",
+      "label": "",
+      "locator": "Method",
+      "panel": "p_method",
+      "quote": "X-1 cells were treated for 48 h",
+      "source_file": "materials/notes.md",
+      "stage": "method"
+    },
+    {
+      "element_id": "r_2",
+      "evidence_status": "established",
+      "geometry": {
+        "dashed": false,
+        "from": "e_s2",
+        "head": "arrow",
+        "to": "e_s3"
+      },
+      "kind": "relation",
+      "label": "",
+      "locator": "Method",
+      "panel": "p_method",
+      "quote": "then viability was read",
+      "source_file": "materials/notes.md",
+      "stage": "method"
+    },
+    {
+      "element_id": "t_n",
+      "evidence_status": "established",
+      "geometry": {
+        "lines": 1,
+        "w": 760,
+        "x": 949.0,
+        "y": 338.0
+      },
+      "kind": "text",
+      "label": "n = 3 wells per condition; mean viability reported relative to vehicle.",
+      "locator": "Results",
+      "panel": "p_method",
+      "quote": "n = 3 wells",
+      "source_file": "materials/notes.md",
+      "stage": "method"
+    },
+    {
+      "element_id": "d_via.value[0][0]",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 81.48,
+        "w": 68.0,
+        "x": 180.0,
+        "y": 729.52
+      },
+      "kind": "data_value",
+      "label": "Compound A",
+      "locator": "Results",
+      "panel": "p_result",
+      "quote": "Mean viability relative to vehicle was 0.42 for compound A (n = 3 wells)",
+      "source_file": "materials/notes.md",
+      "stage": "result",
+      "unit": "viability (rel. to vehicle)",
+      "value": 0.42
+    },
+    {
+      "element_id": "d_via.value[1][0]",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 194.0,
+        "w": 68.0,
+        "x": 382.0,
+        "y": 617.0
+      },
+      "kind": "data_value",
+      "label": "Vehicle",
+      "locator": "Results",
+      "panel": "p_result",
+      "quote": "and 1.00 for vehicle (n = 3 wells)",
+      "source_file": "materials/notes.md",
+      "stage": "result",
+      "unit": "viability (rel. to vehicle)",
+      "value": 1.0
+    },
+    {
+      "element_id": "d_via",
+      "evidence_status": "established",
+      "geometry": {
+        "channel": "length",
+        "h": 250,
+        "kind": "bar",
+        "w": 460,
+        "x": 68.0,
+        "y": 595.0
+      },
+      "kind": "data",
+      "label": "Mean of n = 3 wells, relative to vehicle (synthetic data)",
+      "locator": "Results",
+      "panel": "p_result",
+      "quote": "Mean viability relative to vehicle",
+      "source_file": "materials/notes.md",
+      "stage": "result"
+    },
+    {
+      "element_id": "e_obs",
+      "evidence_status": "established",
+      "geometry": {
+        "h": 90,
+        "shape": "rounded_box",
+        "w": 250,
+        "x": 598.0,
+        "y": 655.0
+      },
+      "kind": "entity",
+      "label": "Viability falls to 0.42 of vehicle",
+      "locator": "Results",
+      "panel": "p_result",
+      "quote": "was 0.42 for compound A",
+      "source_file": "materials/notes.md",
+      "stage": "result"
+    },
+    {
+      "element_id": "t_c",
+      "evidence_status": "established",
+      "geometry": {
+        "lines": 1,
+        "w": 780,
+        "x": 929.0,
+        "y": 595.0
+      },
+      "kind": "text",
+      "label": "Compound A lowered X-1 viability under these conditions.",
+      "locator": "Conclusion",
+      "panel": "p_conclusion",
+      "quote": "Compound A lowered X-1 viability under these conditions",
+      "source_file": "materials/notes.md",
+      "stage": "conclusion"
+    },
+    {
+      "element_id": "t_lim",
+      "evidence_status": "established",
+      "geometry": {
+        "lines": 1,
+        "w": 780,
+        "x": 929.0,
+        "y": 705.0
+      },
+      "kind": "text",
+      "label": "Limit: the effect has not been tested in other cell lines.",
+      "locator": "Conclusion",
+      "panel": "p_conclusion",
+      "quote": "the effect has not been tested in other cell lines",
+      "source_file": "materials/notes.md",
+      "stage": "conclusion"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_template": "flowchart — process / workflow figure (sample prep → measurement → analysis). Replace every <...>. EXAMPLE ONLY.",
+  "case_id": "<case_id>",
+  "canvas": {"width": 1800, "height": 1000, "language": "en", "title": "<process name and purpose>", "subtitle": "<material / instrument / software versions>"},
+  "grid": {"cols": 2, "rows": 2},
+  "panels": [
+    {
+      "id": "p_problem", "stage": "problem", "slot": [0, 0], "title": "Research question",
+      "elements": [
+        {"id": "t_q", "type": "text", "role": "headline", "x": 0, "y": 0, "w": 780, "h": 80, "text": "<question>", "source": {"file": "<paper.pdf>", "locator": "<...>", "quote": "<verbatim>"}}
+      ]
+    },
+    {
+      "id": "p_method", "stage": "method", "slot": [1, 0], "title": "Workflow",
+      "elements": [
+        {"id": "e_m1", "type": "entity", "shape": "material", "x": 0, "y": 60, "w": 140, "h": 70, "label": "<starting material>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "e_m2", "type": "entity", "shape": "rounded_box", "x": 230, "y": 60, "w": 150, "h": 70, "label": "<treatment>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "e_m3", "type": "entity", "shape": "device", "x": 470, "y": 60, "w": 150, "h": 70, "label": "<measurement>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "e_m4", "type": "entity", "shape": "rounded_box", "x": 230, "y": 190, "w": 150, "h": 70, "label": "<analysis>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "r_1", "type": "relation", "from": "e_m1", "to": "e_m2", "head": "arrow", "label": "<condition>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "r_2", "type": "relation", "from": "e_m2", "to": "e_m3", "head": "arrow", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "r_3", "type": "relation", "from": "e_m3", "to": "e_m4", "head": "arrow", "waypoints": [[545, 225]], "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}}
+      ]
+    },
+    {
+      "id": "p_result", "stage": "result", "slot": [0, 1], "title": "Key results",
+      "elements": [
+        {"id": "d_main", "type": "data", "kind": "grouped_bar", "x": 0, "y": 10, "w": 420, "h": 220, "unit": "<unit>", "encoding": {"channel": "length", "field": "value"},
+         "values": [{"label": "<group>", "series": [{"label": "<series A>", "value": <number>, "fill": "palette:C1", "source": {"file": "<data>", "locator": "<...>", "quote": "<verbatim with the number>"}}, {"label": "<series B>", "value": <number>, "fill": "palette:C2", "source": {"file": "<data>", "locator": "<...>", "quote": "<verbatim with the number>"}}]}],
+         "caption": "<n, condition>", "source": {"file": "<data>", "locator": "<...>", "quote": "<verbatim>"}}
+        }
+      ]
+    },
+    {
+      "id": "p_conclusion", "stage": "conclusion", "slot": [1, 1], "title": "Conclusion",
+      "elements": [
+        {"id": "t_c", "type": "text", "role": "headline", "x": 0, "y": 0, "w": 780, "h": 120, "text": "<supported conclusion>", "source": {"file": "<paper.pdf>", "locator": "<discussion>", "quote": "<verbatim>"}}
+      ]
+    }
+  ]
+}

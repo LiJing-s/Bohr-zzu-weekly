@@ -1,0 +1,151 @@
+{
+  "case_id": "EXAMPLE-synthetic-case",
+  "case_meta": {
+    "case_id": "EXAMPLE-synthetic-case",
+    "task": "Draw a one-page graphical abstract (problem -> method -> result -> conclusion) from materials/notes.md; export an editable SVG plus PNG/PDF; every element must cite its source sentence."
+  },
+  "change_log": [
+    {
+      "detail": "rendered 18 elements from spec spec.json",
+      "step": "build"
+    }
+  ],
+  "export": {
+    "canvas_mm": [
+      476,
+      265
+    ],
+    "canvas_px": [
+      1800,
+      1000
+    ],
+    "color_mode": "RGB",
+    "dpi": 300,
+    "font_stack": [
+      "Noto Sans CJK SC",
+      "Noto Sans",
+      "DejaVu Sans",
+      "Arial"
+    ],
+    "fonts_embedded_in": "pdf (cairo embeds)",
+    "renderer": "cairosvg 2.9.1"
+  },
+  "generated_at": "2026-12-15T13:41:15+00:00",
+  "output_contract": {
+    "editable_source": "path to layered SVG",
+    "exports": [
+      "png",
+      "pdf"
+    ],
+    "provenance": "element -> source mapping",
+    "status": "success | partial | failed",
+    "uncertainty": "list"
+  },
+  "outputs": {
+    "checks": "checks.json",
+    "editable_source": "graphical_abstract.svg",
+    "export_pdf": "graphical_abstract.pdf",
+    "export_png": "graphical_abstract.png",
+    "provenance": "provenance.json"
+  },
+  "sources": [
+    {
+      "element_id": "t_q",
+      "file": "materials/notes.md",
+      "locator": "Question"
+    },
+    {
+      "element_id": "e_cells",
+      "file": "materials/notes.md",
+      "locator": "Question"
+    },
+    {
+      "element_id": "e_comp",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "e_via",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "r_act",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "r_read",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "e_s1",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "e_s2",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "e_s3",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "r_1",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "r_2",
+      "file": "materials/notes.md",
+      "locator": "Method"
+    },
+    {
+      "element_id": "t_n",
+      "file": "materials/notes.md",
+      "locator": "Results"
+    },
+    {
+      "element_id": "d_via.value[0][0]",
+      "file": "materials/notes.md",
+      "locator": "Results"
+    },
+    {
+      "element_id": "d_via.value[1][0]",
+      "file": "materials/notes.md",
+      "locator": "Results"
+    },
+    {
+      "element_id": "d_via",
+      "file": "materials/notes.md",
+      "locator": "Results"
+    },
+    {
+      "element_id": "e_obs",
+      "file": "materials/notes.md",
+      "locator": "Results"
+    },
+    {
+      "element_id": "t_c",
+      "file": "materials/notes.md",
+      "locator": "Conclusion"
+    },
+    {
+      "element_id": "t_lim",
+      "file": "materials/notes.md",
+      "locator": "Conclusion"
+    }
+  ],
+  "status": "success",
+  "status_reason": "all checks passed",
+  "tool": {
+    "name": "ga_build.py",
+    "sha256_spec": "2faf1f9e78fdc054d5c2bf0525b58276c8b964d7aa4fef592c7ceaadea166a41",
+    "version": "1.0.0"
+  },
+  "uncertainty": []
+}

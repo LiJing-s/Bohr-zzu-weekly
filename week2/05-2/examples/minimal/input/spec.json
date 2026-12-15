@@ -1,0 +1,51 @@
+{
+  "_notice": "EXAMPLE spec for the synthetic minimal case. It demonstrates the interface only; the numbers come from examples/minimal/input/materials/notes.md, which is invented data.",
+  "case_id": "EXAMPLE-synthetic-case",
+  "canvas": {"width": 1800, "height": 1000, "language": "en", "title": "Compound A lowers viability of X-1 cells (synthetic example)", "subtitle": "X-1 cells · 48 h treatment · MTT assay · n = 3 wells per condition", "footer": "SYNTHETIC EXAMPLE — generated from examples/minimal/input/spec.json"},
+  "grid": {"cols": 2, "rows": 2},
+  "panels": [
+    {
+      "id": "p_problem", "stage": "problem", "slot": [0, 0], "title": "Research question",
+      "elements": [
+        {"id": "t_q", "type": "text", "role": "headline", "x": 0, "y": 0, "w": 780, "h": 70, "text": "Does compound A reduce proliferation of X-1 cells compared with vehicle?", "source": {"file": "materials/notes.md", "locator": "Question", "quote": "We asked whether compound A reduces proliferation of the model cell line X-1 compared with vehicle."}},
+        {"id": "e_cells", "type": "entity", "shape": "cell", "x": 60, "y": 110, "w": 150, "h": 120, "label": "X-1 cells", "fill": "palette:T1", "stroke": "palette:C1", "source": {"file": "materials/notes.md", "locator": "Question", "quote": "the model cell line X-1"}},
+        {"id": "e_comp", "type": "entity", "shape": "material", "x": 330, "y": 130, "w": 140, "h": 80, "label": "Compound A", "fill": "palette:T1", "stroke": "palette:C2", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "treated for 48 h with compound A (10 uM)"}},
+        {"id": "e_via", "type": "entity", "shape": "rounded_box", "x": 600, "y": 130, "w": 160, "h": 80, "label": "Viability", "fill": "palette:T1", "stroke": "palette:C3", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "viability was read by an MTT assay"}},
+        {"id": "r_act", "type": "relation", "from": "e_comp", "to": "e_cells", "head": "inhibit", "label": "48 h", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "treated for 48 h with compound A"}},
+        {"id": "r_read", "type": "relation", "from": "e_cells", "to": "e_via", "head": "arrow", "waypoints": [[135, 290], [680, 290]], "label": "MTT", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "viability was read by an MTT assay"}}
+      ]
+    },
+    {
+      "id": "p_method", "stage": "method", "slot": [1, 0], "title": "Method",
+      "elements": [
+        {"id": "e_s1", "type": "entity", "shape": "rounded_box", "x": 20, "y": 70, "w": 170, "h": 70, "label": "Seed X-1 cells", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "X-1 cells were treated"}},
+        {"id": "e_s2", "type": "entity", "shape": "rounded_box", "x": 300, "y": 70, "w": 200, "h": 70, "label": "Compound A 10 uM or vehicle, 48 h", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "treated for 48 h with compound A (10 uM) or vehicle"}},
+        {"id": "e_s3", "type": "entity", "shape": "device", "x": 610, "y": 70, "w": 170, "h": 70, "label": "MTT readout", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "viability was read by an MTT assay"}},
+        {"id": "r_1", "type": "relation", "from": "e_s1", "to": "e_s2", "head": "arrow", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "X-1 cells were treated for 48 h"}},
+        {"id": "r_2", "type": "relation", "from": "e_s2", "to": "e_s3", "head": "arrow", "source": {"file": "materials/notes.md", "locator": "Method", "quote": "then viability was read"}},
+        {"id": "t_n", "type": "text", "role": "note", "x": 20, "y": 190, "w": 760, "h": 60, "text": "n = 3 wells per condition; mean viability reported relative to vehicle.", "source": {"file": "materials/notes.md", "locator": "Results", "quote": "n = 3 wells"}}
+      ]
+    },
+    {
+      "id": "p_result", "stage": "result", "slot": [0, 1], "title": "Key result",
+      "elements": [
+        {"id": "d_via", "type": "data", "kind": "bar", "x": 10, "y": 10, "w": 460, "h": 250, "unit": "viability (rel. to vehicle)", "encoding": {"channel": "length", "field": "value"},
+         "legend": [{"label": "Compound A", "fill": "palette:C2"}, {"label": "Vehicle", "fill": "palette:T3"}],
+         "values": [
+           {"label": "Compound A", "value": 0.42, "fill": "palette:C2", "source": {"file": "materials/notes.md", "locator": "Results", "quote": "Mean viability relative to vehicle was 0.42 for compound A (n = 3 wells)"}},
+           {"label": "Vehicle", "value": 1.00, "fill": "palette:T3", "source": {"file": "materials/notes.md", "locator": "Results", "quote": "and 1.00 for vehicle (n = 3 wells)"}}
+         ],
+         "caption": "Mean of n = 3 wells, relative to vehicle (synthetic data)",
+         "source": {"file": "materials/notes.md", "locator": "Results", "quote": "Mean viability relative to vehicle"}},
+        {"id": "e_obs", "type": "entity", "shape": "rounded_box", "x": 540, "y": 70, "w": 250, "h": 90, "label": "Viability falls to 0.42 of vehicle", "fill": "palette:T1", "stroke": "palette:C2", "source": {"file": "materials/notes.md", "locator": "Results", "quote": "was 0.42 for compound A"}}
+      ]
+    },
+    {
+      "id": "p_conclusion", "stage": "conclusion", "slot": [1, 1], "title": "Conclusion",
+      "elements": [
+        {"id": "t_c", "type": "text", "role": "headline", "x": 0, "y": 10, "w": 780, "h": 90, "text": "Compound A lowered X-1 viability under these conditions.", "source": {"file": "materials/notes.md", "locator": "Conclusion", "quote": "Compound A lowered X-1 viability under these conditions"}},
+        {"id": "t_lim", "type": "text", "role": "note", "x": 0, "y": 120, "w": 780, "h": 80, "text": "Limit: the effect has not been tested in other cell lines.", "source": {"file": "materials/notes.md", "locator": "Conclusion", "quote": "the effect has not been tested in other cell lines"}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1000" viewBox="0 0 1800 1000" font-family="Noto Sans CJK SC, Noto Sans, DejaVu Sans, Arial">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker>
+<marker id="inhibit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><rect x="7" y="0" width="3" height="10" fill="context-stroke"/></marker>
+<marker id="diamond" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,5 L5,0 L10,5 L5,10 z" fill="context-stroke"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="1000" fill="#ffffff" stroke="none" stroke-width="1" rx="0"/>
+<g id="layer_title">
+<text x="40.0" y="52.0" font-size="28" fill="#1f2933" font-weight="bold" text-anchor="start" class="ga-title" xml:space="preserve">Compound A lowers viability of X-1 cells (synthetic example)</text>
+<text x="40.0" y="73.0" font-size="15" fill="#52606d" font-weight="normal" text-anchor="start" class="ga-subtitle" xml:space="preserve">X-1 cells · 48 h treatment · MTT assay · n = 3 wells per condition</text>
+<rect x="1670.79" y="28.0" width="89.21" height="24" fill="#CC79A7" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="ga-stage-chip"/>
+<text x="1715.4" y="45.0" font-size="13" fill="#CC79A7" font-weight="bold" text-anchor="middle" class="ga-stage-chip" xml:space="preserve">Conclusion</text>
+<rect x="1572.4099999999999" y="28.0" width="90.38" height="24" fill="#D55E00" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="ga-stage-chip"/>
+<text x="1617.6" y="45.0" font-size="13" fill="#D55E00" font-weight="bold" text-anchor="middle" class="ga-stage-chip" xml:space="preserve">Key results</text>
+<rect x="1493.6599999999999" y="28.0" width="70.75" height="24" fill="#009E73" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="ga-stage-chip"/>
+<text x="1529.0" y="45.0" font-size="13" fill="#009E73" font-weight="bold" text-anchor="middle" class="ga-stage-chip" xml:space="preserve">Methods</text>
+<rect x="1352.3799999999999" y="28.0" width="133.28" height="24" fill="#0072B2" stroke="none" stroke-width="1" rx="12" opacity="0.15" class="ga-stage-chip"/>
+<text x="1419.0" y="45.0" font-size="13" fill="#0072B2" font-weight="bold" text-anchor="middle" class="ga-stage-chip" xml:space="preserve">Research question</text>
+</g>
+<g id="layer_footer">
+<text x="40.0" y="980.0" font-size="11" fill="#7b8794" font-weight="normal" text-anchor="start" class="ga-footer" xml:space="preserve">SYNTHETIC EXAMPLE — generated from examples/minimal/input/spec.json</text>
+<text x="1760.0" y="980.0" font-size="11" fill="#7b8794" font-weight="normal" text-anchor="end" class="ga-footer" xml:space="preserve">1800×1000 px · 476×265 mm</text>
+</g>
+<g id="layer_panels">
+<g id="panel_p_problem" data-stage="problem" data-title="Research question">
+<rect x="40.0" y="100.0" width="849.0" height="415.0" fill="#ffffff" stroke="#d9e2ec" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="40.0" y="100.0" width="6" height="415.0" fill="#0072B2" stroke="none" stroke-width="1" rx="3" class="panel-stage-bar"/>
+<text x="58.0" y="127.2" font-size="18" fill="#1f2933" font-weight="bold" text-anchor="start" class="panel-title" xml:space="preserve">Research question</text>
+<text x="875.0" y="127.2" font-size="12" fill="#0072B2" font-weight="bold" text-anchor="end" class="panel-stage" xml:space="preserve">1 · Research question</text>
+<path d="M52.0,140.0 L877.0,140.0" stroke="#e4e7eb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_p_problem_body">
+<g id="el_t_q" data-role="headline">
+<text x="58.0" y="164.0" font-size="16" fill="#323f4b" font-weight="bold" text-anchor="start" class="text-headline" xml:space="preserve">Does compound A reduce proliferation of X-1 cells compared with vehicle?</text>
+</g>
+<g id="el_e_cells" data-source-file="materials/notes.md" data-locator="Question">
+<ellipse cx="193.0" cy="318.0" rx="75.0" ry="60.0" fill="#F5F7FA" stroke="#0072B2" stroke-width="1.4" class="entity"/>
+<ellipse cx="181.0" cy="318.0" rx="24.0" ry="24.0" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.35" class="entity-nucleus"/>
+<text x="193.0" y="322.9" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">X-1 cells</text>
+</g>
+<g id="el_e_comp" data-source-file="materials/notes.md" data-locator="Method">
+<polygon points="423.0,278.0 493.0,278.0 528.0,318.0 493.0,358.0 423.0,358.0 388.0,318.0" fill="#F5F7FA" stroke="#D55E00" stroke-width="1.4" class="entity"/>
+<text x="458.0" y="322.9" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">Compound A</text>
+</g>
+<g id="el_e_via" data-source-file="materials/notes.md" data-locator="Method">
+<rect x="658.0" y="278.0" width="160" height="80" fill="#F5F7FA" stroke="#009E73" stroke-width="1.4" rx="8" class="entity"/>
+<text x="738.0" y="322.9" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">Viability</text>
+</g>
+<g id="el_r_act" data-from="e_comp" data-to="e_cells" data-head="inhibit" data-evidence="established">
+<path d="M388.0,318.0 L268.0,318.0" stroke="#323f4b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#inhibit)" class="relation"/>
+<rect x="311.18" y="306.6" width="33.64" height="15.0" fill="#ffffff" stroke="none" stroke-width="1" rx="4" opacity="0.9" class="relation-label-bg"/>
+<text x="328.0" y="318.0" font-size="12" fill="#323f4b" font-weight="normal" text-anchor="middle" class="relation-label" xml:space="preserve">48 h</text>
+</g>
+<g id="el_r_read" data-from="e_cells" data-to="e_via" data-head="arrow" data-evidence="established">
+<path d="M193.0,378.0 L193.0,438.0 L738.0,438.0 L738.0,358.0" stroke="#323f4b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" class="relation"/>
+<rect x="720.76" y="426.6" width="34.480000000000004" height="15.0" fill="#ffffff" stroke="none" stroke-width="1" rx="4" opacity="0.9" class="relation-label-bg"/>
+<text x="738.0" y="438.0" font-size="12" fill="#323f4b" font-weight="normal" text-anchor="middle" class="relation-label" xml:space="preserve">MTT</text>
+</g>
+</g>
+</g>
+<g id="panel_p_method" data-stage="method" data-title="Method">
+<rect x="911.0" y="100.0" width="849.0" height="415.0" fill="#ffffff" stroke="#d9e2ec" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="911.0" y="100.0" width="6" height="415.0" fill="#009E73" stroke="none" stroke-width="1" rx="3" class="panel-stage-bar"/>
+<text x="929.0" y="127.2" font-size="18" fill="#1f2933" font-weight="bold" text-anchor="start" class="panel-title" xml:space="preserve">Method</text>
+<text x="1746.0" y="127.2" font-size="12" fill="#009E73" font-weight="bold" text-anchor="end" class="panel-stage" xml:space="preserve">2 · Methods</text>
+<path d="M923.0,140.0 L1748.0,140.0" stroke="#e4e7eb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_p_method_body">
+<g id="el_e_s1" data-source-file="materials/notes.md" data-locator="Method">
+<rect x="949.0" y="218.0" width="170" height="70" fill="#f5f7fa" stroke="#323f4b" stroke-width="1.4" rx="8" class="entity"/>
+<text x="1034.0" y="257.9" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">Seed X-1 cells</text>
+</g>
+<g id="el_e_s2" data-source-file="materials/notes.md" data-locator="Method">
+<rect x="1229.0" y="218.0" width="200" height="70" fill="#f5f7fa" stroke="#323f4b" stroke-width="1.4" rx="8" class="entity"/>
+<text x="1329.0" y="249.5" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">Compound A 10 uM or vehicle</text>
+<text x="1329.0" y="267.0" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">, 48 h</text>
+</g>
+<g id="el_e_s3" data-source-file="materials/notes.md" data-locator="Method">
+<rect x="1539.0" y="218.0" width="170" height="70" fill="#f5f7fa" stroke="#323f4b" stroke-width="1.4" rx="0" class="entity"/>
+<rect x="1564.5" y="239.0" width="118.99999999999999" height="28.0" fill="#ffffff" stroke="#323f4b" stroke-width="1" rx="0" class="entity-inner"/>
+<text x="1624.0" y="257.9" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">MTT readout</text>
+</g>
+<g id="el_r_1" data-from="e_s1" data-to="e_s2" data-head="arrow" data-evidence="established">
+<path d="M1119.0,253.0 L1229.0,253.0" stroke="#323f4b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" class="relation"/>
+</g>
+<g id="el_r_2" data-from="e_s2" data-to="e_s3" data-head="arrow" data-evidence="established">
+<path d="M1429.0,253.0 L1539.0,253.0" stroke="#323f4b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" class="relation"/>
+</g>
+<g id="el_t_n" data-role="note">
+<text x="949.0" y="351.0" font-size="13" fill="#323f4b" font-weight="normal" text-anchor="start" class="text-note" xml:space="preserve">n = 3 wells per condition; mean viability reported relative to vehicle.</text>
+</g>
+</g>
+</g>
+<g id="panel_p_result" data-stage="result" data-title="Key result">
+<rect x="40.0" y="537.0" width="849.0" height="415.0" fill="#ffffff" stroke="#d9e2ec" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="40.0" y="537.0" width="6" height="415.0" fill="#D55E00" stroke="none" stroke-width="1" rx="3" class="panel-stage-bar"/>
+<text x="58.0" y="564.2" font-size="18" fill="#1f2933" font-weight="bold" text-anchor="start" class="panel-title" xml:space="preserve">Key result</text>
+<text x="875.0" y="564.2" font-size="12" fill="#D55E00" font-weight="bold" text-anchor="end" class="panel-stage" xml:space="preserve">3 · Key results</text>
+<path d="M52.0,577.0 L877.0,577.0" stroke="#e4e7eb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_p_result_body">
+<g id="el_d_via" data-kind="bar" data-channel="length" data-unit="viability (rel. to vehicle)">
+<path d="M114.0,617.0 L114.0,811.0" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis"/>
+<path d="M114.0,811.0 L518.0,811.0" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis"/>
+<path d="M110.0,811.0 L114.0,811.0" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis-tick"/>
+<text x="108.0" y="815.0" font-size="10" fill="#52606d" font-weight="normal" text-anchor="end" class="axis-tick-label" xml:space="preserve">0</text>
+<path d="M110.0,762.5 L114.0,762.5" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis-tick"/>
+<text x="108.0" y="766.5" font-size="10" fill="#52606d" font-weight="normal" text-anchor="end" class="axis-tick-label" xml:space="preserve">0.25</text>
+<path d="M110.0,714.0 L114.0,714.0" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis-tick"/>
+<text x="108.0" y="718.0" font-size="10" fill="#52606d" font-weight="normal" text-anchor="end" class="axis-tick-label" xml:space="preserve">0.5</text>
+<path d="M110.0,665.5 L114.0,665.5" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis-tick"/>
+<text x="108.0" y="669.5" font-size="10" fill="#52606d" font-weight="normal" text-anchor="end" class="axis-tick-label" xml:space="preserve">0.75</text>
+<path d="M110.0,617.0 L114.0,617.0" stroke="#7b8794" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="axis-tick"/>
+<text x="108.0" y="621.0" font-size="10" fill="#52606d" font-weight="normal" text-anchor="end" class="axis-tick-label" xml:space="preserve">1</text>
+<text x="114.0" y="609.0" font-size="10" fill="#52606d" font-weight="normal" text-anchor="start" class="axis-unit" xml:space="preserve">viability (rel. to vehicle)</text>
+<rect x="180.0" y="729.52" width="68.0" height="81.48" fill="#D55E00" stroke="#323f4b" stroke-width="0.6" rx="2" class="bar"/>
+<g id="el_d_via_value_0_0" class="data-value">
+<text x="214.0" y="725.5" font-size="10" fill="#1f2933" font-weight="normal" text-anchor="middle" class="value-label" xml:space="preserve">0.42</text>
+</g>
+<text x="215.0" y="827.0" font-size="11" fill="#1f2933" font-weight="normal" text-anchor="middle" class="bar-label" xml:space="preserve">Compound A</text>
+<rect x="382.0" y="617.0" width="68.0" height="194.0" fill="#52606D" stroke="#323f4b" stroke-width="0.6" rx="2" class="bar"/>
+<g id="el_d_via_value_1_0" class="data-value">
+<text x="416.0" y="613.0" font-size="10" fill="#1f2933" font-weight="normal" text-anchor="middle" class="value-label" xml:space="preserve">1</text>
+</g>
+<text x="417.0" y="827.0" font-size="11" fill="#1f2933" font-weight="normal" text-anchor="middle" class="bar-label" xml:space="preserve">Vehicle</text>
+<rect x="114.0" y="835.0" width="10" height="10" fill="#D55E00" stroke="#323f4b" stroke-width="0.6" rx="0" class="legend-swatch"/>
+<text x="128.0" y="844.0" font-size="10" fill="#323f4b" font-weight="normal" text-anchor="start" class="legend-label" xml:space="preserve">Compound A</text>
+<rect x="203.3" y="835.0" width="10" height="10" fill="#52606D" stroke="#323f4b" stroke-width="0.6" rx="0" class="legend-swatch"/>
+<text x="217.3" y="844.0" font-size="10" fill="#323f4b" font-weight="normal" text-anchor="start" class="legend-label" xml:space="preserve">Vehicle</text>
+<text x="114.0" y="859.0" font-size="10" fill="#52606d" font-weight="normal" text-anchor="start" class="data-caption" xml:space="preserve">Mean of n = 3 wells, relative to vehicle (synthetic data)</text>
+</g>
+<g id="el_e_obs" data-source-file="materials/notes.md" data-locator="Results">
+<rect x="598.0" y="655.0" width="250" height="90" fill="#F5F7FA" stroke="#D55E00" stroke-width="1.4" rx="8" class="entity"/>
+<text x="723.0" y="704.9" font-size="14" fill="#1f2933" font-weight="normal" text-anchor="middle" class="entity-label" xml:space="preserve">Viability falls to 0.42 of vehicle</text>
+</g>
+</g>
+</g>
+<g id="panel_p_conclusion" data-stage="conclusion" data-title="Conclusion">
+<rect x="911.0" y="537.0" width="849.0" height="415.0" fill="#ffffff" stroke="#d9e2ec" stroke-width="1.2" rx="10" class="panel-bg"/>
+<rect x="911.0" y="537.0" width="6" height="415.0" fill="#CC79A7" stroke="none" stroke-width="1" rx="3" class="panel-stage-bar"/>
+<text x="929.0" y="564.2" font-size="18" fill="#1f2933" font-weight="bold" text-anchor="start" class="panel-title" xml:space="preserve">Conclusion</text>
+<text x="1746.0" y="564.2" font-size="12" fill="#CC79A7" font-weight="bold" text-anchor="end" class="panel-stage" xml:space="preserve">4 · Conclusion</text>
+<path d="M923.0,577.0 L1748.0,577.0" stroke="#e4e7eb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="panel-rule"/>
+<g id="panel_p_conclusion_body">
+<g id="el_t_c" data-role="headline">
+<text x="929.0" y="611.0" font-size="16" fill="#323f4b" font-weight="bold" text-anchor="start" class="text-headline" xml:space="preserve">Compound A lowered X-1 viability under these conditions.</text>
+</g>
+<g id="el_t_lim" data-role="note">
+<text x="929.0" y="718.0" font-size="13" fill="#323f4b" font-weight="normal" text-anchor="start" class="text-note" xml:space="preserve">Limit: the effect has not been tested in other cell lines.</text>
+</g>
+</g>
+</g>
+</g>
+</svg>

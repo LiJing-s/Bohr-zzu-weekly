@@ -1,0 +1,44 @@
+{
+  "_template": "mechanism — mechanism / pathway panel set. Replace every <...> placeholder. EXAMPLE ONLY: not a prepared answer for any official case.",
+  "case_id": "<case_id from /input/case.json>",
+  "canvas": {"width": 1800, "height": 1000, "language": "zh", "title": "<one-sentence research question>", "subtitle": "<system / model / cohort + condition>", "footer": "<source paper id> · generated from source-bound spec"},
+  "grid": {"cols": 2, "rows": 2},
+  "panels": [
+    {
+      "id": "p_problem", "stage": "problem", "slot": [0, 0], "title": "研究问题",
+      "elements": [
+        {"id": "t_q", "type": "text", "role": "headline", "x": 0, "y": 0, "w": 780, "h": 60, "text": "<the gap or question, in the paper's own terms>", "source": {"file": "<paper.pdf>", "locator": "<page / section>", "quote": "<verbatim sentence>"}},
+        {"id": "e_system", "type": "entity", "shape": "rounded_box", "x": 0, "y": 90, "w": 220, "h": 70, "label": "<model system>", "fill": "palette:T1", "source": {"file": "<paper.pdf>", "locator": "<p.X>", "quote": "<verbatim>"}},
+        {"id": "e_outcome", "type": "entity", "shape": "rounded_box", "x": 540, "y": 90, "w": 220, "h": 70, "label": "<outcome>", "fill": "palette:T1", "source": {"file": "<paper.pdf>", "locator": "<p.X>", "quote": "<verbatim>"}},
+        {"id": "r_gap", "type": "relation", "from": "e_system", "to": "e_outcome", "head": "open", "evidence_status": "inferred", "label": "<unknown link>", "source": {"file": "<paper.pdf>", "locator": "<intro>", "quote": "<verbatim>"}}
+      ]
+    },
+    {
+      "id": "p_method", "stage": "method", "slot": [1, 0], "title": "方法路线",
+      "elements": [
+        {"id": "e_s1", "type": "entity", "shape": "rounded_box", "x": 0, "y": 60, "w": 150, "h": 60, "label": "<step 1>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "e_s2", "type": "entity", "shape": "rounded_box", "x": 300, "y": 60, "w": 150, "h": 60, "label": "<step 2>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "e_s3", "type": "entity", "shape": "device", "x": 600, "y": 60, "w": 150, "h": 60, "label": "<readout>", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "r_s12", "type": "relation", "from": "e_s1", "to": "e_s2", "head": "arrow", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}},
+        {"id": "r_s23", "type": "relation", "from": "e_s2", "to": "e_s3", "head": "arrow", "source": {"file": "<paper.pdf>", "locator": "<methods>", "quote": "<verbatim>"}}
+      ]
+    },
+    {
+      "id": "p_result", "stage": "result", "slot": [0, 1], "title": "核心结果",
+      "elements": [
+        {"id": "d_main", "type": "data", "kind": "bar", "x": 0, "y": 10, "w": 420, "h": 220, "unit": "<unit>", "encoding": {"channel": "length", "field": "value"}, "legend": [{"label": "<series A>", "fill": "palette:C1"}, {"label": "<series B>", "fill": "palette:C2"}],
+         "values": [{"label": "<group 1>", "value": <number from the source>, "fill": "palette:C1", "source": {"file": "<data.csv or paper.pdf>", "locator": "<row / page>", "quote": "<verbatim text containing that number>"}}],
+         "caption": "<n, condition, error bar definition>", "source": {"file": "<data>", "locator": "<...>", "quote": "<verbatim>"}}
+        },
+        {"id": "e_key", "type": "entity", "shape": "cell", "x": 500, "y": 40, "w": 160, "h": 120, "label": "<key observation>", "fill": "palette:T1", "stroke": "palette:C2", "source": {"file": "<paper.pdf>", "locator": "<results>", "quote": "<verbatim>"}}
+      ]
+    },
+    {
+      "id": "p_conclusion", "stage": "conclusion", "slot": [1, 1], "title": "结论",
+      "elements": [
+        {"id": "t_c", "type": "text", "role": "headline", "x": 0, "y": 0, "w": 780, "h": 120, "text": "<one or two sentences: what the data support>", "source": {"file": "<paper.pdf>", "locator": "<discussion>", "quote": "<verbatim>"}},
+        {"id": "t_lim", "type": "text", "role": "note", "x": 0, "y": 140, "w": 780, "h": 80, "text": "<limit / condition stated by the authors>", "source": {"file": "<paper.pdf>", "locator": "<discussion>", "quote": "<verbatim>"}}
+      ]
+    }
+  ]
+}

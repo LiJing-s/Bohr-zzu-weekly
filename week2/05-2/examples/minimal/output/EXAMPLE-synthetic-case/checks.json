@@ -1,0 +1,98 @@
+{
+  "canvas_mm": [
+    476,
+    265
+  ],
+  "canvas_px": [
+    1800,
+    1000
+  ],
+  "case_id": "EXAMPLE-synthetic-case",
+  "checks": [
+    {
+      "check": "traceability:elements_have_source_quote",
+      "detail": "18/18 elements carry a source quote",
+      "status": "pass"
+    },
+    {
+      "check": "coverage:four_stages",
+      "detail": "all four stages present",
+      "status": "pass"
+    },
+    {
+      "check": "fonts:requested_stack_resolved",
+      "detail": "[{\"requested\": \"Noto Sans CJK SC\", \"resolved\": \"Noto Sans CJK SC\", \"exact_match\": true}, {\"requested\": \"Noto Sans\", \"resolved\": \"Noto Sans\", \"exact_match\": true}, {\"requested\": \"Source Han Sans SC\", \"resolved\": \"Noto Sans\", \"exact_match\": false}, {\"requested\": \"WenQuanYi Micro Hei\", \"resolved\": \"Noto Sans\", \"exact_match\": false}, {\"requested\": \"DejaVu Sans\", \"resolved\": \"DejaVu Sans\", \"exact_match\": true}, {\"requested\": \"Arial\", \"resolved\": \"Arial\", \"exact_match\": true}]",
+      "status": "pass"
+    },
+    {
+      "check": "palette:cvd_safe",
+      "detail": "Okabe & Ito (2008) palette; distinguishable under protanopia/deuteranopia/tritanopia and in greyscale print when paired with the listed lightness (L*).",
+      "status": "pass"
+    },
+    {
+      "check": "layout:text_fit",
+      "detail": "all text fits without shrinking",
+      "status": "pass"
+    },
+    {
+      "check": "export:png_size",
+      "detail": "5625x3125 px at 300 dpi",
+      "status": "pass"
+    },
+    {
+      "check": "export:pdf",
+      "detail": "graphical_abstract.pdf",
+      "status": "pass"
+    },
+    {
+      "check": "export:svg_editable",
+      "detail": "text kept as <text>, panels/elements in <g id=...> groups, no rasterized layers",
+      "status": "pass"
+    }
+  ],
+  "dpi": 300,
+  "font_report": [
+    {
+      "exact_match": true,
+      "requested": "Noto Sans CJK SC",
+      "resolved": "Noto Sans CJK SC"
+    },
+    {
+      "exact_match": true,
+      "requested": "Noto Sans",
+      "resolved": "Noto Sans"
+    },
+    {
+      "exact_match": false,
+      "requested": "Source Han Sans SC",
+      "resolved": "Noto Sans"
+    },
+    {
+      "exact_match": false,
+      "requested": "WenQuanYi Micro Hei",
+      "resolved": "Noto Sans"
+    },
+    {
+      "exact_match": true,
+      "requested": "DejaVu Sans",
+      "resolved": "DejaVu Sans"
+    },
+    {
+      "exact_match": true,
+      "requested": "Arial",
+      "resolved": "Arial"
+    }
+  ],
+  "font_stack": [
+    "Noto Sans CJK SC",
+    "Noto Sans",
+    "DejaVu Sans",
+    "Arial"
+  ],
+  "renderer": "cairosvg 2.9.1",
+  "summary": {
+    "fail": 0,
+    "pass": 8,
+    "warn": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_comment": "Okabe-Ito colour-blind-safe palette. C1..C8 are the eight Okabe-Ito colours (usable in any order); T1..T3 are neutral tones for scaffolds. Every data colour must appear in a legend and map to exactly one series.",
+  "cvd_safe": true,
+  "note": "Okabe & Ito (2008) palette; distinguishable under protanopia/deuteranopia/tritanopia and in greyscale print when paired with the listed lightness (L*).",
+  "colors": [
+    {"id": "C1", "hex": "#0072B2", "name": "blue", "lstar": 48},
+    {"id": "C2", "hex": "#D55E00", "name": "vermillion", "lstar": 52},
+    {"id": "C3", "hex": "#009E73", "name": "bluish green", "lstar": 60},
+    {"id": "C4", "hex": "#CC79A7", "name": "reddish purple", "lstar": 58},
+    {"id": "C5", "hex": "#E69F00", "name": "orange", "lstar": 70},
+    {"id": "C6", "hex": "#56B4E9", "name": "sky blue", "lstar": 70},
+    {"id": "C7", "hex": "#F0E442", "name": "yellow", "lstar": 90},
+    {"id": "C8", "hex": "#000000", "name": "black", "lstar": 0},
+    {"id": "T1", "hex": "#F5F7FA", "name": "light fill", "lstar": 97},
+    {"id": "T2", "hex": "#D9E2EC", "name": "border grey", "lstar": 90},
+    {"id": "T3", "hex": "#52606D", "name": "text grey", "lstar": 42}
+  ],
+  "stages": {
+    "problem": "#0072B2",
+    "method": "#009E73",
+    "result": "#D55E00",
+    "conclusion": "#CC79A7"
+  },
+  "relation_semantics": {
+    "arrow": "positive / promotes / converts / leads to (established)",
+    "inhibit": "negative / inhibits / blocks (established)",
+    "open": "hypothetical or partial effect; label must say so",
+    "diamond": "binds / interacts without direction",
+    "dashed": "evidence_status = inferred or predicted; never use dashed for an established fact"
+  },
+  "encoding_rules": {
+    "length": "bars / lines encode value by length; baseline must be zero",
+    "area": "circles encode value by area (r ∝ sqrt(v)); state it in the legend",
+    "color": "categorical only (one series = one colour); never encode a continuous quantity with rainbow colours",
+    "forbidden": "dual-axis overlays, 3-D bars, truncated baselines without a note, red-green-only contrasts"
+  }
+}
