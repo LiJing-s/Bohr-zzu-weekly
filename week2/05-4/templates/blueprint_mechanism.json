@@ -1,0 +1,33 @@
+{
+  "_template": "mechanism figure: entities + directed relations. Replace every <...>; item.claim must point to an id in claims.jsonl. EXAMPLE ONLY.",
+  "case_id": "<case_id>",
+  "figure": {"width": 1800, "height": 1000, "language": "zh", "title": {"claim": "<conclusion claim id>"}, "subtitle": {"text": "<system · condition · n>"}, "footer": "<source id> · composed from blueprint.json"},
+  "layout": "2x2",
+  "panels": [
+    {"id": "problem", "stage": "problem", "title": {"text": "<研究问题>"}, "items": [
+      {"item": "text", "id": "q", "role": "headline", "claim": "<question claim id>", "at": [0, 0, 1, 0.24]},
+      {"item": "entity", "id": "e_a", "claim": "<entity claim id>", "label": "<entity A>", "shape": "cell", "fill": "neutral", "stroke": "S1", "at": [0.05, 0.45, 0.24, 0.3]},
+      {"item": "entity", "id": "e_b", "claim": "<entity claim id>", "label": "<entity B>", "shape": "material", "at": [0.38, 0.48, 0.24, 0.24]},
+      {"item": "entity", "id": "e_c", "claim": "<entity claim id>", "label": "<readout>", "shape": "box", "fill": "neutral", "stroke": "S3", "at": [0.72, 0.45, 0.24, 0.3]},
+      {"item": "arrow", "id": "a_ab", "from": "e_b", "to": "e_a", "claim": "<relation claim id>", "head": "inhibit", "label": "<condition>", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a_bc", "from": "e_a", "to": "e_c", "claim": "<relation claim id>", "head": "activate", "at": [0, 0, 0, 0]}
+    ]},
+    {"id": "method", "stage": "method", "title": {"text": "<方法路线>"}, "items": [
+      {"item": "entity", "id": "m1", "claim": "<claim id>", "label": "<step 1>", "at": [0.0, 0.3, 0.27, 0.3]},
+      {"item": "entity", "id": "m2", "claim": "<claim id>", "label": "<step 2>", "at": [0.365, 0.3, 0.27, 0.3]},
+      {"item": "entity", "id": "m3", "claim": "<claim id>", "label": "<readout>", "shape": "device", "at": [0.73, 0.3, 0.27, 0.3]},
+      {"item": "arrow", "id": "a_m12", "from": "m1", "to": "m2", "claim": "<claim id>", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a_m23", "from": "m2", "to": "m3", "claim": "<claim id>", "at": [0, 0, 0, 0]}
+    ]},
+    {"id": "result", "stage": "result", "title": {"text": "<核心结果>"}, "items": [
+      {"item": "chart", "id": "chart", "claim": "<quantity claim id>", "unit": "<unit>", "at": [0, 0.04, 0.6, 0.78],
+       "bars": [{"claim": "<quantity claim id>", "series": "S6", "label": "<group A>"}, {"claim": "<quantity claim id>", "series": "S2", "label": "<group B>"}], "caption": "<n, condition>"},
+      {"item": "legend", "id": "lg", "at": [0.02, 0.86, 0.5, 0.1], "entries": [{"label": "<group A>", "series": "S6"}, {"label": "<group B>", "series": "S2"}]},
+      {"item": "text", "id": "obs", "role": "note", "claim": "<observation claim id>", "at": [0.64, 0.2, 0.35, 0.5]}
+    ]},
+    {"id": "conclusion", "stage": "conclusion", "title": {"text": "<结论>"}, "items": [
+      {"item": "text", "id": "con", "role": "headline", "claim": "<conclusion claim id>", "at": [0, 0.02, 1, 0.4]},
+      {"item": "text", "id": "lim", "role": "note", "claim": "<limit claim id>", "at": [0, 0.5, 1, 0.35]}
+    ]}
+  ]
+}

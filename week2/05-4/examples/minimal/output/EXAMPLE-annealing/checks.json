@@ -1,0 +1,74 @@
+{
+  "case_id": "EXAMPLE-annealing",
+  "checks": [
+    {
+      "check": "export:png",
+      "detail": "graphical_abstract.png",
+      "status": "pass"
+    },
+    {
+      "check": "export:pdf",
+      "detail": "graphical_abstract.pdf",
+      "status": "pass"
+    },
+    {
+      "check": "export:svg_editable",
+      "detail": "text as <text>; panels/items in <g id> with data-claim",
+      "status": "pass"
+    },
+    {
+      "check": "traceability:items_have_claim",
+      "detail": "18 item groups; 0 drawable items without claim",
+      "status": "pass"
+    },
+    {
+      "check": "fonts:resolved",
+      "detail": "[{\"family\": \"Noto Sans CJK SC\", \"weight\": \"regular\", \"file\": \"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc\"}]",
+      "status": "pass"
+    },
+    {
+      "check": "fonts:metrics",
+      "detail": "PIL real font metrics",
+      "status": "pass"
+    },
+    {
+      "check": "coverage:stages",
+      "detail": "four stages present",
+      "status": "pass"
+    },
+    {
+      "check": "encoding:legend_covers_series:result",
+      "detail": "all chart series in legend",
+      "status": "pass"
+    },
+    {
+      "check": "layout:overlap",
+      "detail": "no overlapping text/entity boxes",
+      "status": "pass"
+    },
+    {
+      "check": "export:png_ink",
+      "detail": "non-white pixel share 7.6%",
+      "status": "pass"
+    },
+    {
+      "check": "export:pptx",
+      "detail": "editable PowerPoint companion written (shapes + text boxes, grouped by panel)",
+      "status": "pass"
+    }
+  ],
+  "dpi": 300,
+  "fonts": [
+    {
+      "family": "Noto Sans CJK SC",
+      "file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "weight": "regular"
+    }
+  ],
+  "renderer": "cairosvg 2.9.1",
+  "summary": {
+    "fail": 0,
+    "pass": 11,
+    "warn": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_notice": "EXAMPLE blueprint (synthetic data). Items reference claim ids in claims.jsonl; positions are fractions of the panel body.",
+  "case_id": "EXAMPLE-annealing",
+  "figure": {"width": 1800, "height": 1000, "language": "en", "title": {"claim": "c011"}, "subtitle": {"text": "MAPbI3 films · spin-coating · annealing 100 °C vs 150 °C · XRD (110) peak"}, "footer": "SYNTHETIC EXAMPLE — composed from examples/minimal/input/blueprint.json"},
+  "layout": "2x2",
+  "panels": [
+    {"id": "problem", "stage": "problem", "title": {"text": "Research question"}, "items": [
+      {"item": "text", "id": "q", "role": "headline", "claim": "c001", "at": [0, 0, 1, 0.24]},
+      {"item": "entity", "id": "e_film", "claim": "c006", "label": "MAPbI3 film", "shape": "material", "fill": "neutral", "stroke": "S1", "at": [0.04, 0.45, 0.24, 0.3]},
+      {"item": "entity", "id": "e_temp", "claim": "c006b", "label": "Annealing 100 °C → 150 °C", "shape": "device", "at": [0.37, 0.47, 0.26, 0.26]},
+      {"item": "entity", "id": "e_cryst", "claim": "c007", "label": "Crystallinity (XRD)", "shape": "box", "fill": "neutral", "stroke": "S3", "at": [0.72, 0.45, 0.24, 0.3]},
+      {"item": "arrow", "id": "a_q", "from": "e_temp", "to": "e_cryst", "claim": "c001", "head": "hypothetical", "label": "improves?", "at": [0, 0, 0, 0]}
+    ]},
+    {"id": "method", "stage": "method", "title": {"text": "Method"}, "items": [
+      {"item": "entity", "id": "m1", "claim": "c006", "label": "Spin-coat MAPbI3 on glass", "at": [0.0, 0.28, 0.27, 0.3]},
+      {"item": "entity", "id": "m2", "claim": "c006b", "label": "Anneal 100 °C or 150 °C, 10 min", "at": [0.365, 0.28, 0.27, 0.3]},
+      {"item": "entity", "id": "m3", "claim": "c007", "label": "XRD (110) peak, 14.1°", "shape": "device", "at": [0.73, 0.28, 0.27, 0.3]},
+      {"item": "arrow", "id": "a1", "from": "m1", "to": "m2", "claim": "c006b", "at": [0, 0, 0, 0]},
+      {"item": "arrow", "id": "a2", "from": "m2", "to": "m3", "claim": "c007", "at": [0, 0, 0, 0]},
+      {"item": "text", "id": "mn", "role": "note", "claim": "c007", "at": [0, 0.78, 1, 0.2]}
+    ]},
+    {"id": "result", "stage": "result", "title": {"text": "Key result"}, "items": [
+      {"item": "chart", "id": "chart", "claim": "c100", "unit": "(110) peak intensity (counts)", "at": [0, 0.04, 0.6, 0.78],
+       "bars": [{"claim": "c100", "series": "S6", "label": "100 °C"}, {"claim": "c150", "series": "S2", "label": "150 °C"}], "caption": "n = 3 films per temperature (synthetic data)"},
+      {"item": "legend", "id": "lg", "at": [0.02, 0.86, 0.5, 0.1], "entries": [{"label": "100 °C", "series": "S6"}, {"label": "150 °C", "series": "S2"}]},
+      {"item": "text", "id": "grain", "role": "note", "claim": "c002", "at": [0.64, 0.2, 0.35, 0.5]}
+    ]},
+    {"id": "conclusion", "stage": "conclusion", "title": {"text": "Conclusion"}, "items": [
+      {"item": "text", "id": "con", "role": "headline", "claim": "c011", "at": [0, 0.02, 1, 0.4]},
+      {"item": "text", "id": "lim", "role": "note", "claim": "c012", "at": [0, 0.5, 1, 0.35]}
+    ]}
+  ]
+}

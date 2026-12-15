@@ -1,0 +1,6 @@
+{
+  "case_id": "EXAMPLE-annealing",
+  "_notice": "SYNTHETIC EXAMPLE for interface demonstration only; not an official case, not a prepared answer.",
+  "task": "Draw a one-page graphical abstract (problem -> method -> result -> conclusion) from materials/notes.md. Deliver an editable layered SVG plus PNG/PDF, with every element traceable to a quote.",
+  "output_contract": {"editable_source": "path", "exports": ["png", "pdf"], "provenance": "file", "status": "success|partial|failed", "uncertainty": []}
+}
