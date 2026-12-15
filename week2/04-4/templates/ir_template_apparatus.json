@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "case_id": "<case_id from /input/case.json>",
+  "kind": "apparatus",
+  "title": "<图题，取自材料或任务说明>",
+  "subtitle": "",
+  "canvas": {
+    "width": 1600,
+    "height": 1000
+  },
+  "layout": {
+    "mode": "layered"
+  },
+  "lanes": [
+    {
+      "id": "L1",
+      "label": "<阶段/模块名>",
+      "order": 1,
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    }
+  ],
+  "groups": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "unit",
+      "label": "<部件名>",
+      "params": {
+        "<参数>": "<值>"
+      },
+      "lane": "L1",
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n1",
+      "kind": "material",
+      "label": "<物料名>",
+      "direction": "forward",
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    }
+  ],
+  "uncertainties": []
+}

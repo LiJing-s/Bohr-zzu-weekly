@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "case_id": "EXAMPLE-02（示例，非正式案例）",
+  "kind": "process",
+  "title": "Cu/ZnO/Al₂O₃ 催化剂研究技术路线（示例）",
+  "subtitle": "示例输出：用于说明泳道、编号与回流画法，不代表正式案例结果",
+  "lanes": [
+    {"id": "L1", "label": "阶段一 催化剂制备", "order": 1, "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "阶段一为催化剂制备"}},
+    {"id": "L2", "label": "阶段二 催化剂评价", "order": 2, "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "阶段二为催化剂评价"}},
+    {"id": "L3", "label": "阶段三 表征与总结", "order": 3, "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "阶段三为表征"}}
+  ],
+  "nodes": [
+    {"id": "s1", "type": "step", "order": 1, "lane": "L1", "label": "配制前驱体溶液", "params": {"Cu:Zn:Al": "6:3:1（摩尔比）"}, "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "按 Cu:Zn:Al = 6:3:1 的摩尔比配制前驱体溶液"}},
+    {"id": "s2", "type": "step", "order": 2, "lane": "L1", "label": "共沉淀", "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "共沉淀后经 110 °C 干燥 12 h"}},
+    {"id": "s3", "type": "step", "order": 3, "lane": "L1", "label": "干燥", "params": {"温度": "110 °C", "时间": "12 h"}, "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "经 110 °C 干燥 12 h"}},
+    {"id": "s4", "type": "step", "order": 4, "lane": "L1", "label": "焙烧", "params": {"温度": "350 °C", "时间": "4 h"}, "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "再于 350 °C 焙烧 4 h 得到催化剂前体"}},
+    {"id": "s5", "type": "step", "order": 5, "lane": "L2", "label": "压片筛分", "params": {"粒径": "20–40 目"}, "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "将催化剂压片筛分至 20–40 目"}},
+    {"id": "s6", "type": "step", "order": 6, "lane": "L2", "label": "活性评价", "params": {"温度": "240 °C", "压力": "3 MPa", "H₂/CO₂": "3"}, "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "在 240 °C、3 MPa、H₂/CO₂ = 3 的条件下评价活性"}},
+    {"id": "d1", "type": "milestone", "lane": "L2", "label": "CO₂ 转化率 ≥ 10%？", "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "若 CO₂ 转化率低于 10%"}},
+    {"id": "s7", "type": "step", "order": 7, "lane": "L3", "label": "XRD 与 TEM 表征", "params": {"样品": "新鲜 / 反应后"}, "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "对新鲜与反应后的催化剂分别进行 XRD 与 TEM 表征"}},
+    {"id": "s8", "type": "step", "order": 8, "lane": "L3", "label": "构效关系分析", "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "结合活性数据建立构效关系"}},
+    {"id": "s9", "type": "product", "order": 9, "lane": "L3", "label": "结题报告", "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "形成结题报告"}}
+  ],
+  "edges": [
+    {"id": "p1", "from": "s1", "to": "s2", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "配制前驱体溶液，共沉淀"}},
+    {"id": "p2", "from": "s2", "to": "s3", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "共沉淀后经 110 °C 干燥"}},
+    {"id": "p3", "from": "s3", "to": "s4", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句2", "quote": "干燥 12 h，再于 350 °C 焙烧"}},
+    {"id": "p4", "from": "s4", "to": "s5", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句2-3", "quote": "得到催化剂前体。阶段二为催化剂评价：将催化剂压片筛分"}},
+    {"id": "p5", "from": "s5", "to": "s6", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "取 0.5 g 装入管式反应器"}},
+    {"id": "p6", "from": "s6", "to": "d1", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "评价活性；若 CO₂ 转化率低于 10%"}},
+    {"id": "p7", "from": "d1", "to": "s1", "kind": "control", "direction": "back", "label": "否：调节 Cu:Zn 比例", "source": {"file": "materials.txt", "locator": "¶1 句3", "quote": "则返回阶段一调节 Cu:Zn 比例重新制备"}},
+    {"id": "p8", "from": "d1", "to": "s7", "kind": "sequence", "label": "是", "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "阶段三为表征"}},
+    {"id": "p9", "from": "s7", "to": "s8", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "TEM 表征，结合活性数据建立构效关系"}},
+    {"id": "p10", "from": "s8", "to": "s9", "kind": "sequence", "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "建立构效关系，形成结题报告"}},
+    {"id": "p11", "from": "s6", "to": "s8", "kind": "data", "label": "活性数据", "source": {"file": "materials.txt", "locator": "¶1 句4", "quote": "结合活性数据建立构效关系"}}
+  ],
+  "uncertainties": [
+    {"element": "p7", "issue": "材料未说明返回后是否重复干燥与焙烧，按原路线全部重做绘制（示例）。"}
+  ]
+}

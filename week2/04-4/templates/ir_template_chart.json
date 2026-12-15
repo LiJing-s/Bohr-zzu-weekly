@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "case_id": "<case_id>",
+  "kind": "chart",
+  "title": "<图题>",
+  "subtitle": "",
+  "nodes": [],
+  "edges": [],
+  "chart": {
+    "type": "bar",
+    "x": {
+      "label": "<x 轴>",
+      "unit": "",
+      "source": {
+        "file": "<data.csv>",
+        "locator": "column 1",
+        "quote": "<列名>"
+      }
+    },
+    "y": {
+      "label": "<y 轴>",
+      "unit": ""
+    },
+    "categories": [
+      "<类目1>",
+      "<类目2>"
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "name": "<系列名>",
+        "data": [
+          0,
+          0
+        ],
+        "source": {
+          "file": "<data.csv>",
+          "locator": "column 2",
+          "quote": "<列名>"
+        }
+      }
+    ]
+  },
+  "uncertainties": []
+}

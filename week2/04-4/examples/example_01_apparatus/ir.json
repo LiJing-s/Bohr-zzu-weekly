@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0",
+  "case_id": "EXAMPLE-01（示例，非正式案例）",
+  "kind": "apparatus",
+  "title": "CO₂ 加氢制甲醇实验装置流程（示例）",
+  "subtitle": "示例输出：用于说明接口与图层结构，不代表正式案例结果",
+  "layout": {
+    "mode": "layered"
+  },
+  "groups": [
+    {
+      "id": "g_react",
+      "label": "反应单元",
+      "members": [
+        "n_pre",
+        "n_rxn",
+        "n_bpv"
+      ],
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句3-4",
+        "quote": "管式反应器"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n_co2",
+      "type": "material",
+      "label": "CO₂ 钢瓶",
+      "params": {
+        "纯度": "99.999%"
+      },
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "CO₂（99.999%）"
+      },
+      "lane": "L1"
+    },
+    {
+      "id": "n_h2",
+      "type": "material",
+      "label": "H₂ 钢瓶",
+      "params": {
+        "纯度": "99.999%"
+      },
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "H₂（99.999%）"
+      },
+      "lane": "L1"
+    },
+    {
+      "id": "n_mfc1",
+      "type": "unit",
+      "label": "质量流量控制器 MFC-1",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "质量流量控制器 MFC-1、MFC-2"
+      },
+      "lane": "L1"
+    },
+    {
+      "id": "n_mfc2",
+      "type": "unit",
+      "label": "质量流量控制器 MFC-2",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "质量流量控制器 MFC-1、MFC-2"
+      },
+      "lane": "L1"
+    },
+    {
+      "id": "n_mix",
+      "type": "junction",
+      "label": "三通混合器",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "三通混合器中汇合为混合气"
+      },
+      "lane": "L1"
+    },
+    {
+      "id": "n_pre",
+      "type": "unit",
+      "label": "预热器",
+      "params": {
+        "温度": "150 °C"
+      },
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句3",
+        "quote": "混合气经预热器预热至 150 °C"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_rxn",
+      "type": "unit",
+      "label": "管式反应器",
+      "params": {
+        "催化剂": "0.5 g Cu/ZnO/Al₂O₃",
+        "温度": "240 °C",
+        "压力": "3 MPa"
+      },
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句3-4",
+        "quote": "装有 0.5 g Cu/ZnO/Al₂O₃ 催化剂的管式反应器；反应温度 240 °C、压力 3 MPa"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_bpv",
+      "type": "unit",
+      "label": "背压阀",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句4",
+        "quote": "压力由反应器出口的背压阀控制"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_trap",
+      "type": "unit",
+      "label": "冷阱",
+      "params": {
+        "温度": "0 °C"
+      },
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句5",
+        "quote": "反应器出口气体先进入 0 °C 冷阱"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_col",
+      "type": "product",
+      "label": "收集瓶（甲醇/水）",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句5",
+        "quote": "液相甲醇与水在冷阱中冷凝并收集于收集瓶"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_gc",
+      "type": "unit",
+      "label": "气相色谱仪 GC-2014",
+      "params": {
+        "取样周期": "30 min"
+      },
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句6",
+        "quote": "每 30 min 取样一次，用气相色谱仪 GC-2014 定量液相产物"
+      },
+      "lane": "L3"
+    },
+    {
+      "id": "n_sfm",
+      "type": "unit",
+      "label": "皂膜流量计",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句7",
+        "quote": "不凝气经皂膜流量计计量后放空"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_vent",
+      "type": "waste",
+      "label": "放空",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句7",
+        "quote": "计量后放空"
+      },
+      "lane": "L2"
+    },
+    {
+      "id": "n_furn",
+      "type": "unit",
+      "label": "电加热炉",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "管式反应器由电加热炉加热"
+      },
+      "lane": "L4"
+    },
+    {
+      "id": "n_tc",
+      "type": "unit",
+      "label": "K 型热电偶",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "K 型热电偶测量床层温度"
+      },
+      "lane": "L4"
+    },
+    {
+      "id": "n_tcm",
+      "type": "unit",
+      "label": "温控仪",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "反馈给温控仪，温控仪调节电加热炉功率"
+      },
+      "lane": "L4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n_co2",
+      "to": "n_mfc1",
+      "kind": "material",
+      "label": "CO₂",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "CO₂（99.999%）"
+      }
+    },
+    {
+      "id": "e2",
+      "from": "n_h2",
+      "to": "n_mfc2",
+      "kind": "material",
+      "label": "H₂",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "H₂（99.999%）"
+      }
+    },
+    {
+      "id": "e3",
+      "from": "n_mfc1",
+      "to": "n_mix",
+      "kind": "material",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "计量后，在三通混合器中汇合"
+      }
+    },
+    {
+      "id": "e4",
+      "from": "n_mfc2",
+      "to": "n_mix",
+      "kind": "material",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句2",
+        "quote": "计量后，在三通混合器中汇合"
+      }
+    },
+    {
+      "id": "e5",
+      "from": "n_mix",
+      "to": "n_pre",
+      "kind": "material",
+      "label": "混合气",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句3",
+        "quote": "混合气经预热器预热至 150 °C"
+      }
+    },
+    {
+      "id": "e6",
+      "from": "n_pre",
+      "to": "n_rxn",
+      "kind": "material",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句3",
+        "quote": "后，进入装有 0.5 g Cu/ZnO/Al₂O₃ 催化剂的管式反应器"
+      }
+    },
+    {
+      "id": "e7",
+      "from": "n_rxn",
+      "to": "n_bpv",
+      "kind": "material",
+      "label": "反应气",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句4",
+        "quote": "压力由反应器出口的背压阀控制"
+      }
+    },
+    {
+      "id": "e8",
+      "from": "n_bpv",
+      "to": "n_trap",
+      "kind": "material",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句5",
+        "quote": "反应器出口气体先进入 0 °C 冷阱"
+      }
+    },
+    {
+      "id": "e9",
+      "from": "n_trap",
+      "to": "n_col",
+      "kind": "material",
+      "label": "液相",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句5",
+        "quote": "液相甲醇与水在冷阱中冷凝并收集于收集瓶"
+      }
+    },
+    {
+      "id": "e10",
+      "from": "n_col",
+      "to": "n_gc",
+      "kind": "material",
+      "label": "取样",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句6",
+        "quote": "每 30 min 取样一次，用气相色谱仪 GC-2014 定量液相产物"
+      }
+    },
+    {
+      "id": "e11",
+      "from": "n_trap",
+      "to": "n_sfm",
+      "kind": "material",
+      "label": "不凝气",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句7",
+        "quote": "不凝气经皂膜流量计计量后放空"
+      }
+    },
+    {
+      "id": "e12",
+      "from": "n_sfm",
+      "to": "n_vent",
+      "kind": "material",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句7",
+        "quote": "计量后放空"
+      }
+    },
+    {
+      "id": "e13",
+      "from": "n_furn",
+      "to": "n_rxn",
+      "kind": "energy",
+      "label": "加热",
+      "from_port": "top",
+      "to_port": "bottom",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "管式反应器由电加热炉加热"
+      }
+    },
+    {
+      "id": "e14",
+      "from": "n_rxn",
+      "to": "n_tc",
+      "kind": "signal",
+      "label": "床层温度",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "K 型热电偶测量床层温度"
+      }
+    },
+    {
+      "id": "e15",
+      "from": "n_tc",
+      "to": "n_tcm",
+      "kind": "signal",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "反馈给温控仪"
+      }
+    },
+    {
+      "id": "e16",
+      "from": "n_tcm",
+      "to": "n_furn",
+      "kind": "control",
+      "label": "功率调节",
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "温控仪调节电加热炉功率"
+      }
+    }
+  ],
+  "uncertainties": [],
+  "lanes": [
+    {
+      "id": "L1",
+      "label": "气路与计量",
+      "order": 1,
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句1",
+        "quote": "实验装置由气路、反应与检测三部分组成"
+      }
+    },
+    {
+      "id": "L2",
+      "label": "反应与分离",
+      "order": 2,
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句1",
+        "quote": "实验装置由气路、反应与检测三部分组成"
+      }
+    },
+    {
+      "id": "L3",
+      "label": "产物分析",
+      "order": 3,
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句1",
+        "quote": "实验装置由气路、反应与检测三部分组成"
+      }
+    },
+    {
+      "id": "L4",
+      "label": "加热与控温",
+      "order": 4,
+      "source": {
+        "file": "materials.txt",
+        "locator": "¶1 句8",
+        "quote": "管式反应器由电加热炉加热"
+      }
+    }
+  ]
+}

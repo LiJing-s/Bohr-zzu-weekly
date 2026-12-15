@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "case_id": "<case_id from /input/case.json>",
+  "kind": "process",
+  "title": "<图题，取自材料或任务说明>",
+  "subtitle": "",
+  "canvas": {
+    "width": 1600,
+    "height": 1000
+  },
+  "layout": {
+    "mode": "layered"
+  },
+  "lanes": [
+    {
+      "id": "L1",
+      "label": "<阶段/模块名>",
+      "order": 1,
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    }
+  ],
+  "groups": [],
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "step",
+      "order": 1,
+      "lane": "L1",
+      "label": "<步骤名>",
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    },
+    {
+      "id": "d1",
+      "type": "milestone",
+      "lane": "L1",
+      "label": "<判断条件>？",
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "p1",
+      "from": "s1",
+      "to": "d1",
+      "kind": "sequence",
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    },
+    {
+      "id": "p2",
+      "from": "d1",
+      "to": "s1",
+      "kind": "control",
+      "direction": "back",
+      "label": "否：<回到步骤1>",
+      "source": {
+        "file": "<材料文件名>",
+        "locator": "<段落/页码>",
+        "quote": "<原文片段>"
+      }
+    }
+  ],
+  "uncertainties": []
+}
